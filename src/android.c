@@ -116,6 +116,8 @@ void android_data_setup(void) {
 void android_config_defaults(Config* c) {
 	/* shared storage ignores case: this is also a folder called GBA */
 	snprintf(c->romDir, sizeof(c->romDir), "/storage/emulated/0/ROMs/gba");
+	/* GBA Duo: every game listed by default (the GBA tab's Supported / All still switches it) */
+	c->showAll = true;
 	/* GBADS_HOME is "GBA DS" on the internal storage (or, without All files
 	 * access, the app's folder), laid out like the ROCKNIX install folder:
 	 * states/ (the default state_dir), logos/ and overlays/ (asset_dir),
@@ -351,7 +353,7 @@ void android_perf_tick(void) {
  * Display is on for it, kept as the system property persist.gammaos.dualstack.pkgs
  * (a comma-separated list of packages; DraStic is on it by default). An app can't
  * set a persist. property, so GBA DS says so (library.c gammaos_note). */
-#define GBADS_PACKAGE "io.github.kyannon.gbads"
+#define GBADS_PACKAGE "io.github.krystovirus.gbaduo" /* (GBA Duo's own application id) */
 static char dsPkgs[1024];
 static void ds_read(void* cookie, const char* name, const char* value, uint32_t serial) {
 	(void) cookie, (void) name, (void) serial;

@@ -127,6 +127,13 @@ typedef struct Config {
 	char raStateDir[512]; /* RetroArch's state folder when it isn't found from its settings (retroarch_state_dir) */
 	char raCfg[512];      /* RetroArch's retroarch.cfg (retroarch_cfg; default: looked for) */
 	char romDir[1024]; /* library folders, ':'-separated */
+	/* GBA Duo: the game list's tabs (GBA, Game Boy, Game Boy Color). Each tab's own ROM folder
+	 * (gb_dir / gbc_dir; empty: the gb / gbc folders next to a gba one, as before) and, if set,
+	 * the folder holding an EmulationStation gamelist.xml whose names the tab shows instead of
+	 * the file names (gba_gamelist / gb_gamelist / gbc_gamelist; empty: file names). */
+	char gbDir[1024], gbcDir[1024];
+	char gamelistDir[3][1024];
+	int libraryTab; /* the tab shown: 0 GBA, 1 Game Boy, 2 Game Boy Color (library_tab) */
 	char screenshotDir[512]; /* "Take Screenshot" saves here */
 	char cheatDir[1024]; /* RetroArch .cht folders, ':'-separated (searched two levels deep) */
 	char patchDir[1024]; /* patches, a folder per game in it (GEN-9); default: <assetDir>/patches */

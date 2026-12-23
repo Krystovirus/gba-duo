@@ -50,10 +50,19 @@ typedef struct {
 	bool fav;            /* a favorite: listed first, whatever the sort */
 	long long played;    /* when it was last started (seconds), 0: never */
 	signed char custom;  /* 3DS: whether it has a logo of the player's own or a scraped one: 0 not asked yet, 1 no, 2 yes */
+	unsigned char sys;   /* GBA Duo: its tab (TAB_GBA, TAB_GB, TAB_GBC) */
+	short relOff;        /* where its path below the scanned ROM folder starts (a gamelist.xml's ./path) */
 } GameEntry;
 
+/* GBA Duo: the list shows one tab at a time. Every game found is kept in allGames; games (what
+ * the rest of the list works on, as before) holds the current tab's, made again by tab_build. */
+enum { TAB_GBA, TAB_GB, TAB_GBC, TAB_COUNT };
+static const char* const tabNames[TAB_COUNT] = { "GBA", "GB", "GBC" };
 static GameEntry* games;
 static int nGames, capGames;
+static GameEntry* allGames;
+static int nAll;
+static int libTab;
 
 /* An array grown to hold n + 1 elements (doubling from `first`): the array,
  * or NULL (the old one, still there, left as it was) when there's no memory. */
@@ -373,12 +382,19 @@ static bool dir_seen(const char* d, const struct stat* st) {
 static bool scanned;
 static char scannedRomDir[sizeof(((Config*) 0)->romDir)];
 static bool scannedShowAll, scannedNameTags;
+static char scannedExtra[3 * 1100 + 2100]; /* (GBA Duo: extra_sig's, at the last scan) */
+static void extra_sig(const Config* cfg, char* out, size_t n);
 
 /* Has anything the list was made from changed since the last scan? */
 static bool library_changed(const Config* cfg) {
 	if (!scanned || seenOverflow || strcmp(scannedRomDir, cfg->romDir) || scannedShowAll != cfg->showAll ||
 	    scannedNameTags != cfg->nameTags)
 		return true;
+	{
+		char now[sizeof(scannedExtra)];
+		extra_sig(cfg, now, sizeof(now));
+		if (strcmp(now, scannedExtra)) return true;
+	}
 	for (int i = 0; i < nSeenDirs; ++i) {
 		struct stat st;
 		bool there = stat(seenDirs[i].path, &st) == 0 && S_ISDIR(st.st_mode);
@@ -509,7 +525,10 @@ static void entry_patches(const Config* cfg, GameEntry* g, const char* file, lon
 	}
 }
 
+static int scanSys = -1;   /* the tab the folder being scanned is for, or -1: by each ROM's kind */
+static int scanRootLen;    /* the length of the top folder's path, with its '/' */
 static void scan_dir(Config* cfg, const char* d, int depth) {
+	if (depth == 0) scanRootLen = (int) strlen(d) + 1;
 	struct stat ds;
 	if (stat(d, &ds) != 0 || !S_ISDIR(ds.st_mode)) {
 		if (depth == 0) {
@@ -593,7 +612,11 @@ static void scan_dir(Config* cfg, const char* d, int depth) {
 		/* a side build lists only its game's releases (the Makefile's SIDE_CODES) */
 		if (!strstr(GBADS_SIDE_CODES, g.code)) continue;
 #endif
-		if (!g.supported && !cfg->showAll) continue; /* (before its patches are looked for: issue #49) */
+		/* (Game Boy games are always listed in their tabs: "Supported" is about the GBA's second screen) */
+		if (!g.supported && !cfg->showAll && !profile_code_is_gb(g.code)) continue; /* (before its patches are looked for: issue #49) */
+		g.sys = g.code[0] == 'g' ? TAB_GB : g.code[0] == 'c' ? TAB_GBC : TAB_GBA;
+		if (scanSys >= 0 && g.sys != TAB_GBA) g.sys = (unsigned char) scanSys; /* (a Game Boy folder's games are that tab's) */
+		g.relOff = (short) SDL_min(scanRootLen, (int) strlen(g.path));
 		entry_patches(cfg, &g, de->d_name, (long long) st.st_size, (long long) st.st_mtime);
 		int n = (int) (ext - de->d_name);
 		if (n >= (int) sizeof(g.name)) n = sizeof(g.name) - 1;
@@ -867,13 +890,176 @@ static void scan_siblings(Config* cfg, const char* d) {
 	bool first = isupper((unsigned char) name[0]);
 	static const char* const sib[] = { "gb", "gbc" };
 	for (int i = 0; i < 2; ++i) {
+		if (i == 0 ? cfg->gbDir[0] : cfg->gbcDir[0]) continue; /* (that tab has a folder of its own) */
 		char path[1024], leaf[8];
 		snprintf(leaf, sizeof(leaf), "%s", sib[i]);
 		for (char* c = leaf; *c; ++c) *c = (char) (upper || (first && c == leaf) ? toupper((unsigned char) *c) : *c);
 		snprintf(path, sizeof(path), "%.*s%s", (int) (name - base), base, leaf);
 		struct stat st;
+		scanSys = i == 0 ? TAB_GB : TAB_GBC;
 		if (stat(path, &st) == 0 && S_ISDIR(st.st_mode)) scan_dir(cfg, path, 0);
 		else dir_note(path, NULL);
+		scanSys = -1;
+	}
+}
+
+/* ---------------------------------------------------------- GBA Duo: tabs and gamelist.xml names */
+
+/* An XML text's entities (&amp; &lt; &gt; &quot; &apos; &#N; &#xN;) made characters, in place. */
+static void xml_unescape(char* s) {
+	char* o = s;
+	for (const char* p = s; *p;) {
+		if (*p != '&') {
+			*o++ = *p++;
+			continue;
+		}
+		const char* semi = strchr(p, ';');
+		if (!semi || semi - p > 10) {
+			*o++ = *p++;
+			continue;
+		}
+		size_t n = (size_t) (semi - p - 1);
+		const char* e = p + 1;
+		unsigned long cp = 0;
+		bool hex = n >= 2 && e[0] == '#' && (e[1] == 'x' || e[1] == 'X');
+		if (n == 3 && !strncmp(e, "amp", 3)) cp = '&';
+		else if (n == 2 && !strncmp(e, "lt", 2)) cp = '<';
+		else if (n == 2 && !strncmp(e, "gt", 2)) cp = '>';
+		else if (n == 4 && !strncmp(e, "quot", 4)) cp = '"';
+		else if (n == 4 && !strncmp(e, "apos", 4)) cp = '\'';
+		else if (n >= 2 && e[0] == '#') cp = strtoul(hex ? e + 2 : e + 1, NULL, hex ? 16 : 10);
+		if (cp == 0 || cp > 0x10FFFF) {
+			*o++ = *p++;
+			continue;
+		}
+		/* (as UTF-8) */
+		if (cp < 0x80) *o++ = (char) cp;
+		else if (cp < 0x800) *o++ = (char) (0xC0 | (cp >> 6)), *o++ = (char) (0x80 | (cp & 0x3F));
+		else if (cp < 0x10000) *o++ = (char) (0xE0 | (cp >> 12)), *o++ = (char) (0x80 | ((cp >> 6) & 0x3F)), *o++ = (char) (0x80 | (cp & 0x3F));
+		else *o++ = (char) (0xF0 | (cp >> 18)), *o++ = (char) (0x80 | ((cp >> 12) & 0x3F)), *o++ = (char) (0x80 | ((cp >> 6) & 0x3F)), *o++ = (char) (0x80 | (cp & 0x3F));
+		p = semi + 1;
+	}
+	*o = 0;
+}
+
+/* The text between <tag> and </tag> inside [from, to), copied out (unescaped, trimmed); false if none. */
+static bool xml_field(const char* from, const char* to, const char* tag, char* out, size_t outSize) {
+	char open[32], close[32];
+	snprintf(open, sizeof(open), "<%s>", tag);
+	snprintf(close, sizeof(close), "</%s>", tag);
+	const char* a = strstr(from, open);
+	if (!a || a >= to) return false;
+	a += strlen(open);
+	const char* b = strstr(a, close);
+	if (!b || b > to) return false;
+	while (a < b && isspace((unsigned char) *a)) ++a;
+	while (b > a && isspace((unsigned char) b[-1])) --b;
+	size_t n = SDL_min((size_t) (b - a), outSize - 1);
+	memcpy(out, a, n);
+	out[n] = 0;
+	xml_unescape(out);
+	return out[0] != 0;
+}
+
+/* A tab's gamelist.xml (EmulationStation's: <game><path>./file</path><name>...</name></game>), if
+ * the player chose its folder: the games of that tab whose file it lists show its name instead
+ * of the file's. A ./path is below the folder the game was found in (as EmulationStation keeps
+ * it, also when the gamelist itself is somewhere else); a full path is compared whole. */
+static void apply_gamelist(const Config* cfg, int tab) {
+	const char* dir = cfg->gamelistDir[tab];
+	if (!dir[0]) return;
+	char file[1100];
+	snprintf(file, sizeof(file), "%s/gamelist.xml", dir);
+	FILE* f = fopen(file, "rb");
+	if (!f) {
+		fprintf(stderr, "library: %s gamelist: can't open %s\n", tabNames[tab], file);
+		return;
+	}
+	fseek(f, 0, SEEK_END);
+	long sz = ftell(f);
+	fseek(f, 0, SEEK_SET);
+	if (sz <= 0 || sz > 64L * 1024 * 1024) {
+		fclose(f);
+		return;
+	}
+	char* xml = malloc((size_t) sz + 1);
+	if (!xml) {
+		fclose(f);
+		return;
+	}
+	size_t got = fread(xml, 1, (size_t) sz, f);
+	fclose(f);
+	xml[got] = 0;
+	int named = 0, entries = 0;
+	for (const char* p = strstr(xml, "<game"); p; p = strstr(p, "<game")) {
+		/* (<game> or <game attr=...>, not <gameList>) */
+		if (p[5] != '>' && p[5] != ' ' && p[5] != '\t' && p[5] != '\n' && p[5] != '\r') {
+			p += 5;
+			continue;
+		}
+		const char* end = strstr(p, "</game>");
+		if (!end) break;
+		char path[1024], name[sizeof(((GameEntry*) 0)->name)];
+		if (xml_field(p, end, "path", path, sizeof(path)) && xml_field(p, end, "name", name, sizeof(name))) {
+			++entries;
+			const char* rel = path;
+			while (rel[0] == '.' && rel[1] == '/') rel += 2;
+			for (int i = 0; i < nGames; ++i) {
+				GameEntry* g = &games[i];
+				if (g->sys != tab) continue;
+				const char* mine = path[0] == '/' ? g->path : g->path + g->relOff;
+				const char* theirs = path[0] == '/' ? path : rel;
+				if (!strcmp(mine, theirs) || !strcasecmp(mine, theirs)) {
+					snprintf(g->name, sizeof(g->name), "%s", name);
+					++named;
+				}
+			}
+		}
+		p = end + 7;
+	}
+	free(xml);
+	fprintf(stderr, "library: %s gamelist %s: %d entries, %d game(s) named\n", tabNames[tab], file, entries, named);
+}
+
+static void free_tiles(void);
+static int thumbFor;
+/* games: the current tab's games out of allGames, in the list's order. */
+static void tab_build(const Config* cfg) {
+	free(games);
+	games = NULL;
+	nGames = capGames = 0;
+	for (int i = 0; i < nAll; ++i) {
+		if (allGames[i].sys != libTab) continue;
+		GameEntry* grown = grow(games, &capGames, nGames, sizeof(*games), 64);
+		if (!grown) break;
+		games = grown;
+		games[nGames++] = allGames[i];
+	}
+	sort_games(cfg);
+	free_tiles();
+	thumbFor = -2;
+}
+
+/* The tab shown switched (kept in library.cfg). */
+static void save_library_cfg(const Config* cfg);
+static void tab_set(Config* cfg, int tab) {
+	tab = (tab % TAB_COUNT + TAB_COUNT) % TAB_COUNT;
+	libTab = tab;
+	cfg->libraryTab = tab;
+	tab_build(cfg);
+	save_library_cfg(cfg);
+}
+
+/* What the list was made from besides rom_dir: the tabs' folders and their gamelists (and the
+ * gamelists' times), so a change is read again. */
+static void extra_sig(const Config* cfg, char* out, size_t n) {
+	int w = snprintf(out, n, "%s|%s", cfg->gbDir, cfg->gbcDir);
+	for (int t = 0; t < TAB_COUNT && w >= 0 && (size_t) w < n; ++t) {
+		char file[1100];
+		struct stat st;
+		snprintf(file, sizeof(file), "%s/gamelist.xml", cfg->gamelistDir[t]);
+		long long mt = cfg->gamelistDir[t][0] && stat(file, &st) == 0 ? (long long) st.st_mtime : 0;
+		w += snprintf(out + w, n - (size_t) w, "|%s@%lld", cfg->gamelistDir[t], mt);
 	}
 }
 
@@ -881,6 +1067,9 @@ static void scan(Config* cfg) {
 	free(games);
 	games = NULL;
 	nGames = capGames = 0;
+	free(allGames);
+	allGames = NULL;
+	nAll = 0;
 	char dirs[1024];
 	snprintf(dirs, sizeof(dirs), "%s", cfg->romDir);
 	char* save;
@@ -903,6 +1092,11 @@ static void scan(Config* cfg) {
 		scan_dir(cfg, d, 0);
 		scan_siblings(cfg, d);
 	}
+	/* (GBA Duo: the Game Boy tabs' own folders, when chosen) */
+	if (cfg->gbDir[0]) scanSys = TAB_GB, scan_dir(cfg, cfg->gbDir, 0);
+	if (cfg->gbcDir[0]) scanSys = TAB_GBC, scan_dir(cfg, cfg->gbcDir, 0);
+	scanSys = -1;
+	for (int t = 0; t < TAB_COUNT; ++t) apply_gamelist(cfg, t);
 	code_cache_save(cfg);
 	sort_games(cfg);
 	/* Region flags, only where the library holds the same game from more
@@ -925,11 +1119,17 @@ static void scan(Config* cfg) {
 #endif
 		ui_logo_queue(cfg, games[i].path, games[i].code, known_crc(&games[i]));
 	}
+	/* (every game kept; the list shows the current tab's) */
+	allGames = games, nAll = nGames;
+	games = NULL, nGames = capGames = 0;
+	libTab = SDL_clamp(cfg->libraryTab, 0, TAB_COUNT - 1);
+	tab_build(cfg);
 	scanned = true;
+	extra_sig(cfg, scannedExtra, sizeof(scannedExtra));
 	snprintf(scannedRomDir, sizeof(scannedRomDir), "%s", cfg->romDir);
 	scannedShowAll = cfg->showAll;
 	scannedNameTags = cfg->nameTags;
-	fprintf(stderr, "library: %d game(s), %d file(s) in %d folder(s), %llu ms\n", nGames, scanFiles, nSeenDirs,
+	fprintf(stderr, "library: %d game(s) (%s tab: %d), %d file(s) in %d folder(s), %llu ms\n", nAll, tabNames[libTab], nGames, scanFiles, nSeenDirs,
 	        (unsigned long long) (SDL_GetTicks() - scanStart));
 }
 
@@ -1515,7 +1715,7 @@ static ListGeom list_geom(int scr) {
 	}
 	g.tileW = (r.w - g.m * 2 - g.gap * (g.cols - 1)) / g.cols;
 	g.rowH = g.tileH + g.gap;
-	g.barH = nGames ? px * 18 : 0;
+	g.barH = nGames || nAll ? px * 18 : 0; /* (GBA Duo: also over an empty tab, for its tab buttons) */
 	g.visibleRows = SDL_max(1, (g.listH - g.m) / g.rowH);
 	return g;
 }
@@ -1624,9 +1824,24 @@ static void draw_star_mark(int scr, const SDL_Rect* t, bool fav) {
 	draw_star(scr, s.x + s.w / 2, s.y + s.h / 2, (int) (px * (viewCols == 3 ? 3.0f : 3.6f)), c);
 }
 
+/* GBA Duo: the tabs' buttons, at the bar's right end (bar buttons 2 to 4) */
+static SDL_Rect tab_button(int scr, const ListGeom* g, int scroll, int tab) {
+	float px = ui_px(scr);
+	int h = px * 13, w = px * 24, gap = px * 3;
+	int y = g->headerH + g->m + (int) (px * 2) - scroll;
+	int right = screens[scr].rect.w - g->m;
+	return (SDL_Rect) { right - (TAB_COUNT - tab) * w - (TAB_COUNT - 1 - tab) * gap, y, w, h };
+}
+
 static void draw_sort_bar(int scr, const ListGeom* g, int scroll) {
 	if (!g->barH) return;
 	float px = ui_px(scr);
+	for (int t = 0; t < TAB_COUNT; ++t) {
+		SDL_Rect b = tab_button(scr, g, scroll, t);
+		bool focus = barFocus && barSel == 2 + t;
+		ui_key(scr, b, px * 3, focus ? KEY_SEL : libTab == t ? KEY_LIT : KEY_PLAIN);
+		ui_label(scr, b.x + b.w / 2, b.y + b.h / 2, px * 4.5f, tabNames[t], C_TEXT);
+	}
 	for (int w = 0; w < 2; ++w) {
 		SDL_Rect b = sort_button(scr, g, scroll, w);
 		bool active = sortMode == w, focus = barFocus && barSel == w;
@@ -1634,7 +1849,7 @@ static void draw_sort_bar(int scr, const ListGeom* g, int scroll) {
 		ui_label(scr, b.x + b.w / 2, b.y + b.h / 2, px * 4.5f, tr(sortNames[w]), C_TEXT);
 	}
 	SDL_Rect last = sort_button(scr, g, scroll, 1);
-	int right = screens[scr].rect.w - g->m - px * 2, cy = last.y + last.h / 2;
+	int right = tab_button(scr, g, scroll, 0).x - px * 4, cy = last.y + last.h / 2;
 	const char* hint = tr("Y: favorite");
 	int hw = ui_label_width(scr, px * 4, hint);
 	if (right - hw - px * 10 > last.x + last.w + px * 4) {
@@ -1783,6 +1998,10 @@ static void save_library_cfg(const Config* cfg) {
 	fprintf(f, "gba_bios = %d\n", cfg->gbaBios ? 1 : 0);
 	/* (Settings > System > Show ROM Path) */
 	fprintf(f, "show_rom_path = %d\n", SDL_clamp(cfg->romPath, 0, 4));
+	/* (GBA Duo: the tab shown, the Game Boy tabs' folders and the tabs' gamelists) */
+	fprintf(f, "library_tab = %d\n", SDL_clamp(cfg->libraryTab, 0, TAB_COUNT - 1));
+	fprintf(f, "gb_dir = %s\ngbc_dir = %s\n", cfg->gbDir, cfg->gbcDir);
+	fprintf(f, "gba_gamelist = %s\ngb_gamelist = %s\ngbc_gamelist = %s\n", cfg->gamelistDir[0], cfg->gamelistDir[1], cfg->gamelistDir[2]);
 #ifdef __ANDROID__
 	fprintf(f, "rom_dir = %s\n", cfg->romDir);
 	/* (Settings > Folders; empty: next to the games) */
@@ -1860,7 +2079,19 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 	float px = ui_px(scr);
 	ListGeom g = list_geom(scr);
 	ui_fill(scr, (SDL_Rect) { 0, 0, r.w, r.h }, C_BG);
-	if (nGames == 0) {
+	if (nGames == 0 && libTab != TAB_GBA) {
+		/* (GBA Duo: an empty Game Boy tab) */
+		const char* folder = libTab == TAB_GB ? cfg->gbDir : cfg->gbcDir;
+		char dir[300], beside[1100];
+		if (!folder[0]) {
+			snprintf(beside, sizeof(beside), "the %s folder next to the GBA one", libTab == TAB_GB ? "gb" : "gbc");
+			folder = beside;
+		}
+		ui_label(scr, r.w / 2, r.h / 2 - px * 14, px * 6, libTab == TAB_GB ? "No Game Boy games in" : "No Game Boy Color games in", C_TEXT);
+		fit_text(dir, sizeof(dir), TF_BODY, px * 5, folder, r.w - px * 16);
+		ui_font_text(scr, TF_BODY, r.w / 2, r.h / 2, px * 5, dir, C_GOLD, 0);
+		ui_font_text(scr, TF_BODY, r.w / 2, r.h / 2 + px * 14, px * 4, "Its folder can be chosen in Settings > Folders.", C_DIM, 0);
+	} else if (nGames == 0) {
 		ui_label(scr, r.w / 2, r.h / 2 - px * 14, px * 6, "No supported games in", C_TEXT);
 		char dir[300];
 		fit_text(dir, sizeof(dir), TF_BODY, px * 5, cfg->romDir, r.w - px * 16);
@@ -1887,7 +2118,7 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 				draw_brand(scr, games[i].flag, right - fw, t.y + (t.h - fh) / 2, fh);
 				right -= fw + px * 4;
 			}
-			if (!games[i].supported && cfg->showAll) {
+			if (!games[i].supported && cfg->showAll && libTab == TAB_GBA) {
 				int tagW = ui_label_width(scr, px * 4, "Single screen only") + px * 6;
 				SDL_Rect tg = { right - tagW, t.y + (t.h - px * 11) / 2, tagW, px * 11 };
 				ui_fill_round(scr, tg, C_TAG, px * 2);
@@ -1934,7 +2165,7 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 			int fw = brandH[games[i].flag] ? brandW[games[i].flag] * fh / brandH[games[i].flag] : 0;
 			draw_brand(scr, games[i].flag, t.x + t.w - fw - px * 3, t.y + t.h - fh - px * 3, fh);
 		}
-		if (!games[i].supported && cfg->showAll) {
+		if (!games[i].supported && cfg->showAll && libTab == TAB_GBA) {
 			int tagW = ui_label_width(scr, px * 4, "Single screen only") + px * 6;
 			SDL_Rect tg = { t.x + t.w - tagW - px * 3, t.y + px * 3, tagW, px * 11 };
 			ui_fill_round(scr, tg, C_TAG, px * 2);
@@ -2828,7 +3059,9 @@ static void states_switch(Config* cfg) {
  * GbaDsActivity) and kept as a token by ra.c. */
 static bool pickPending, raDialogPending;
 static int pickFor; /* PICK_ROMS, PICK_SAVES or PICK_DATA: what the picker's folder is for */
-enum { PICK_ROMS, PICK_SAVES, PICK_DATA };
+/* (GBA Duo: also the Game Boy tabs' ROM folders, and the folder of a tab's gamelist.xml) */
+enum { PICK_ROMS, PICK_SAVES, PICK_DATA, PICK_GB, PICK_GBC, PICK_GAMELIST };
+static int foldersPage; /* 0: Folders, 1: GBA Duo's tabs (folders and names) */
 static int settingsMsgRow; /* the row settingsMsg is about: shown in place of its text */
 static bool foldersOpen;
 static int foldersSel;
@@ -3011,7 +3244,7 @@ static void settings_activate(Config* cfg, int row) {
 		android_rotation_set((android_rotation_get() + 1) % 3);
 		return;
 	case ROW_FOLDERS:
-		foldersOpen = true, foldersSel = 0;
+		foldersOpen = true, foldersSel = 0, foldersPage = 0;
 		return;
 	case ROW_STATES:
 		states_switch(cfg);
@@ -3122,6 +3355,27 @@ static bool settings_poll(Config* cfg) {
 		data_folder_picked(path);
 		return false;
 	}
+	if (pickFor == PICK_GB || pickFor == PICK_GBC) {
+		char* dst = pickFor == PICK_GB ? cfg->gbDir : cfg->gbcDir;
+		snprintf(dst, sizeof(cfg->gbDir), "%s", path);
+		save_library_cfg(cfg);
+		fprintf(stderr, "library: %s games from %s\n", pickFor == PICK_GB ? "Game Boy" : "Game Boy Color", path);
+		return true;
+	}
+	if (pickFor >= PICK_GAMELIST && pickFor < PICK_GAMELIST + TAB_COUNT) {
+		int t = pickFor - PICK_GAMELIST;
+		char file[1100];
+		snprintf(file, sizeof(file), "%s/gamelist.xml", path);
+		struct stat st;
+		if (stat(file, &st) != 0) {
+			snprintf(settingsMsg, sizeof(settingsMsg), tr("There's no gamelist.xml in that folder."));
+			return false;
+		}
+		snprintf(cfg->gamelistDir[t], sizeof(cfg->gamelistDir[t]), "%s", path);
+		save_library_cfg(cfg);
+		fprintf(stderr, "library: %s names from %s\n", tabNames[t], file);
+		return true;
+	}
 	if (pickFor == PICK_SAVES) {
 		if (!can_write_in(path)) {
 			snprintf(settingsMsg, sizeof(settingsMsg),
@@ -3141,18 +3395,29 @@ static bool settings_poll(Config* cfg) {
 
 /* ------------------------------------------------------------ Settings > Folders (Android) */
 
-enum { FB_ROMS, FB_SAVES, FB_BESIDE, FB_TYPE, FB_DATA, FB_BACK };
+enum { FB_ROMS, FB_SAVES, FB_BESIDE, FB_TYPE, FB_DATA, FB_BACK,
+       /* GBA Duo's tabs */
+       FB_TABS, FB_GB, FB_GBC, FB_GB_BESIDE, FB_GL_GBA, FB_GL_GB, FB_GL_GBC, FB_GL_FILES };
+#define FOLDERS_MAX 10
 
 static int folders_buttons(const Config* cfg, int* ids) {
 	int n = 0;
+	if (foldersPage == 1) {
+		ids[n++] = FB_GB, ids[n++] = FB_GBC;
+		if (cfg->gbDir[0] || cfg->gbcDir[0]) ids[n++] = FB_GB_BESIDE;
+		ids[n++] = FB_GL_GBA, ids[n++] = FB_GL_GB, ids[n++] = FB_GL_GBC;
+		if (cfg->gamelistDir[0][0] || cfg->gamelistDir[1][0] || cfg->gamelistDir[2][0]) ids[n++] = FB_GL_FILES;
+		ids[n++] = FB_BACK;
+		return n;
+	}
 	ids[n++] = FB_ROMS, ids[n++] = FB_SAVES;
 	if (cfg->saveDir[0]) ids[n++] = FB_BESIDE;
-	ids[n++] = FB_TYPE, ids[n++] = FB_DATA, ids[n++] = FB_BACK;
+	ids[n++] = FB_TYPE, ids[n++] = FB_DATA, ids[n++] = FB_TABS, ids[n++] = FB_BACK;
 	return n;
 }
 
 typedef struct {
-	SDL_Rect panel, text, btn[6];
+	SDL_Rect panel, text, btn[FOLDERS_MAX];
 	float px;
 } FoldersGeom;
 
@@ -3161,7 +3426,7 @@ static FoldersGeom folders_geom(int scr, int nb) {
 	SDL_Rect r = screens[scr].rect;
 	float px = ui_px(scr);
 	g.px = px;
-	int m = px * 6, rowH = nb > 5 ? px * 12 : px * 14, gap = px * 3;
+	int m = px * 6, rowH = nb > 7 ? px * 10 : nb > 5 ? px * 12 : px * 14, gap = nb > 7 ? px * 2 : px * 3;
 	g.panel = (SDL_Rect) { m, m, r.w - m * 2, r.h - m * 2 };
 	int y = g.panel.y + g.panel.h - px * 6;
 	for (int i = nb - 1; i >= 0; --i) {
@@ -3174,18 +3439,42 @@ static FoldersGeom folders_geom(int scr, int nb) {
 	return g;
 }
 
+/* GBA Duo: the tabs' page's text: where each tab's games and names come from */
+static void tabs_text(const Config* cfg, char* line, size_t n) {
+	char gbaNames[1200], gbNames[1200], gbcNames[1200];
+	char* names[3] = { gbaNames, gbNames, gbcNames };
+	for (int t = 0; t < TAB_COUNT; ++t) {
+		if (cfg->gamelistDir[t][0]) snprintf(names[t], 1200, tr("from %s/gamelist.xml"), cfg->gamelistDir[t]);
+		else snprintf(names[t], 1200, "%s", tr("the file names"));
+	}
+	snprintf(line, n,
+	         tr("Game Boy games are read from %s, Game Boy Color games from %s. Names: GBA %s; GB %s; GBC %s. "
+	            "Switch tabs with L2 / R2 or by touching them."),
+	         cfg->gbDir[0] ? cfg->gbDir : tr("the gb folder next to the GBA one"),
+	         cfg->gbcDir[0] ? cfg->gbcDir : tr("the gbc folder next to the GBA one"), gbaNames, gbNames, gbcNames);
+}
+
 static void draw_folders(const Config* cfg, int scr, int sel) {
-	int ids[6];
+	int ids[FOLDERS_MAX];
 	int nb = folders_buttons(cfg, ids);
 	FoldersGeom g = folders_geom(scr, nb);
 	float px = g.px;
 	ui_dim(scr, 200);
 	ui_fill_round(scr, g.panel, C_HEADER, px * 4);
-	ui_label(scr, g.panel.x + g.panel.w / 2, g.panel.y + px * 12, px * 6, "Folders", C_TEXT);
+	ui_label(scr, g.panel.x + g.panel.w / 2, g.panel.y + px * 12, px * 6, foldersPage ? "GB and GBC tabs" : "Folders", C_TEXT);
 	for (int i = 0; i < nb; ++i) {
 		SDL_Rect b = g.btn[i];
 		const char* label = ids[i] == FB_ROMS   ? N_("Choose ROM folder"): ids[i] == FB_SAVES  ? N_("Choose save folder"): ids[i] == FB_BESIDE ? N_("Keep saves next to the games"): ids[i] == FB_TYPE   ? (srm_saves(cfg) ? N_("Save files: .srm (RetroArch's)"): N_("Save files: .sav"))
-		                  : ids[i] == FB_DATA   ? N_("Choose GBA DS folder"): "Back";
+		                  : ids[i] == FB_DATA   ? N_("Choose GBA DS folder")
+		                  : ids[i] == FB_TABS   ? "Game Boy tabs: folders and names"
+		                  : ids[i] == FB_GB     ? "Choose Game Boy ROM folder"
+		                  : ids[i] == FB_GBC    ? "Choose Game Boy Color ROM folder"
+		                  : ids[i] == FB_GB_BESIDE ? "Game Boy folders next to the GBA one"
+		                  : ids[i] == FB_GL_GBA ? "GBA names: choose gamelist.xml folder"
+		                  : ids[i] == FB_GL_GB  ? "GB names: choose gamelist.xml folder"
+		                  : ids[i] == FB_GL_GBC ? "GBC names: choose gamelist.xml folder"
+		                  : ids[i] == FB_GL_FILES ? "Names from the files for every tab"
+		                                        : "Back";
 		ui_key(scr, b, px * 3, i == sel ? KEY_SEL : KEY_PLAIN);
 		ui_label(scr, b.x + b.w / 2, b.y + b.h / 2, px * 5, label, C_TEXT);
 	}
@@ -3194,8 +3483,14 @@ static void draw_folders(const Config* cfg, int scr, int sel) {
 	ui_clip(scr, &clip);
 	char line[1600];
 	if (pickPending) snprintf(line, sizeof(line), tr("Choose a folder in Android's file picker..."));
+	else if (foldersPage == 1) tabs_text(cfg, line, sizeof(line));
 	else folders_text(cfg, line, sizeof(line));
 	y = draw_wrapped(scr, tx, y, tw, px, line, C_TEXT);
+	if (foldersPage == 1) {
+		if (settingsMsg[0]) draw_wrapped(scr, tx, y + px * 3, tw, px, settingsMsg, C_GOLD);
+		ui_clip(scr, NULL);
+		return;
+	}
 	/* GBA DS's own folder, and where it's going */
 	char want[1024];
 	const char* home = android_home();
@@ -3216,7 +3511,7 @@ static void draw_folders(const Config* cfg, int scr, int sel) {
 
 /* One step of the Folders panel; false once it's closed. */
 static bool folders_input(Config* cfg, int ls) {
-	int ids[6];
+	int ids[FOLDERS_MAX];
 	int nb = folders_buttons(cfg, ids);
 	if (foldersSel >= nb) foldersSel = nb - 1;
 	int act = -1;
@@ -3256,8 +3551,37 @@ static bool folders_input(Config* cfg, int ls) {
 		save_library_cfg(cfg);
 		fprintf(stderr, "library: saves as .%s\n", cfg->saveExt);
 		break;
+	case FB_TABS:
+		foldersPage = 1, foldersSel = 0;
+		break;
+	case FB_GB:
+	case FB_GBC:
+	case FB_GL_GBA:
+	case FB_GL_GB:
+	case FB_GL_GBC:
+		if (pickPending) break;
+		pickFor = act == FB_GB ? PICK_GB : act == FB_GBC ? PICK_GBC : PICK_GAMELIST + (act - FB_GL_GBA);
+		if (android_pick_folder()) pickPending = true;
+		else snprintf(settingsMsg, sizeof(settingsMsg), tr("Couldn't open the file picker."));
+		break;
+	case FB_GB_BESIDE:
+		cfg->gbDir[0] = cfg->gbcDir[0] = 0;
+		save_library_cfg(cfg);
+		snprintf(settingsMsg, sizeof(settingsMsg), "%s", tr("Game Boy games are read from the gb and gbc folders next to the GBA one."));
+		foldersSel = 0;
+		break;
+	case FB_GL_FILES:
+		for (int t = 0; t < TAB_COUNT; ++t) cfg->gamelistDir[t][0] = 0;
+		save_library_cfg(cfg);
+		snprintf(settingsMsg, sizeof(settingsMsg), "%s", tr("Every tab shows the games' file names."));
+		foldersSel = 0;
+		break;
 	case FB_BACK:
 		settingsMsg[0] = 0;
+		if (foldersPage == 1) {
+			foldersPage = 0, foldersSel = 0;
+			break;
+		}
 		return false;
 	default:
 		break;
@@ -3967,19 +4291,25 @@ bool library_run(Config* cfg, char* outPath, size_t outSize) {
 		scan(cfg);
 		trace_since("library: scan done", tLib);
 	} else {
-		for (int i = 0; i < nGames; ++i) {
+		for (int i = 0; i < nAll; ++i) {
 			struct stat st;
-			if (strcmp(games[i].path, last) || stat(games[i].path, &st) != 0) continue;
-			const char* file = strrchr(games[i].path, '/');
-			entry_patches(cfg, &games[i], file ? file + 1 : games[i].path, (long long) st.st_size, (long long) st.st_mtime);
+			if (strcmp(allGames[i].path, last) || stat(allGames[i].path, &st) != 0) continue;
+			const char* file = strrchr(allGames[i].path, '/');
+			entry_patches(cfg, &allGames[i], file ? file + 1 : allGames[i].path, (long long) st.st_size, (long long) st.st_mtime);
 		}
-		fprintf(stderr, "library: %d game(s), folders unchanged\n", nGames);
-		sort_games(cfg); /* (a game just played comes first in Recently played) */
-		free_tiles();
+		fprintf(stderr, "library: %d game(s), folders unchanged\n", nAll);
+		tab_build(cfg); /* (sorted again: a game just played comes first in Recently played) */
 		trace_since("library: list kept (folders unchanged)", tLib);
 	}
 	thumbFor = -2;
 
+	/* (the last game played: its tab is the one shown) */
+	for (int i = 0; i < nAll; ++i) {
+		if (!strcmp(allGames[i].path, last) && allGames[i].sys != libTab) {
+			tab_set(cfg, allGames[i].sys);
+			break;
+		}
+	}
 	int sel = nGames ? 0 : -1;
 	for (int i = 0; i < nGames; ++i) {
 		if (!strcmp(games[i].path, last)) sel = i;
@@ -4249,12 +4579,26 @@ bool library_run(Config* cfg, char* outPath, size_t outSize) {
 			continue;
 		}
 
+		/* GBA Duo: L2 / R2 turn to the tab before / after */
+		if (btn_pressed(B_L2) || btn_pressed(B_R2)) {
+			tab_set(cfg, libTab + (btn_pressed(B_R2) ? 1 : -1));
+			sel = nGames ? 0 : -1, scroll = 0;
+			if (!nGames) barFocus = true, barSel = 2 + libTab;
+			else if (barFocus && barSel >= 2) barSel = 2 + libTab;
+		}
+		if (!nGames && nAll && !barFocus) barFocus = true, barSel = 2 + libTab; /* (an empty tab: the D-pad on the tabs) */
 		if (barFocus) {
 			/* on the sort bar: Left / Right pick a button, A applies it, Down goes back to the games */
-			if (btn_pressed(B_LEFT)) barSel = 0;
-			if (btn_pressed(B_RIGHT)) barSel = 1;
-			if (btn_pressed(B_DOWN)) barFocus = false;
-			if (btn_pressed(B_A) || btn_pressed(B_START)) sel = set_sort(cfg, barSel, sel);
+			/* (GBA Duo: buttons 2 to 4 are the tabs) */
+			if (btn_pressed(B_LEFT)) barSel = SDL_max(nGames ? 0 : 2, barSel - 1);
+			if (btn_pressed(B_RIGHT)) barSel = SDL_min(1 + TAB_COUNT, barSel + 1);
+			if (btn_pressed(B_DOWN) && nGames) barFocus = false;
+			if (btn_pressed(B_A) || btn_pressed(B_START)) {
+				if (barSel >= 2) {
+					tab_set(cfg, barSel - 2);
+					sel = nGames ? 0 : -1, scroll = 0;
+				} else if (nGames) sel = set_sort(cfg, barSel, sel);
+			}
 		} else if (nGames) {
 			if (btn_pressed(B_Y) && sel >= 0) {
 				/* Y: the selected game a favorite, or not any more */
@@ -4341,6 +4685,15 @@ bool library_run(Config* cfg, char* outPath, size_t outSize) {
 				if (p.y >= g.headerH) {
 					SDL_Point pt = { p.x, p.y };
 					bool used = false;
+					for (int t = 0; t < TAB_COUNT && nAll && !used; ++t) {
+						SDL_Rect b = tab_button(ls, &g, scroll, t);
+						if (SDL_PointInRect(&pt, &b)) {
+							used = true;
+							barFocus = false;
+							tab_set(cfg, t);
+							sel = nGames ? 0 : -1, scroll = 0;
+						}
+					}
 					for (int w = 0; w < 2 && nGames && !used; ++w) {
 						SDL_Rect b = sort_button(ls, &g, scroll, w);
 						if (SDL_PointInRect(&pt, &b)) {

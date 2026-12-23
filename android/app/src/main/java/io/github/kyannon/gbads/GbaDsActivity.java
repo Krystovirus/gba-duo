@@ -144,7 +144,7 @@ public class GbaDsActivity extends SDLActivity {
     private File dataFolder() {
         File appDir = getExternalFilesDir(null);
         if (appDir == null) appDir = getFilesDir();
-        File shared = new File(Environment.getExternalStorageDirectory(), "GBA DS");
+        File shared = new File(Environment.getExternalStorageDirectory(), "GBA Duo");
         boolean canShare = Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager();
         String now = LauncherActivity.dataFolderSetting(this, "data_dir_now");
         if (canShare && now != null && !new File(now).equals(shared) && !shared.isDirectory()) return shared;
@@ -620,7 +620,7 @@ public class GbaDsActivity extends SDLActivity {
 
     /* ------------------------------------------------------------ updates */
 
-    private static final String INSTALL_STATUS = "io.github.kyannon.gbads.INSTALL_STATUS";
+    private static final String INSTALL_STATUS = "io.github.krystovirus.gbaduo.INSTALL_STATUS";
 
     /** 1 asking to confirm, 2 installed, -1 failed, -2 cancelled, -3 another key, -4 no room, -5 older build (android.h). */
     static native void nativeInstallResult(int state, String message);

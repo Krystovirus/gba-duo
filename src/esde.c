@@ -48,12 +48,12 @@ static const char* const GBA_BODY =
 	"        <platform>gba</platform>\n"
 	"        <theme>gba</theme>\n";
 
-#define RULE_OPEN "<emulator name=\"GBA-DS\">"
+#define RULE_OPEN "<emulator name=\"GBA-DUO\">" /* (GBA Duo: its own entry, beside GBA DS's) */
 static const char* const RULE =
 	"    " RULE_OPEN "\n"
 	"        <!-- gba-ds: GBA DS, added by GBA DS (Settings > GBA DS in ES-DE); switching that off takes it out -->\n"
 	"        <rule type=\"androidpackage\">\n"
-	"            <entry>io.github.kyannon.gbads/.LauncherActivity</entry>\n"
+	"            <entry>io.github.krystovirus.gbaduo/io.github.kyannon.gbads.LauncherActivity</entry>\n"
 	"        </rule>\n"
 	"    </emulator>\n";
 
