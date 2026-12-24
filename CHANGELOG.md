@@ -1,5 +1,10 @@
 # Changelog
 
+## GBA Duo v1.0.1 (not yet released)
+
+### New
+- GBA Duo's own logo (GBA in Jost Bold Italic, DUO in Orbitron) in the game list, on the generated bezel and as the app's icon.
+
 ## GBA Duo v1.0.0 (2026-12-24)
 
 The first release of GBA Duo, a fork of GBA DS v1.9.5 (below) for the Retroid Pocket Duo and other dual-screen Android devices.

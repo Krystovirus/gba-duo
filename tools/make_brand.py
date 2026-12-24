@@ -33,14 +33,16 @@ def sized(path, cap):
     return ImageFont.truetype(path, round(1000 * cap / (b[3] - b[1])))
 
 
-def logo(futura, gamecuben):
-    """GBA (Futura Bold Italic) + DS (Gamecuben, 75% height), white with a thick navy outline."""
+def logo(futura, gamecuben, second="DS"):
+    """GBA (Futura Bold Italic) + DS (Gamecuben, 75% height), white with a thick navy outline.
+    (GBA Duo: GBA in Jost Bold Italic, assets/fonts, and DUO in Orbitron Black, assets/brand/fonts:
+    tools/make_brand.py --duo, which changes only the logo.)"""
     cap = 400
     fut, gc = sized(futura, cap), sized(gamecuben, cap * 0.75)
     sw = 88                      # outline thickness
     track, wgap = 0.012, 0.13    # letter spacing removed / gap between words, x cap height
     glyphs, x = [], 0.0
-    for word, font in (("GBA", fut), ("DS", gc)):
+    for word, font in (("GBA", fut), (second, gc)):
         if glyphs:
             x += wgap * cap
         for c in word:
@@ -198,7 +200,32 @@ def png_bytes(img):
     return buf.getvalue()
 
 
+def duo():
+    """GBA Duo's logo, from fonts in the repository, put in place of the logo in src/brand_data.c
+    (the buttons and flags, drawn with Futura, are kept as they are)."""
+    import re
+    full = logo(os.path.join(ROOT, "assets", "fonts", "Jost-700-BoldItalic.ttf"),
+                os.path.join(ROOT, "assets", "brand", "fonts", "Orbitron-Black.ttf"), "DUO")
+    out = os.path.join(ROOT, "assets", "brand")
+    full.save(os.path.join(out, "gba-duo-logo.png"))
+    full.resize((1024, round(full.height * 1024 / full.width)), Image.LANCZOS).save(
+        os.path.join(out, "gba-duo-logo-1024.png"))
+    data = png_bytes(scale_h(full, 192))
+    rows = [f"static const unsigned char logo_png[{len(data)}] = {{"]
+    for i in range(0, len(data), 20):
+        rows.append("\t" + ", ".join(str(b) for b in data[i:i + 20]) + ",")
+    rows.append("};")
+    path = os.path.join(ROOT, "src", "brand_data.c")
+    src = open(path).read()
+    src, n = re.subn(r"static const unsigned char logo_png\[\d+\] = \{.*?\n\};", lambda m: "\n".join(rows), src, count=1, flags=re.S)
+    assert n == 1, "logo_png not found"
+    open(path, "w").write(src)
+    print("logo:", scale_h(full, 192).size)
+
+
 def main():
+    if sys.argv[1:] == ["--duo"]:
+        return duo()
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     futura, gamecuben = sys.argv[1], sys.argv[2]

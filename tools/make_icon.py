@@ -128,7 +128,8 @@ def main():
 
     cap = 400
     place(img, word("GBA", futura, cap, 88), tuple(k(v) for v in top), fill=0.80)
-    place(img, word("DS", gamecuben, cap, 88), tuple(k(v) for v in bot), fill=0.66)
+    # (GBA Duo: GBADS_ICON_WORD=DUO, with Jost Bold Italic and assets/brand/fonts/Orbitron-Black.ttf)
+    place(img, word(os.environ.get("GBADS_ICON_WORD", "DS"), gamecuben, cap, 88), tuple(k(v) for v in bot), fill=0.66)
 
     # grey border around the edge of the image
     ImageDraw.Draw(img).rectangle((0, 0, S - 1, S - 1), outline=BORDER, width=k(12))
