@@ -15,4 +15,4 @@
 ## Known issues
 
 - Not checked yet in a dungeon or in Subrosia: the map picture there is the game's own, but how it opens hasn't been watched.
-- Oracle of Ages has no map profile yet: its map can't be opened until later in the game than a test run got to.
+- Oracle of Ages has its own profile (docs/games/zelda-oracle-of-ages.md).

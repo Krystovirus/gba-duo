@@ -18543,6 +18543,22 @@ static const MapProfile profiles[] = {
 		.mem = { { 0xCE64, 0xFF, 0x01, 1 } },
 		.room = { { 0xDA00, 0xFF, 0, 1 }, { 0xDA01, 0xFF, 0, 1 } },
 	},
+	/* GBA Duo: The Legend of Zelda: Oracle of Ages (docs/games/zelda-oracle-of-ages.md). As
+	 * Seasons': SELECT's map (wOpenedMenuType 0xCBCB, 2), only while menus aren't disabled
+	 * (wMenuDisabled 0xCC02: Impa's escort in the opening); room key wActiveRoom / wActiveGroup,
+	 * Ages' 0xCC30 / 0xCC2D. */
+	{
+		.codes = { "cfug" },
+		.gbId = { 0x7fa5e178 },
+		.title = "The Legend of Zelda: Oracle of Ages",
+		.open = { { K_SELECT, 6 } },
+		.settleMax = 150, .openWithin = 60, .stableFrames = 10, .maxDiff = 120,
+		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
+		.bgColor = 0xFFFFFF, .tolerance = 24, .minForeground = 6000,
+		.live = { { 0xCBCB, 0xFF, 0x00, 1 }, { 0xCC02, 0xFF, 0x00, 1 } },
+		.mem = { { 0xCBCB, 0xFF, 0x02, 1 } },
+		.room = { { 0xCC30, 0xFF, 0, 1 }, { 0xCC2D, 0xFF, 0, 1 } },
+	},
 	/* PRELIMINARY (pokemon-preliminary): see docs/pokemon-ideas.md. One entry per engine (the USA and Europe releases) */
 #define PK_PROFILE(ENGINE_LOGO, TITLE, ...) \
 	{ \
