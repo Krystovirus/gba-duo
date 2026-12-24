@@ -1,5 +1,5 @@
 /* GBA Duo: the link to Dolphin over the network (dlink.h, docs/DOLPHIN-LINK.md). */
-#if !defined(__wasi__) && !defined(__3DS__)
+#if !defined(__wasi__) && !defined(__3DS__) && !defined(GBADS_ARMGBA) /* (armGBA, the 3DS's core: no mGBA, no link) */
 /* (mGBA's first: emu.h has its own GBA_H, the screen's height, which would hide gba.h) */
 #include <mgba/core/core.h>
 #include <mgba/internal/gba/gba.h>

@@ -14,7 +14,7 @@
 
 #include "emu.h"
 
-#if !defined(__wasi__) && !defined(__3DS__)
+#if !defined(__wasi__) && !defined(__3DS__) && !defined(GBADS_ARMGBA) /* (armGBA, the 3DS's core: no mGBA, no link) */
 #define DLINK 1
 #endif
 
