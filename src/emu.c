@@ -163,6 +163,7 @@ static void bg_draw_scanline(int y);
 static void wide_resync(Emu* e);
 static void wide_release(Emu* e);
 static void gbw_release(Emu* e);
+static void gbw_forget(void);
 
 /* ---------------------------------------------- patches (GEN-9) */
 /* Which patches the game applies (emu_patch_plan): every core that opens
@@ -1000,6 +1001,7 @@ void emu_reset(Emu* e) {
 	if (e->gbBorder) gb_border_snapshot(e);
 	split_resync(e);
 	wide_resync(e);
+	gbw_forget();
 }
 
 size_t emu_state_size(Emu* e) {
@@ -1062,6 +1064,7 @@ bool emu_state_load(Emu* e, const void* buf) {
 	rtc_pin(e);
 	split_resync(e);
 	wide_resync(e);
+	gbw_forget();
 	return ok;
 }
 
@@ -1091,6 +1094,7 @@ bool emu_rewind_step(Emu* e) {
 	if (rewindOwner != e || !mCoreRewindRestore(&rewindCtx, e->core, 1)) return false;
 	split_resync(e);
 	wide_resync(e);
+	gbw_forget();
 	return true;
 }
 
@@ -1377,6 +1381,7 @@ static bool state_load_mem(Emu* e, const void* b, size_t n, int flags) {
 	bg_still_forget(e);
 	split_resync(e);
 	wide_resync(e);
+	gbw_forget();
 	return ok;
 }
 
@@ -3496,6 +3501,7 @@ bool emu_wide_on(Emu* e, const EmuWide* w) {
 	wide.reset = r->reset, r->reset = wide_reset;
 	wide.installed = wide.on = true;
 	wide_resync(e);
+	gbw_forget();
 	fprintf(stderr, "widescreen: %d:%d, %d x %d (margins %d)\n", w->num, w->den, w->w, w->h, m);
 	return true;
 }
@@ -3531,6 +3537,7 @@ bool emu_wide_set(Emu* e, const EmuWide* w) {
  * border. What the margins show is only as good as what the game left in its map: the rules
  * per game are for later (profiles). */
 #include <mgba/internal/gb/renderers/software.h>
+#include <mgba/internal/gb/io.h>
 
 #define GBW_W 256
 #define GBW_M 48
@@ -3546,6 +3553,20 @@ typedef struct {
 	bool winL[GB_VIDEO_VERTICAL_PIXELS], winR[GB_VIDEO_VERTICAL_PIXELS];
 	void (*drawRange)(struct GBVideoRenderer*, int, int, int);
 	void (*finishScanline)(struct GBVideoRenderer*, int);
+	void (*writeVRAM)(struct GBVideoRenderer*, uint16_t);
+	uint8_t (*writeVideoRegister)(struct GBVideoRenderer*, uint16_t, uint8_t);
+	/* How fresh each map entry is (gbw_fresh): the scroll, unwrapped (sx, sy: every SCX / SCY
+	 * change added as its shortest step), and for each entry of both maps the scroll when it
+	 * was last written and where on the screen it was then (px, py: in the screen's window
+	 * of the map, -48..207 across, -56..199 down). */
+	int32_t sx, sy;
+	uint8_t lastScx, lastScy;
+	bool written[2048];
+	int32_t wsx[2048], wsy[2048];
+	int16_t px[2048], py[2048];
+	/* each line's scroll and BG map, as the game drew it (gbw_compose reads the margins' entries) */
+	uint8_t lineScx[GB_VIDEO_VERTICAL_PIXELS], lineScy[GB_VIDEO_VERTICAL_PIXELS];
+	bool lineMap1[GB_VIDEO_VERTICAL_PIXELS], lineDrawn[GB_VIDEO_VERTICAL_PIXELS];
 } GbWide;
 static GbWide gbw;
 
@@ -3584,6 +3605,11 @@ static void gbw_draw(struct GBVideoRenderer* r, int startX, int endX, int y) {
 	}
 	gbw.drawRange(r, startX, endX, y);
 	if (!margins) return;
+	if (startX == 0) {
+		gbw.lineScx[y] = gbw.main->scx, gbw.lineScy[y] = gbw.main->scy;
+		gbw.lineMap1[y] = GBRegisterLCDCIsTileMap(gbw.main->lcdc);
+		gbw.lineDrawn[y] = true;
+	}
 	for (int k = 0; k < 2; ++k) gbw.drawRange(&gbw.ext[k].d, startX, endX, y);
 	/* (the window on this line: where it reaches each edge, that margin is left black) */
 	struct GBVideoSoftwareRenderer* m = gbw.main;
@@ -3595,6 +3621,51 @@ static void gbw_draw(struct GBVideoRenderer* r, int startX, int endX, int y) {
 		if (wx < GB_VIDEO_HORIZONTAL_PIXELS) gbw.winR[y] = true;
 	}
 }
+/* a coordinate in a window of the 256-pixel map starting at lo (the screen's window: lo -48 across, -56 down) */
+static int gbw_win(int v, int lo) {
+	return ((v - lo) & 255) + lo;
+}
+static void gbw_vram(struct GBVideoRenderer* r, uint16_t a) {
+	gbw.writeVRAM(r, a);
+	if ((struct GBVideoSoftwareRenderer*) r != gbw.main) return;
+	uint16_t o = a & 0x1FFF; /* (bank 1: the Game Boy Color's attributes for the same entry) */
+	if (o < 0x1800) return;
+	int i = o - 0x1800; /* (0-1023 the first map, 1024-2047 the second) */
+	int col = i & 31, row = (i >> 5) & 31;
+	gbw.written[i] = true;
+	gbw.wsx[i] = gbw.sx, gbw.wsy[i] = gbw.sy;
+	gbw.px[i] = (int16_t) gbw_win(col * 8 - gbw.main->scx, -GBW_M);
+	gbw.py[i] = (int16_t) gbw_win(row * 8 - gbw.main->scy, -56);
+}
+static int gbw_step(uint8_t from, uint8_t to) {
+	int d = (int) to - (int) from;
+	return d > 127 ? d - 256 : d < -128 ? d + 256 : d;
+}
+static uint8_t gbw_reg(struct GBVideoRenderer* r, uint16_t a, uint8_t v) {
+	uint8_t out = gbw.writeVideoRegister(r, a, v);
+	if ((struct GBVideoSoftwareRenderer*) r == gbw.main) {
+		if (a == GB_REG_SCX) gbw.sx += gbw_step(gbw.lastScx, v), gbw.lastScx = v;
+		if (a == GB_REG_SCY) gbw.sy += gbw_step(gbw.lastScy, v), gbw.lastScy = v;
+	}
+	return out;
+}
+/* whether the map entry at margin pixel (x across the screen, -48..-1 or 160..207; y down) holds
+ * what's there in the game's world now: written since the last time the scroll took it out of
+ * the screen's window (as the game would have written it anew, coming back into view) */
+static bool gbw_fresh(int x, int y) {
+	int mapx = (gbw.lineScx[y] + x) & 255, mapy = (gbw.lineScy[y] + y) & 255;
+	int i = (gbw.lineMap1[y] ? 1024 : 0) + (mapy >> 3) * 32 + (mapx >> 3);
+	if (!gbw.written[i]) return false;
+	int ex = gbw.px[i] - (gbw.sx - gbw.wsx[i]), ey = gbw.py[i] - (gbw.sy - gbw.wsy[i]);
+	return ex >= -GBW_M - 7 && ex < GB_VIDEO_HORIZONTAL_PIXELS + GBW_M && ey >= -56 - 7 && ey < 200;
+}
+/* forget what was written (a state loaded, a reset): nothing in the margins until the game writes it again */
+static void gbw_forget(void) {
+	if (!gbw.installed) return;
+	memset(gbw.written, 0, sizeof(gbw.written));
+	gbw.lastScx = gbw.main->scx, gbw.lastScy = gbw.main->scy;
+}
+
 static void gbw_scanline(struct GBVideoRenderer* r, int y) {
 	gbw.finishScanline(r, y);
 	if (!gbw.on || (struct GBVideoSoftwareRenderer*) r != gbw.main || y < 0 || y >= GB_VIDEO_VERTICAL_PIXELS) return;
@@ -3632,7 +3703,10 @@ static bool gbw_on(Emu* e) {
 	gbw.picX = e->picX, gbw.picY = e->picY;
 	gbw.drawRange = m->d.drawRange, m->d.drawRange = gbw_draw;
 	gbw.finishScanline = m->d.finishScanline, m->d.finishScanline = gbw_scanline;
+	gbw.writeVRAM = m->d.writeVRAM, m->d.writeVRAM = gbw_vram;
+	gbw.writeVideoRegister = m->d.writeVideoRegister, m->d.writeVideoRegister = gbw_reg;
 	gbw.installed = gbw.on = true;
+	gbw_forget();
 	fprintf(stderr, "gb wide: 16:9, %d x %d (margins %d)\n", GBW_W, GB_VIDEO_VERTICAL_PIXELS, GBW_M);
 	return true;
 }
@@ -3641,6 +3715,8 @@ static void gbw_release(Emu* e) {
 	if (!gbw.installed || !emu_is_gb(e) || e->core->board != gbw.gb) return;
 	gbw.main->d.drawRange = gbw.drawRange;
 	gbw.main->d.finishScanline = gbw.finishScanline;
+	gbw.main->d.writeVRAM = gbw.writeVRAM;
+	gbw.main->d.writeVideoRegister = gbw.writeVideoRegister;
 	free(gbw.buf[0]), free(gbw.buf[1]), free(gbw.out);
 	memset(&gbw, 0, sizeof(gbw));
 }
@@ -3667,6 +3743,12 @@ static const uint32_t* gbw_compose(const uint32_t* fb) {
 			for (int x = 0; x < GBW_M; ++x) rm[x] = 0xFF000000u; /* (black, opaque) */
 		} else memcpy(rm, gbw.buf[1] + y * W + W - GBW_M, GBW_M * 4);
 		if (gbw.winL[y]) for (int x = 0; x < GBW_M; ++x) o[x] = 0xFF000000u;
+		/* (what the game left in its map from somewhere else: black) */
+		if (!gbw.lineDrawn[y]) continue;
+		for (int x = 0; x < GBW_M; ++x) {
+			if (!gbw.winL[y] && !gbw_fresh(x - GBW_M, y)) o[x] = 0xFF000000u;
+			if (!gbw.winR[y] && !gbw_fresh(W + x, y)) rm[x] = 0xFF000000u;
+		}
 	}
 	return gbw.out;
 }
