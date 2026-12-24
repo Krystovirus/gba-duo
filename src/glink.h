@@ -1,4 +1,5 @@
-/* GBA Duo: a link cable between two GBA Duos over the network (docs/GBA-LINK.md).
+/* GBA Duo: a link cable between GBA Duos over the network, up to four GBAs (two Game Boys)
+ * (docs/GBA-LINK.md).
  *
  * Each device runs both GBAs: its own game, and a copy of the other player's
  * (its ROM and its state sent over when the cable goes in), joined by mGBA's
@@ -58,7 +59,9 @@ const char* glink_peer_ip(void);
 const char* glink_error(void);
 bool glink_active(void);          /* starting or linked: no rewind, no state loads, no cheats, no fast forward */
 bool glink_waiting(void);         /* linked, and the last frame waited for the other player's buttons */
-int glink_player(void);           /* 1 or 2 while linked, 0 otherwise */
+int glink_player(void);           /* this device's player (1-4) while linked, 0 otherwise */
+int glink_players(void);          /* how many while linked */
+bool glink_hosting(void);         /* this device is player 1 (the others joined it) */
 #else
 static inline void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title) { (void) e; (void) rom; (void) stateDir; (void) title; }
 static inline void glink_stop(Emu* e) { (void) e; }
@@ -73,6 +76,8 @@ static inline const char* glink_error(void) { return ""; }
 static inline bool glink_active(void) { return false; }
 static inline bool glink_waiting(void) { return false; }
 static inline int glink_player(void) { return 0; }
+static inline int glink_players(void) { return 0; }
+static inline bool glink_hosting(void) { return false; }
 #endif
 
 #endif

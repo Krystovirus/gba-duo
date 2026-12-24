@@ -1,4 +1,4 @@
-/* GBA Duo: a link cable between two GBA Duos over the network (glink.h, docs/GBA-LINK.md). */
+/* GBA Duo: a link cable between GBA Duos over the network (glink.h, docs/GBA-LINK.md). */
 /* (mGBA is built for release, NDEBUG: its cable's structures leave out their debugging fields
  * then, so this file must see them the same way) */
 #ifndef NDEBUG
@@ -51,18 +51,19 @@
 
 uint32_t doCrc32(const void* buf, size_t size); /* (libmgba's) */
 
-#define PROTO 2
+#define PROTO 3
 #define MAGIC 0x314C4447u     /* "GDL1" */
+#define MAXP 4                /* players: the GBA's cable takes four; the Game Boy's two */
 #define PEER_TTL 6.0          /* a device not heard from for this long is gone from the list */
 #define ANNOUNCE_EVERY 1.5
-#define RING 512              /* frames of buttons kept, each side's */
-#define DELAY 4               /* frames between a press and its frame: time for it to cross the network */
+#define RING 512              /* frames of buttons kept, each player's */
+#define DELAY 4               /* frames between a press and its frame: time for it to cross the network (twice, through player 1) */
 #define HASH_EVERY 120        /* frames between the memory checks */
 #define HASHES 16
 #define BLOB_MAX (40u * 1024 * 1024)
-#define WAIT_MS 14            /* the most a frame waits for the other player's buttons before the loop goes on */
+#define WAIT_MS 14            /* the most a frame waits for another player's buttons before the loop goes on */
 
-enum { M_HELLO = 1, M_ACCEPT, M_START, M_BLOB, M_INPUT, M_HASH, M_BYE };
+enum { M_HELLO = 1, M_ROSTER, M_BLOB, M_INPUT, M_HASH, M_DESYNC, M_BYE, M_DENY };
 enum { B_ROM = 0, B_STATE = 1 };
 
 typedef struct {
@@ -76,7 +77,14 @@ typedef struct {
 	char version[24], name[48], game[64], code[4];
 } Hello;
 
-/* ---- the network's side (the link's thread; N.lock) */
+typedef struct {
+	int sock;        /* (player 1's) a player's cable, -1: none */
+	uint32_t id;
+	char name[48], ip[48];
+} Member;
+
+/* ---- the network's side (the link's thread; N.lock). Player 1 (the device that accepted) has a
+ * cable to each other player and passes on what each sends; the others have one, to player 1. */
 static struct {
 	pthread_mutex_t lock, wlock;
 	pthread_cond_t cond;
@@ -87,7 +95,6 @@ static struct {
 	int myPlatform;
 	Found found[GLINK_MAX_PEERS];
 	int nFound;
-	int sock;      /* the cable (-1: none) */
 	int pend;      /* a device that connected and hasn't been accepted (-1: none) */
 	Hello pendHello;
 	bool pendHelloed;
@@ -95,22 +102,28 @@ static struct {
 	bool wantPick, wantOff;
 	char pickIp[48], pickName[48];
 	GlinkState state;
-	char peer[96], peerIp[48], error[192];
-	int player;    /* 0: this device is player 1 (it accepted), 1: player 2 (it asked) */
-	bool session;  /* both agreed: the games go over (glink_service) */
-	bool gone;     /* the other device went away */
-	/* what the other device sent */
-	uint8_t* blob[2];
-	size_t blobN[2];
-	bool gotStart;
+	char error[192];
+	char peer[160], peerIp[48]; /* who: player 1's name (or the others', on player 1), its address */
+	/* the session */
+	bool host;              /* this device is player 1 */
+	int hostSock;           /* the others: the cable to player 1 (-1: none); asking: the one being asked */
+	Member mem[MAXP];       /* player 1: the others, by player (mem[0] unused) */
+	int me, n;              /* this device's player (0-3) and how many there are */
+	char names[MAXP][48];
+	uint32_t epoch;         /* the roster's number: a new one, the games go over again */
+	bool roster;            /* there is a roster (the session is on) */
 	uint64_t rtcBase;
-	uint16_t keys[RING];
-	uint32_t keysAt[RING];
-	uint32_t hashAt[2][HASHES], hash[2][HASHES];
+	bool gone;              /* the session ended: N.error says why */
+	/* what the others sent, for this epoch */
+	uint8_t* blob[MAXP][2];
+	size_t blobN[MAXP][2];
+	uint16_t keys[MAXP][RING];
+	uint32_t keysAt[MAXP][RING];
+	uint32_t hashAt[MAXP][MAXP][HASHES], hash[MAXP][MAXP][HASHES]; /* [from][player][slot] */
 	bool desync;
-} N = { .lock = PTHREAD_MUTEX_INITIALIZER, .wlock = PTHREAD_MUTEX_INITIALIZER, .cond = PTHREAD_COND_INITIALIZER, .sock = -1, .pend = -1 };
+} N = { .lock = PTHREAD_MUTEX_INITIALIZER, .wlock = PTHREAD_MUTEX_INITIALIZER, .cond = PTHREAD_COND_INITIALIZER, .pend = -1, .hostSock = -1 };
 
-/* ---- the game thread's side: the two GBAs */
+/* ---- the game thread's side: the GBAs */
 typedef struct {
 	struct mLockstepUser d;
 	int id;
@@ -118,26 +131,27 @@ typedef struct {
 } User;
 
 static struct {
-	Emu* a;          /* this device's game */
-	Emu b;           /* the other player's copy */
-	bool bOpen;
+	Emu* a;            /* this device's game */
+	Emu other[MAXP];   /* the other players' copies */
+	bool otherOpen[MAXP];
 	char rom[1024], dir[1024];
-	int local;       /* this device's player: 0 or 1 */
-	Emu* core[2];    /* by player */
+	int local, n;      /* this device's player, how many */
+	Emu* core[MAXP];   /* by player */
 	struct GBASIOLockstepCoordinator coord;
-	struct GBASIOLockstepDriver drv[2];
-	User user[2];
+	struct GBASIOLockstepDriver drv[MAXP];
+	User user[MAXP];
 	struct GBASIODriver* before; /* the driver this device's game had (the Game Boy Player's, or none) */
 	bool linked, snap, sent;
-	bool gb;             /* Game Boy games: mGBA's Game Boy cable (GBSIOLockstep) instead of the GBA's */
-	uint32_t frame[2];   /* frames run by each player since the cable went in */
-	bool started[2];     /* this frame's buttons given */
-	bool begun;          /* this device's frame under way (its buttons sent) */
+	bool gb;           /* Game Boy games: mGBA's Game Boy cable (GBSIOLockstep) instead of the GBA's */
+	uint32_t epoch;
+	uint32_t frame[MAXP];  /* frames run by each player since the cable went in */
+	bool started[MAXP];    /* this frame's buttons given */
+	bool begun;            /* this device's frame under way (its buttons sent) */
 	uint16_t myKeys[RING];
 	uint64_t rtcBase;
 	int rtcOverride;
 	int64_t rtcValue;
-	uint32_t myHashAt[2][HASHES], myHash[2][HASHES];
+	uint32_t myHashAt[MAXP][HASHES], myHash[MAXP][HASHES];
 	bool waiting;
 	pthread_t sender;
 	bool senderOn;
@@ -195,11 +209,24 @@ static bool send_msg(int s, int type, const void* a, size_t an, const void* b, s
 	return ok;
 }
 
-static int cable(void) {
+/* (N.lock held) the sockets a message from this device goes to: player 1 to every other, the others to player 1 */
+static int targets(int* out) {
+	int k = 0;
+	if (N.host) {
+		for (int p = 1; p < MAXP; ++p)
+			if (N.mem[p].sock >= 0) out[k++] = N.mem[p].sock;
+	} else if (N.hostSock >= 0) {
+		out[k++] = N.hostSock;
+	}
+	return k;
+}
+
+static void send_out(int type, const void* a, size_t an, const void* b, size_t bn) {
+	int t[MAXP];
 	pthread_mutex_lock(&N.lock);
-	int s = N.sock;
+	int k = targets(t);
 	pthread_mutex_unlock(&N.lock);
-	return s;
+	for (int i = 0; i < k; ++i) send_msg(t[i], type, a, an, b, bn);
 }
 
 static void device_name(char* out, size_t n) {
@@ -317,58 +344,98 @@ static Hello my_hello(void) {
 	return h;
 }
 
-/* (N.lock held) the cable goes in on s: this device is player `player`; both sides go on to the games */
-static void begin_session(int s, int player, const char* nameIn, const char* ipIn) {
-	char name[96], ip[48];
-	snprintf(name, sizeof(name), "%s", nameIn); /* (copies: they may be N.peer and N.peerIp themselves) */
-	snprintf(ip, sizeof(ip), "%s", ipIn);
-	N.sock = s;
-	N.player = player;
-	N.session = true;
-	N.gone = false;
-	N.desync = false;
-	N.state = GL_STARTING;
-	N.gotStart = false;
-	for (int i = 0; i < 2; ++i) free(N.blob[i]), N.blob[i] = NULL, N.blobN[i] = 0;
-	memset(N.keysAt, 0xFF, sizeof(N.keysAt));
-	memset(N.hashAt, 0xFF, sizeof(N.hashAt));
-	snprintf(N.peer, sizeof(N.peer), "%s", name);
-	snprintf(N.peerIp, sizeof(N.peerIp), "%s", ip);
-	N.error[0] = 0;
-	fprintf(stderr, "gba link: linking with %s (%s), this device is player %d\n", name, ip, player + 1);
-	if (player == 0) {
-		/* player 1 says when the games' clock starts: both devices' cartridge clocks are this, plus their frames */
-		uint8_t st[12];
-		uint64_t ms = (uint64_t) time(NULL) * 1000u;
-		put32(st, (uint32_t) ms), put32(st + 4, (uint32_t) (ms >> 32)), put32(st + 8, DELAY);
-		N.rtcBase = ms;
-		N.gotStart = true;
-		pthread_mutex_unlock(&N.lock);
-		send_msg(s, M_START, st, sizeof(st), NULL, 0);
-		pthread_mutex_lock(&N.lock);
-	}
-}
-
 static void drop(int* s) {
-	if (*s >= 0) close(*s);
+	if (*s >= 0) {
+		shutdown(*s, SHUT_RDWR);
+		close(*s);
+	}
 	*s = -1;
 }
 
-/* (N.lock held) the cable comes out, saying why (NULL: nothing to say) */
-static void end_link(const char* why, bool failed) {
-	if (N.sock >= 0) {
-		int s = N.sock;
-		N.sock = -1;
-		pthread_mutex_unlock(&N.lock);
-		send_msg(s, M_BYE, NULL, 0, NULL, 0);
-		shutdown(s, SHUT_RDWR);
-		close(s);
-		pthread_mutex_lock(&N.lock);
-	}
-	N.session = false;
+/* (N.lock held) everything of the session goes: the cables out, saying why (NULL: nothing to say) */
+static void end_session(const char* why, bool failed) {
+	int t[MAXP];
+	int k = targets(t);
+	pthread_mutex_unlock(&N.lock);
+	for (int i = 0; i < k; ++i) send_msg(t[i], M_BYE, NULL, 0, NULL, 0);
+	pthread_mutex_lock(&N.lock);
+	for (int p = 1; p < MAXP; ++p) drop(&N.mem[p].sock);
+	drop(&N.hostSock);
+	N.host = false;
+	N.roster = false;
+	N.n = 0;
+	N.gone = true;
 	N.state = failed ? GL_FAILED : GL_OFF;
 	if (why) snprintf(N.error, sizeof(N.error), "%s", why);
 	pthread_cond_broadcast(&N.cond);
+}
+
+/* (N.lock held) the roster's names, for the menu: the others' */
+static void peer_names(void) {
+	N.peer[0] = 0;
+	for (int p = 0; p < N.n; ++p) {
+		if (p == N.me) continue;
+		size_t l = strlen(N.peer);
+		snprintf(N.peer + l, sizeof(N.peer) - l, "%s%s", l ? ", " : "", N.names[p]);
+	}
+}
+
+/* (N.lock held) a new roster from player 1: the games go over again, numbered epoch */
+static void roster_reset(void) {
+	for (int p = 0; p < MAXP; ++p)
+		for (int k = 0; k < 2; ++k) free(N.blob[p][k]), N.blob[p][k] = NULL, N.blobN[p][k] = 0;
+	memset(N.keysAt, 0xFF, sizeof(N.keysAt));
+	memset(N.hashAt, 0xFF, sizeof(N.hashAt));
+	N.desync = false;
+	N.gone = false;
+	N.roster = true;
+	N.state = GL_STARTING;
+	N.error[0] = 0;
+	peer_names();
+	pthread_cond_broadcast(&N.cond);
+}
+
+/* (N.lock held; player 1) the players as they are now go out to everyone, and the games go over again.
+ * Players are numbered in the order they joined, left ones' places closed up. */
+static void host_roster(void) {
+	Member m[MAXP];
+	int n = 1;
+	for (int p = 1; p < MAXP; ++p)
+		if (N.mem[p].sock >= 0) m[n++] = N.mem[p];
+	for (int p = 1; p < MAXP; ++p) N.mem[p].sock = -1;
+	for (int p = 1; p < n; ++p) N.mem[p] = m[p];
+	if (n < 2) {
+		N.host = false;
+		N.roster = false;
+		N.n = 0;
+		N.gone = true;
+		N.state = GL_FAILED;
+		pthread_cond_broadcast(&N.cond);
+		return;
+	}
+	N.host = true;
+	N.me = 0;
+	N.n = n;
+	++N.epoch;
+	N.rtcBase = (uint64_t) time(NULL) * 1000u;
+	snprintf(N.names[0], sizeof(N.names[0]), "%s", N.myName);
+	for (int p = 1; p < n; ++p) snprintf(N.names[p], sizeof(N.names[p]), "%s", N.mem[p].name);
+	snprintf(N.peerIp, sizeof(N.peerIp), "%s", N.mem[1].ip);
+	roster_reset();
+	fprintf(stderr, "gba link: %d players (epoch %u), this device is player 1\n", n, N.epoch);
+	uint8_t r[20 + MAXP * 48];
+	memset(r, 0, sizeof(r));
+	put32(r, N.epoch), put32(r + 4, (uint32_t) n);
+	put32(r + 12, (uint32_t) N.rtcBase), put32(r + 16, (uint32_t) (N.rtcBase >> 32));
+	for (int p = 0; p < n; ++p) memcpy(r + 20 + p * 48, N.names[p], 48);
+	int socks[MAXP];
+	for (int p = 1; p < n; ++p) socks[p] = N.mem[p].sock;
+	pthread_mutex_unlock(&N.lock);
+	for (int p = 1; p < n; ++p) {
+		put32(r + 8, (uint32_t) p);
+		send_msg(socks[p], M_ROSTER, r, 20 + (size_t) n * 48, NULL, 0);
+	}
+	pthread_mutex_lock(&N.lock);
 }
 
 static bool hello_ok(const Hello* h, char* err, size_t errLen) {
@@ -387,54 +454,135 @@ static bool hello_ok(const Hello* h, char* err, size_t errLen) {
 	return true;
 }
 
-/* a message from the cable (N.lock not held) */
+static int max_players(void) {
+	return N.myPlatform == mPLATFORM_GB ? 2 : MAXP; /* (mGBA's Game Boy cable has two ends) */
+}
+
+/* (N.lock held) the device that asked is accepted: this one is (or stays) player 1 */
+static void accept_pend(void) {
+	int slot = 0;
+	for (int p = 1; p < MAXP && !slot; ++p)
+		if (N.mem[p].sock < 0 && p < max_players()) slot = p;
+	if (!slot || (!N.host && N.hostSock >= 0)) {
+		int s = N.pend;
+		N.pend = -1;
+		N.pendHelloed = false;
+		const char* why = tr("No room for another player");
+		pthread_mutex_unlock(&N.lock);
+		send_msg(s, M_DENY, why, strlen(why), NULL, 0);
+		close(s);
+		pthread_mutex_lock(&N.lock);
+		return;
+	}
+	Member* m = &N.mem[slot];
+	m->sock = N.pend;
+	m->id = N.pendHello.id;
+	snprintf(m->name, sizeof(m->name), "%s", N.pendHello.name);
+	snprintf(m->ip, sizeof(m->ip), "%s", N.pendIp);
+	N.pend = -1;
+	N.pendHelloed = false;
+	host_roster();
+}
+
+/* a message from player p's cable (player 1), or from player 1's (the others) (N.lock not held) */
 static void got(int s, int type, uint8_t* b, size_t n) {
 	pthread_mutex_lock(&N.lock);
-	if (s != N.sock) {
+	int from = -1; /* (player 1) the player whose cable it came on */
+	if (N.host) {
+		for (int p = 1; p < MAXP; ++p)
+			if (N.mem[p].sock == s) from = p;
+	} else if (s == N.hostSock) {
+		from = 0;
+	}
+	if (from < 0) {
 		pthread_mutex_unlock(&N.lock);
 		free(b);
 		return;
 	}
+	/* what player 1 passes on: to every other player but the one it came from */
+	int fwd[MAXP], nf = 0;
+	bool pass = false;
 	switch (type) {
-	case M_ACCEPT:
-		if (N.state == GL_ASKING) begin_session(s, 1, N.peer, N.peerIp);
-		break;
-	case M_START:
-		if (n >= 12) {
-			N.rtcBase = get32(b) | (uint64_t) get32(b + 4) << 32;
-			N.gotStart = true;
+	case M_ROSTER:
+		if (!N.host && n >= 20) {
+			uint32_t pl = get32(b + 4);
+			if (pl >= 2 && pl <= MAXP && n >= 20 + pl * 48) {
+				N.epoch = get32(b);
+				N.n = (int) pl;
+				N.me = (int) get32(b + 8);
+				N.rtcBase = get32(b + 12) | (uint64_t) get32(b + 16) << 32;
+				for (int p = 0; p < N.n; ++p) memcpy(N.names[p], b + 20 + p * 48, 48), N.names[p][47] = 0;
+				roster_reset();
+				fprintf(stderr, "gba link: %d players (epoch %u), this device is player %d\n", N.n, N.epoch, N.me + 1);
+			}
 		}
 		break;
 	case M_BLOB:
-		if (n >= 1 && b[0] <= B_STATE) {
-			int k = b[0];
-			free(N.blob[k]);
-			N.blob[k] = b, N.blobN[k] = n;
-			b = NULL;
-			fprintf(stderr, "gba link: got the other player's %s (%zu bytes)\n", k ? "state" : "game", n - 1);
+		if (n >= 6 && get32(b) == N.epoch && b[4] < MAXP && b[5] <= B_STATE && (N.host ? b[4] == from : true)) {
+			int p = b[4], k = b[5];
+			uint32_t ep = N.epoch;
+			if (N.host) { /* (passed on first: once it's kept, the game's thread may take it) */
+				for (int q = 1; q < MAXP; ++q)
+					if (q != from && N.mem[q].sock >= 0) fwd[nf++] = N.mem[q].sock;
+				pthread_mutex_unlock(&N.lock);
+				for (int i = 0; i < nf; ++i) send_msg(fwd[i], type, b, n, NULL, 0);
+				pthread_mutex_lock(&N.lock);
+				nf = 0;
+			}
+			if (N.epoch == ep) {
+				free(N.blob[p][k]);
+				N.blob[p][k] = b, N.blobN[p][k] = n;
+				b = NULL; /* (kept) */
+				fprintf(stderr, "gba link: got player %d's %s (%zu bytes)\n", p + 1, k ? "state" : "game", n - 6);
+			}
 		}
 		break;
 	case M_INPUT:
-		for (size_t i = 0; i + 6 <= n; i += 6) {
-			uint32_t f = get32(b + i);
-			N.keys[f % RING] = (uint16_t) (b[i + 4] | b[i + 5] << 8);
-			N.keysAt[f % RING] = f;
+		if (n >= 5 && get32(b) == N.epoch && b[4] < MAXP && (N.host ? b[4] == from : true)) {
+			int p = b[4];
+			for (size_t i = 5; i + 6 <= n; i += 6) {
+				uint32_t f = get32(b + i);
+				N.keys[p][f % RING] = (uint16_t) (b[i + 4] | b[i + 5] << 8);
+				N.keysAt[p][f % RING] = f;
+			}
+			pass = N.host;
 		}
 		break;
 	case M_HASH:
-		if (n >= 9 && b[0] < 2) {
-			int p = b[0];
-			uint32_t f = get32(b + 1), h = get32(b + 5);
+		if (n >= 14 && get32(b) == N.epoch && b[4] < MAXP && b[5] < MAXP) {
+			int src = N.host ? from : 0, p = b[5];
+			uint32_t f = get32(b + 6), h = get32(b + 10);
 			int slot = (int) (f / HASH_EVERY) % HASHES;
-			N.hashAt[p][slot] = f, N.hash[p][slot] = h;
+			N.hashAt[src][p][slot] = f, N.hash[src][p][slot] = h;
 		}
 		break;
+	case M_DESYNC:
+		if (n >= 4 && get32(b) == N.epoch) N.desync = true;
+		break;
 	case M_BYE:
-		N.gone = true;
+	case M_DENY:
+		if (N.host) {
+			/* a player left: the others go on without it (or the session ends, with one left) */
+			fprintf(stderr, "gba link: player %d (%s) left\n", from + 1, N.mem[from].name);
+			char why[192];
+			snprintf(why, sizeof(why), tr("%s left the link"), N.mem[from].name);
+			drop(&N.mem[from].sock);
+			host_roster();
+			if (!N.roster) snprintf(N.error, sizeof(N.error), "%s", why);
+		} else {
+			char why[192];
+			if (type == M_DENY && n) snprintf(why, sizeof(why), "%.*s", (int) (n < 180 ? n : 180), (const char*) b);
+			else snprintf(why, sizeof(why), tr("%s left the link"), N.roster ? N.names[0] : N.peer);
+			end_session(why, true);
+		}
 		break;
 	}
+	if (pass)
+		for (int p = 1; p < MAXP; ++p)
+			if (p != from && N.mem[p].sock >= 0) fwd[nf++] = N.mem[p].sock;
 	pthread_cond_broadcast(&N.cond);
 	pthread_mutex_unlock(&N.lock);
+	for (int i = 0; i < nf; ++i) send_msg(fwd[i], type, b, n, NULL, 0);
 	free(b);
 }
 
@@ -454,6 +602,28 @@ static bool read_msg(int s, int* type, uint8_t** b, size_t* n) {
 	return true;
 }
 
+/* (N.lock held) a cable that closed: who it was decides what follows */
+static void closed(int s) {
+	if (N.host) {
+		for (int p = 1; p < MAXP; ++p)
+			if (N.mem[p].sock == s) {
+				fprintf(stderr, "gba link: player %d (%s) went away\n", p + 1, N.mem[p].name);
+				char why[192];
+				snprintf(why, sizeof(why), tr("%s left the link"), N.mem[p].name);
+				drop(&N.mem[p].sock);
+				host_roster();
+				if (!N.roster) snprintf(N.error, sizeof(N.error), "%s", why);
+				return;
+			}
+	} else if (s == N.hostSock) {
+		char why[192];
+		if (N.roster) snprintf(why, sizeof(why), tr("%s left the link"), N.names[0]);
+		else snprintf(why, sizeof(why), tr("%s said no, or left"), N.peer);
+		drop(&N.hostSock);
+		end_session(why, true);
+	}
+}
+
 static void* net_thread(void* arg) {
 	(void) arg;
 	int u = socket(AF_INET, SOCK_DGRAM, 0);
@@ -468,8 +638,8 @@ static void* net_thread(void* arg) {
 	if (l >= 0) {
 		setsockopt(l, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
 		struct sockaddr_in me = { .sin_family = AF_INET, .sin_port = htons(tcp_port()), .sin_addr.s_addr = htonl(INADDR_ANY) };
-		if (bind(l, (struct sockaddr*) &me, sizeof(me)) != 0 || listen(l, 2) != 0) {
-			fprintf(stderr, "gba link: can't listen on TCP %d (%s): this device can only ask\n", GLINK_TCP_PORT, strerror(errno));
+		if (bind(l, (struct sockaddr*) &me, sizeof(me)) != 0 || listen(l, 4) != 0) {
+			fprintf(stderr, "gba link: can't listen on TCP %d (%s): this device can only ask\n", tcp_port(), strerror(errno));
 			close(l);
 			l = -1;
 		}
@@ -481,7 +651,9 @@ static void* net_thread(void* arg) {
 			N.wantOff = false;
 			drop(&N.pend);
 			N.pendHelloed = false;
-			end_link(NULL, false);
+			if (N.host || N.hostSock >= 0) end_session(NULL, false);
+			N.state = GL_OFF;
+			N.gone = false;
 		}
 		if (N.wantPick) {
 			N.wantPick = false;
@@ -489,17 +661,13 @@ static void* net_thread(void* arg) {
 			snprintf(ip, sizeof(ip), "%s", N.pickIp);
 			snprintf(name, sizeof(name), "%s", N.pickName);
 			if (N.pend >= 0 && N.pendHelloed && !strcmp(N.pendIp, ip)) {
-				/* it asked: accepting it makes this device player 1 */
-				int s = N.pend;
-				N.pend = -1;
-				N.pendHelloed = false;
-				pthread_mutex_unlock(&N.lock);
-				send_msg(s, M_ACCEPT, NULL, 0, NULL, 0);
-				pthread_mutex_lock(&N.lock);
-				begin_session(s, 0, name, ip);
+				accept_pend(); /* (it asked: this device is player 1) */
+			} else if (N.host) {
+				snprintf(N.error, sizeof(N.error), "%s", tr("This device is player 1: the others ask it"));
 			} else {
-				end_link(NULL, false);
+				if (N.hostSock >= 0) end_session(NULL, false);
 				N.state = GL_ASKING;
+				N.gone = false;
 				snprintf(N.peer, sizeof(N.peer), "%s", name);
 				snprintf(N.peerIp, sizeof(N.peerIp), "%s", ip);
 				N.error[0] = 0;
@@ -512,7 +680,7 @@ static void* net_thread(void* arg) {
 				bool ok = s >= 0 && send_msg(s, M_HELLO, &h, sizeof(h), NULL, 0);
 				pthread_mutex_lock(&N.lock);
 				if (N.state == GL_ASKING && !N.wantPick && ok) {
-					N.sock = s;
+					N.hostSock = s;
 				} else {
 					if (s >= 0) close(s);
 					if (N.state == GL_ASKING && !N.wantPick) {
@@ -524,7 +692,11 @@ static void* net_thread(void* arg) {
 			}
 			continue;
 		}
-		int sock = N.sock, pend = N.pend;
+		int fds[MAXP + 1], nfd = 0;
+		if (N.hostSock >= 0) fds[nfd++] = N.hostSock;
+		for (int p = 1; p < MAXP; ++p)
+			if (N.mem[p].sock >= 0) fds[nfd++] = N.mem[p].sock;
+		int pend = N.pend;
 		pthread_mutex_unlock(&N.lock);
 
 		double t = now_s();
@@ -532,12 +704,13 @@ static void* net_thread(void* arg) {
 			announce(u);
 			lastAnnounce = t;
 		}
-		struct pollfd p[4];
-		int np = 0, iu = -1, il = -1, ip = -1, is = -1;
+		struct pollfd p[MAXP + 4];
+		int np = 0, iu = -1, il = -1, ip = -1, i0 = -1;
 		if (u >= 0) iu = np, p[np++] = (struct pollfd) { .fd = u, .events = POLLIN };
 		if (l >= 0) il = np, p[np++] = (struct pollfd) { .fd = l, .events = POLLIN };
 		if (pend >= 0) ip = np, p[np++] = (struct pollfd) { .fd = pend, .events = POLLIN };
-		if (sock >= 0) is = np, p[np++] = (struct pollfd) { .fd = sock, .events = POLLIN };
+		i0 = np;
+		for (int i = 0; i < nfd; ++i) p[np++] = (struct pollfd) { .fd = fds[i], .events = POLLIN };
 		int r = np ? poll(p, np, 100) : (usleep(100000), 0);
 		if (r > 0 && iu >= 0 && (p[iu].revents & POLLIN)) {
 			char buf[512];
@@ -557,8 +730,8 @@ static void* net_thread(void* arg) {
 			int s = accept(l, (struct sockaddr*) &from, &fl);
 			if (s >= 0) {
 				pthread_mutex_lock(&N.lock);
-				if (N.pend >= 0 || N.session) {
-					close(s); /* (busy) */
+				if (N.pend >= 0) {
+					close(s); /* (one asking at a time) */
 				} else {
 					tune(s);
 					N.pend = s;
@@ -583,20 +756,28 @@ static void* net_thread(void* arg) {
 				char err[192];
 				if (!hello_ok(&h, err, sizeof(err))) {
 					fprintf(stderr, "gba link: %s asked, but: %s\n", h.name, err);
-					snprintf(N.error, sizeof(N.error), "%s", err);
-					drop(&N.pend);
-				} else if (N.state == GL_ASKING && !strcmp(N.peerIp, N.pendIp) && N.sock >= 0) {
+					int s = N.pend;
+					N.pend = -1;
+					pthread_mutex_unlock(&N.lock);
+					send_msg(s, M_DENY, err, strlen(err), NULL, 0);
+					close(s);
+					pthread_mutex_lock(&N.lock);
+				} else if (!N.host && N.hostSock >= 0 && N.roster) {
+					/* this device is another player's: it can't take more */
+					char why[192];
+					snprintf(why, sizeof(why), tr("%s is linked to %s: ask that one"), N.myName, N.names[0]);
+					int s = N.pend;
+					N.pend = -1;
+					pthread_mutex_unlock(&N.lock);
+					send_msg(s, M_DENY, why, strlen(why), NULL, 0);
+					close(s);
+					pthread_mutex_lock(&N.lock);
+				} else if (N.state == GL_ASKING && !strcmp(N.peerIp, N.pendIp) && N.hostSock >= 0) {
 					/* both asked each other: the one with the larger number takes the other's asking */
 					if (N.myId > h.id) {
-						int old = N.sock;
-						N.sock = -1;
-						close(old);
-						int s = N.pend;
-						N.pend = -1;
-						pthread_mutex_unlock(&N.lock);
-						send_msg(s, M_ACCEPT, NULL, 0, NULL, 0);
-						pthread_mutex_lock(&N.lock);
-						begin_session(s, 0, h.name, N.pendIp);
+						drop(&N.hostSock);
+						N.pendHello = h;
+						accept_pend();
 					} else {
 						drop(&N.pend);
 					}
@@ -604,37 +785,22 @@ static void* net_thread(void* arg) {
 					N.pendHello = h;
 					N.pendHelloed = true;
 					fprintf(stderr, "gba link: %s (%s) asks to link (%s)\n", h.name, N.pendIp, h.game);
-					if (getenv("GBADS_GBALINK_ACCEPT")) { /* (tests: accepted at once) */
-						N.wantPick = true;
-						snprintf(N.pickIp, sizeof(N.pickIp), "%s", N.pendIp);
-						snprintf(N.pickName, sizeof(N.pickName), "%s", h.name);
-					}
+					if (getenv("GBADS_GBALINK_ACCEPT")) accept_pend(); /* (tests: accepted at once) */
 				}
 			}
 			pthread_mutex_unlock(&N.lock);
 			free(b);
 		}
-		if (r > 0 && is >= 0 && (p[is].revents & (POLLIN | POLLHUP | POLLERR))) {
-			int type;
+		for (int i = i0; r > 0 && i < np; ++i) {
+			if (!(p[i].revents & (POLLIN | POLLHUP | POLLERR))) continue;
+			int s = p[i].fd, type;
 			uint8_t* b = NULL;
 			size_t n = 0;
-			if (read_msg(sock, &type, &b, &n)) {
-				got(sock, type, b, n);
+			if (read_msg(s, &type, &b, &n)) {
+				got(s, type, b, n);
 			} else {
 				pthread_mutex_lock(&N.lock);
-				if (N.sock == sock) {
-					N.gone = true;
-					if (N.state == GL_ASKING) {
-						close(N.sock);
-						N.sock = -1;
-						N.state = GL_FAILED;
-						snprintf(N.error, sizeof(N.error), tr("%s said no, or left"), N.peer);
-					} else {
-						close(N.sock);
-						N.sock = -1;
-					}
-					pthread_cond_broadcast(&N.cond);
-				}
+				closed(s);
 				pthread_mutex_unlock(&N.lock);
 			}
 		}
@@ -646,7 +812,7 @@ static void* net_thread(void* arg) {
 		}
 	}
 	drop(&N.pend);
-	end_link(NULL, false);
+	if (N.host || N.hostSock >= 0) end_session(NULL, false);
 	pthread_mutex_unlock(&N.lock);
 	if (u >= 0) close(u);
 	if (l >= 0) close(l);
@@ -664,13 +830,16 @@ void glink_start(Emu* e, const char* rom, const char* stateDir, const char* titl
 		clock_gettime(CLOCK_REALTIME, &ts);
 		N.myId = (uint32_t) (ts.tv_nsec ^ (ts.tv_sec << 12) ^ (uint32_t) getpid() << 20) | 1u;
 		device_name(N.myName, sizeof(N.myName));
+		const char* nm = getenv("GBADS_GBALINK_NAME"); /* (tests: a name of its own) */
+		if (nm && *nm) snprintf(N.myName, sizeof(N.myName), "%s", nm);
 		snprintf(N.myGame, sizeof(N.myGame), "%s", title);
 		memcpy(N.myCode, e->gameCode, 4);
-		N.myPlatform = e->platform;
 		N.myCode[4] = 0;
+		N.myPlatform = e->platform;
 		N.quit = false;
 		N.nFound = 0;
 		N.state = GL_OFF;
+		for (int p = 0; p < MAXP; ++p) N.mem[p].sock = -1;
 		N.running = pthread_create(&N.thread, NULL, net_thread, NULL) == 0;
 	}
 	pthread_mutex_unlock(&N.lock);
@@ -706,7 +875,6 @@ void glink_pick(const char* ip, const char* name) {
 	pthread_mutex_lock(&N.lock);
 	snprintf(N.pickIp, sizeof(N.pickIp), "%s", ip);
 	snprintf(N.pickName, sizeof(N.pickName), "%s", name && *name ? name : ip);
-	snprintf(N.peer, sizeof(N.peer), "%s", N.pickName);
 	N.wantPick = true;
 	pthread_mutex_unlock(&N.lock);
 }
@@ -718,7 +886,7 @@ void glink_off(void) {
 	pthread_mutex_unlock(&N.lock);
 }
 
-/* ---- the two GBAs, on the game's thread */
+/* ---- the GBAs, on the game's thread */
 
 static void user_sleep(struct mLockstepUser* u) {
 	((User*) u)->asleep = true;
@@ -817,14 +985,14 @@ static struct GBA* gba(int p) {
 	return (struct GBA*) G.core[p]->core->board;
 }
 
-/* the cartridge clock: the same on both devices, from player 1's start and each GBA's own frames */
+/* the cartridge clock: the same on every device, from player 1's start and each one's own frames */
 static void clock_set(int p) {
 	struct mCore* c = G.core[p]->core;
 	c->rtc.override = RTC_FIXED;
 	c->rtc.value = (int64_t) G.rtcBase + (int64_t) G.frame[p] * 1000 / 60;
 }
 
-/* the buttons for player p's next frame; false: the other player's haven't come yet */
+/* the buttons for player p's next frame; false: that player's haven't come yet */
 static bool frame_begin(int p) {
 	uint32_t f = G.frame[p];
 	uint16_t k = 0;
@@ -833,8 +1001,8 @@ static bool frame_begin(int p) {
 			k = G.myKeys[f % RING];
 		} else {
 			pthread_mutex_lock(&N.lock);
-			bool have = N.keysAt[f % RING] == f;
-			k = N.keys[f % RING];
+			bool have = N.keysAt[p][f % RING] == f;
+			k = N.keys[p][f % RING];
 			pthread_mutex_unlock(&N.lock);
 			if (!have) return false;
 		}
@@ -856,17 +1024,19 @@ static uint32_t mem_hash(int p) {
 
 static void frame_end(int p) {
 	++G.frame[p];
-	if (getenv("GBADS_GBALINK_DEBUG") && G.frame[p] % 30 == 0 && G.gb) {
+	G.started[p] = false;
+	bool dbg = getenv("GBADS_GBALINK_DEBUG") != NULL;
+	if (dbg && G.frame[p] % 30 == 0 && G.gb) {
 		struct GB* b = gbc(p);
 		fprintf(stderr, "gba link: GB%d frame %u: SB %02x SC %02x; node id %d awake %d posted %d wait %x\n", p + 1, G.frame[p],
 		        b->memory.io[GB_REG_SB], b->memory.io[GB_REG_SC], gbp[p].node.id, gbp[p].awake, gbp[p].posted, gbp[p].waitMask);
-	} else if (getenv("GBADS_GBALINK_DEBUG") && G.frame[p] % 30 == 0) {
+	} else if (dbg && G.frame[p] % 30 == 0) {
 		struct GBA* g = gba(p);
-		fprintf(stderr, "gba link: P%d frame %u: mode %d siocnt %04x rcnt %04x multi %04x %04x send %04x; attached %d, transfer %d, waiting %x, asleep %d/%d\n", p + 1, G.frame[p],
-		        (int) g->sio.mode, g->sio.siocnt, g->sio.rcnt, g->memory.io[GBA_REG(SIOMULTI0)], g->memory.io[GBA_REG(SIOMULTI1)], g->memory.io[GBA_REG(SIOMLT_SEND)],
-		        G.coord.nAttached, G.coord.transferActive, G.coord.waiting, G.user[0].asleep, G.user[1].asleep);
+		fprintf(stderr, "gba link: P%d frame %u: mode %d siocnt %04x rcnt %04x multi %04x %04x %04x %04x send %04x; attached %d, transfer %d, waiting %x\n", p + 1, G.frame[p],
+		        (int) g->sio.mode, g->sio.siocnt, g->sio.rcnt, g->memory.io[GBA_REG(SIOMULTI0)], g->memory.io[GBA_REG(SIOMULTI1)],
+		        g->memory.io[GBA_REG(SIOMULTI2)], g->memory.io[GBA_REG(SIOMULTI3)], g->memory.io[GBA_REG(SIOMLT_SEND)],
+		        G.coord.nAttached, G.coord.transferActive, G.coord.waiting);
 	}
-	G.started[p] = false;
 	if (p != G.local) {
 		struct mAudioBuffer* ab = G.core[p]->core->getAudioBuffer(G.core[p]->core);
 		if (ab) mAudioBufferClear(ab);
@@ -874,7 +1044,7 @@ static void frame_end(int p) {
 	uint32_t f = G.frame[p];
 	if (f % HASH_EVERY == 0) {
 		uint32_t h = mem_hash(p);
-		if (getenv("GBADS_GBALINK_DEBUG")) {
+		if (dbg) {
 			char path[1200];
 			snprintf(path, sizeof(path), "%s/P%d-%u.ram", G.dir, p + 1, f);
 			FILE* df = fopen(path, "wb");
@@ -883,9 +1053,11 @@ static void frame_end(int p) {
 		}
 		int slot = (int) (f / HASH_EVERY) % HASHES;
 		G.myHashAt[p][slot] = f, G.myHash[p][slot] = h;
-		uint8_t m[9] = { (uint8_t) p };
-		put32(m + 1, f), put32(m + 5, h);
-		send_msg(cable(), M_HASH, m, sizeof(m), NULL, 0);
+		/* the others' sums go to player 1; player 1's to the others */
+		uint8_t m[14];
+		put32(m, G.epoch), m[4] = (uint8_t) G.local, m[5] = (uint8_t) p;
+		put32(m + 6, f), put32(m + 10, h);
+		send_out(M_HASH, m, sizeof(m), NULL, 0);
 	}
 }
 
@@ -901,46 +1073,69 @@ static bool run_some(int p) {
 	return false;
 }
 
-/* this device's frame (emu_frame's hook): its buttons go out for DELAY frames on; both GBAs run
- * until this device's has finished a frame. A frame that waits too long for the other
- * player's buttons is finished at the next call (the picture stays meanwhile). */
+/* the GBA that runs next. It depends only on the cable's state, never on which one is this
+ * device's, so every device runs the GBAs in the very same order, and mGBA's cable comes out the
+ * same on all of them. */
+static int next_core(void) {
+	if (G.gb) {
+		/* The Game Boy cable lets the second Game Boy run on freely while no byte is going
+		 * across, so here the one behind in frames goes first (the second one when they're
+		 * level); an asleep one waits for the other. */
+		GbPlayer *m = gb_node(0), *s = gb_node(1);
+		int ps = s ? (int) (s - gbp) : -1, pm = m ? (int) (m - gbp) : -1;
+		bool sOk = s && s->awake > 0, mOk = m && m->awake > 0;
+		if (sOk && mOk) return G.frame[pm] < G.frame[ps] ? pm : ps;
+		return sOk ? ps : mOk ? pm : -1;
+	}
+	/* The GBA's: the last player who is awake (each catches up with player 1 and goes to sleep),
+	 * player 1 when all the others are asleep. Each of player 1's waits is then answered by the
+	 * event it waits for, as if they ran side by side. */
+	static int order = -1; /* (testing: GBADS_GBALINK_ORDER=up runs player 2 before 3 and 4; =rr in turn) */
+	static int rr;
+	if (order < 0) {
+		const char* o = getenv("GBADS_GBALINK_ORDER");
+		order = o && !strcmp(o, "up") ? 1 : o && !strcmp(o, "rr") ? 2 : 0;
+	}
+	if (order == 2 && G.n > 2) {
+		for (int k = 1; k <= G.n; ++k) {
+			int p = (rr + k) % G.n;
+			if (!G.user[p].asleep) return rr = p;
+		}
+		return -1;
+	}
+	if (order == 1) {
+		for (int p = 1; p < G.n; ++p)
+			if (!G.user[p].asleep) return p;
+	} else {
+		for (int p = G.n - 1; p >= 1; --p)
+			if (!G.user[p].asleep) return p;
+	}
+	return !G.user[0].asleep ? 0 : -1;
+}
+
+/* this device's frame (emu_frame's hook): its buttons go out for DELAY frames on; all the GBAs run
+ * until this device's has finished a frame. A frame that waits too long for another player's
+ * buttons is finished at the next call (the picture stays meanwhile). */
 static void hook(Emu* e, uint32_t keys) {
 	(void) e;
-	if (!G.linked) return; /* (starting: the games stand still until both have the other's) */
-	int L = G.local, R = 1 - L;
+	if (!G.linked) return; /* (starting: the games stand still until every device has every game) */
+	int L = G.local;
 	if (!G.begun) {
 		uint32_t f = G.frame[L] + DELAY;
 		G.myKeys[f % RING] = (uint16_t) (keys & 0x3FF);
-		uint8_t m[6];
-		put32(m, f), m[4] = (uint8_t) keys, m[5] = (uint8_t) ((keys >> 8) & 3);
-		send_msg(cable(), M_INPUT, m, sizeof(m), NULL, 0);
+		uint8_t m[11];
+		put32(m, G.epoch), m[4] = (uint8_t) L;
+		put32(m + 5, f), m[9] = (uint8_t) keys, m[10] = (uint8_t) ((keys >> 8) & 3);
+		send_out(M_INPUT, m, sizeof(m), NULL, 0);
 		G.begun = true;
 		G.started[L] = frame_begin(L);
 	}
 	double until = now_s() + WAIT_MS / 1000.0;
 	G.waiting = false;
 	while (true) {
-		/* Which GBA runs next depends only on the cable's state, never on which one is this
-		 * device's: player 2's whenever it is awake (it catches up with player 1 and goes to
-		 * sleep), else player 1's. So both devices run the two GBAs in the very same order, and
-		 * mGBA's cable comes out the same on both. (Player 2 first, as if the two ran side by
-		 * side: each of player 1's waits is answered by the event it waits for, not by one that
-		 * player 2 hadn't got to yet.) */
-		int p;
-		if (G.gb) {
-			/* The Game Boy cable lets the second Game Boy run on freely while no byte is going
-			 * across, so here the one behind in frames goes first (the second one when they're
-			 * level); an asleep one waits for the other. */
-			GbPlayer *m = gb_node(0), *s = gb_node(1);
-			int ps = s ? (int) (s - gbp) : -1, pm = m ? (int) (m - gbp) : -1;
-			bool sOk = s && s->awake > 0, mOk = m && m->awake > 0;
-			if (sOk && mOk) p = G.frame[pm] < G.frame[ps] ? pm : ps;
-			else p = sOk ? ps : mOk ? pm : -1;
-		} else {
-			p = !G.user[1].asleep ? 1 : !G.user[0].asleep ? 0 : -1;
-		}
+		int p = next_core();
 		if (p < 0) {
-			fprintf(stderr, "gba link: both GBAs are waiting on each other\n");
+			fprintf(stderr, "gba link: every GBA is waiting on another\n");
 			pthread_mutex_lock(&N.lock);
 			N.desync = true;
 			pthread_mutex_unlock(&N.lock);
@@ -948,10 +1143,10 @@ static void hook(Emu* e, uint32_t keys) {
 			return;
 		}
 		if (!G.started[p] && !(G.started[p] = frame_begin(p))) {
-			/* the other player's buttons for that frame aren't here yet */
+			/* that player's buttons for that frame aren't here yet */
 			pthread_mutex_lock(&N.lock);
-			bool gone = N.gone || N.sock < 0;
-			if (!gone && N.keysAt[G.frame[p] % RING] != G.frame[p]) {
+			bool gone = N.gone || !N.roster;
+			if (!gone && N.keysAt[p][G.frame[p] % RING] != G.frame[p]) {
 				struct timespec ts;
 				clock_gettime(CLOCK_REALTIME, &ts);
 				long ns = ts.tv_nsec + 2000000;
@@ -970,23 +1165,18 @@ static void hook(Emu* e, uint32_t keys) {
 			return;
 		}
 	}
-	(void) R;
 }
 
-static void sender_done(void);
+static volatile bool senderFinished;
 static void* sender(void* arg) {
 	(void) arg;
-	int s = cable();
 	for (int k = 0; k < 2; ++k) {
-		uint8_t kind = (uint8_t) k;
-		if (!send_msg(s, M_BLOB, &kind, 1, G.out[k], G.outN[k])) break;
+		uint8_t h[6];
+		put32(h, G.epoch), h[4] = (uint8_t) G.local, h[5] = (uint8_t) k;
+		send_out(M_BLOB, h, sizeof(h), G.out[k], G.outN[k]);
 	}
-	sender_done();
-	return NULL;
-}
-static volatile bool senderFinished;
-static void sender_done(void) {
 	__atomic_store_n(&senderFinished, true, __ATOMIC_RELEASE);
+	return NULL;
 }
 
 static void sender_join(void) {
@@ -995,7 +1185,7 @@ static void sender_join(void) {
 	for (int k = 0; k < 2; ++k) free(G.out[k]), G.out[k] = NULL;
 }
 
-/* the games stand still from here until both have the other's: this device's goes over */
+/* the games stand still from here until every device has every game: this device's goes over */
 static void snapshot(Emu* e) {
 	size_t romN = 0, stN = 0;
 	uint8_t* rom = emu_rom_read_played(G.rom, &romN, NULL, NULL, NULL);
@@ -1003,11 +1193,11 @@ static void snapshot(Emu* e) {
 	if (!rom || !st) {
 		free(rom), free(st);
 		pthread_mutex_lock(&N.lock);
-		end_link(tr("Couldn't read this game to send it"), true);
+		end_session(tr("Couldn't read this game to send it"), true);
 		pthread_mutex_unlock(&N.lock);
 		return;
 	}
-	/* the same moment on this device's GBA as the other device will have: loaded from the very bytes sent */
+	/* the same moment on this device's GBA as the others will have: loaded from the very bytes sent */
 	emu_state_load_mem(e, st, stN);
 	G.out[B_ROM] = rom, G.outN[B_ROM] = romN;
 	uint32_t scale = 0;
@@ -1036,26 +1226,31 @@ static bool write_file(const char* path, const uint8_t* b, size_t n) {
 	return ok;
 }
 
+static void other_paths(int p, char* rom, char* sav, size_t n) {
+	snprintf(rom, n, "%s/player-%d.%s", G.dir, p + 1, G.gb || (G.a && emu_is_gb(G.a)) ? "gb" : "gba");
+	snprintf(sav, n, "%s/player-%d.sav", G.dir, p + 1);
+}
+
 static void teardown(const char* why) {
 	if (G.linked && G.gb) {
 		GBSIOSetDriver(&((struct GB*) G.a->core->board)->sio, gbBefore);
-		G.a->core->rtc.override = G.rtcOverride;
-		G.a->core->rtc.value = G.rtcValue;
 	} else if (G.linked) {
 		struct GBA* ga = (struct GBA*) G.a->core->board;
 		GBASIOSetDriver(&ga->sio, G.before);
 		if (G.before && G.before->setMode) G.before->setMode(G.before, ga->sio.mode);
+	}
+	if (G.linked) {
 		G.a->core->rtc.override = G.rtcOverride;
 		G.a->core->rtc.value = G.rtcValue;
 	}
-	if (G.bOpen) {
-		emu_close(&G.b);
-		G.bOpen = false;
-		char path[1100];
-		snprintf(path, sizeof(path), "%s/other-player.gba", G.dir);
-		unlink(path); /* (up to 32 MB: not kept) */
-		snprintf(path, sizeof(path), "%s/other-player.sav", G.dir);
-		unlink(path);
+	for (int p = 0; p < MAXP; ++p) {
+		if (!G.otherOpen[p]) continue;
+		emu_close(&G.other[p]);
+		G.otherOpen[p] = false;
+		char rom[1100], sav[1100];
+		other_paths(p, rom, sav, sizeof(rom));
+		unlink(rom); /* (up to 32 MB: not kept) */
+		unlink(sav);
 	}
 	if (G.linked && !G.gb) GBASIOLockstepCoordinatorDeinit(&G.coord);
 	if (G.linked && G.gb) mLockstepDeinit(&gbl.d);
@@ -1066,37 +1261,42 @@ static void teardown(const char* why) {
 	sender_join();
 }
 
-/* both games are here: the other player's GBA starts, and the cable goes in */
-static bool plug(Emu* e, int local, uint8_t* rom, size_t romN, uint8_t* st, size_t stN, uint64_t rtcBase) {
+/* every game is here: the other players' GBAs start, and the cables go in */
+static bool plug(Emu* e, int local, int n, uint8_t* blob[MAXP][2], size_t blobN[MAXP][2], uint64_t rtcBase) {
 	mkdir(G.dir, 0755);
-	char romPath[1100], savePath[1100];
-	snprintf(romPath, sizeof(romPath), "%s/other-player.%s", G.dir, emu_is_gb(e) ? "gb" : "gba");
-	snprintf(savePath, sizeof(savePath), "%s/other-player.sav", G.dir);
-	unlink(savePath);
-	if (!write_file(romPath, rom, romN)) return false;
-	if (!emu_open(&G.b, romPath, savePath, false)) return false;
-	G.bOpen = true;
-	if (G.b.platform != e->platform || !G.b.core->board) return false;
-	G.local = local; /* (gbc() and gba() look through G.core) */
-	G.core[local] = e;
-	G.core[1 - local] = &G.b;
-	if (stN < 4 || !emu_state_load_mem_through(&G.b, st + 4, stN - 4)) return false;
 	G.gb = emu_is_gb(e);
-#ifdef ARM_CYCLE_SCALE
-	if (!G.gb) {
-		((struct GBA*) G.b.core->board)->cpu->cycleScale = get32(st);
-		((struct GBA*) G.b.core->board)->cpu->cycleFrac = 0;
-	}
-#endif
 	G.local = local;
-	G.core[local] = e;
-	G.core[1 - local] = &G.b;
+	G.n = n;
+	for (int p = 0; p < n; ++p) {
+		if (p == local) {
+			G.core[p] = e;
+			continue;
+		}
+		char romPath[1100], savePath[1100];
+		other_paths(p, romPath, savePath, sizeof(romPath));
+		unlink(savePath);
+		const uint8_t* st = blob[p][B_STATE] + 6;
+		size_t stN = blobN[p][B_STATE] - 6;
+		if (!write_file(romPath, blob[p][B_ROM] + 6, blobN[p][B_ROM] - 6)) return false;
+		if (!emu_open(&G.other[p], romPath, savePath, false)) return false;
+		G.otherOpen[p] = true;
+		if (G.other[p].platform != e->platform || !G.other[p].core->board) return false;
+		if (stN < 4 || !emu_state_load_mem_through(&G.other[p], st + 4, stN - 4)) return false;
+#ifdef ARM_CYCLE_SCALE
+		if (!G.gb) {
+			((struct GBA*) G.other[p].core->board)->cpu->cycleScale = get32(st);
+			((struct GBA*) G.other[p].core->board)->cpu->cycleFrac = 0;
+		}
+#endif
+		G.core[p] = &G.other[p];
+	}
 	G.rtcBase = rtcBase;
 	G.rtcOverride = e->core->rtc.override;
 	G.rtcValue = e->core->rtc.value;
 	memset(G.frame, 0, sizeof(G.frame));
 	memset(G.myKeys, 0, sizeof(G.myKeys));
 	memset(G.myHashAt, 0xFF, sizeof(G.myHashAt));
+	memset(G.started, 0, sizeof(G.started));
 	G.begun = false;
 	if (G.gb) {
 		mLockstepInit(&gbl.d);
@@ -1108,58 +1308,60 @@ static bool plug(Emu* e, int local, uint8_t* rom, size_t romN, uint8_t* st, size
 		gbl.d.unusedCycles = gbl_unused;
 		gbl.d.unload = gbl_unload;
 		gbBefore = ((struct GB*) e->core->board)->sio.driver;
-		for (int p = 0; p < 2; ++p) { /* (player 1's first, on both devices) */
+		for (int p = 0; p < 2; ++p) { /* (player 1's first, on every device) */
 			memset(&gbp[p], 0, sizeof(gbp[p]));
 			gbp[p].awake = 1;
 			GBSIOLockstepNodeCreate(&gbp[p].node);
 			GBSIOLockstepAttachNode(&gbl, &gbp[p].node);
 			GBSIOSetDriver(&gbc(p)->sio, &gbp[p].node.d);
 		}
-		G.started[0] = G.started[1] = false;
-		G.started[1 - local] = frame_begin(1 - local);
-		G.linked = true;
-		e->frameHook = hook;
-		return true;
+	} else {
+		GBASIOLockstepCoordinatorInit(&G.coord);
+		G.before = ((struct GBA*) e->core->board)->sio.driver;
+		for (int p = 0; p < n; ++p) { /* (in the players' order, on every device: the cable's books come out the same) */
+			memset(&G.user[p], 0, sizeof(G.user[p]));
+			G.user[p].d.sleep = user_sleep;
+			G.user[p].d.wake = user_wake;
+			G.user[p].d.requestedId = user_id;
+			G.user[p].id = p;
+			GBASIOLockstepDriverCreate(&G.drv[p], &G.user[p].d);
+			G.drv[p].coordinator = &G.coord;
+			/* The others come in with no mode, then say theirs: mGBA's cable only tells the
+			 * other GBAs a mode when it changes, and the games may already be in theirs (player
+			 * 1 hears it after the attach, so it sees them ready). One event each: the cable
+			 * keeps eight a player until they're run. */
+			enum GBASIOMode m = gba(p)->sio.mode;
+			if (p) gba(p)->sio.mode = (enum GBASIOMode) -1;
+			GBASIOSetDriver(&gba(p)->sio, &G.drv[p].d);
+			if (p) {
+				gba(p)->sio.mode = m;
+				G.drv[p].d.setMode(&G.drv[p].d, m);
+			}
+		}
 	}
-	GBASIOLockstepCoordinatorInit(&G.coord);
-	struct GBA* ga = (struct GBA*) e->core->board;
-	G.before = ga->sio.driver;
-	for (int p = 0; p < 2; ++p) { /* (player 1's first, on both devices: the cable's books come out the same) */
-		memset(&G.user[p], 0, sizeof(G.user[p]));
-		G.user[p].d.sleep = user_sleep;
-		G.user[p].d.wake = user_wake;
-		G.user[p].d.requestedId = user_id;
-		G.user[p].id = p;
-		GBASIOLockstepDriverCreate(&G.drv[p], &G.user[p].d);
-		G.drv[p].coordinator = &G.coord;
-		GBASIOSetDriver(&gba(p)->sio, &G.drv[p].d);
-	}
-	/* player 2 says its mode again: mGBA's cable only tells the others a mode when it changes, and
-	 * both games may already be in theirs (player 1 hears it after the attach, so it's ready too) */
-	{
-		enum GBASIOMode m2 = gba(1)->sio.mode;
-		G.drv[1].d.setMode(&G.drv[1].d, m2 == GBA_SIO_MULTI ? GBA_SIO_NORMAL_8 : GBA_SIO_MULTI);
-		G.drv[1].d.setMode(&G.drv[1].d, m2);
-	}
-	for (int p = 0; p < 2; ++p) G.started[p] = false;
-	G.started[1 - local] = frame_begin(1 - local);
+	for (int p = 0; p < n; ++p)
+		if (p != local) G.started[p] = frame_begin(p);
 	G.linked = true;
 	e->frameHook = hook;
 	return true;
 }
 
-/* the frames' memory, compared now and then: a difference is a cable that has gone wrong */
+/* the memory sums, compared now and then: a difference is a cable that has gone wrong */
 static bool hashes_differ(void) {
 	bool differ = false;
 	pthread_mutex_lock(&N.lock);
-	for (int p = 0; p < 2; ++p)
-		for (int s = 0; s < HASHES; ++s)
-			if (G.myHashAt[p][s] != 0xFFFFFFFFu && G.myHashAt[p][s] == N.hashAt[p][s] && G.myHash[p][s] != N.hash[p][s]) {
-				fprintf(stderr, "gba link: player %d's memory differs at frame %u\n", p + 1, G.myHashAt[p][s]);
-				differ = true;
-			} else if (G.myHashAt[p][s] != 0xFFFFFFFFu && G.myHashAt[p][s] == N.hashAt[p][s]) {
-				fprintf(stderr, "gba link: player %d's memory the same on both devices at frame %u\n", p + 1, G.myHashAt[p][s]);
-				N.hashAt[p][s] = 0xFFFFFFFFu; /* (checked) */
+	for (int src = 0; src < MAXP; ++src)
+		for (int p = 0; p < G.n; ++p)
+			for (int s = 0; s < HASHES; ++s) {
+				uint32_t at = N.hashAt[src][p][s];
+				if (at == 0xFFFFFFFFu || G.myHashAt[p][s] != at) continue;
+				if (G.myHash[p][s] != N.hash[src][p][s]) {
+					fprintf(stderr, "gba link: player %d's memory differs at frame %u\n", p + 1, at);
+					differ = true;
+				} else {
+					fprintf(stderr, "gba link: player %d's memory the same on two devices at frame %u\n", p + 1, at);
+				}
+				N.hashAt[src][p][s] = 0xFFFFFFFFu; /* (checked) */
 			}
 	bool d = N.desync;
 	pthread_mutex_unlock(&N.lock);
@@ -1169,37 +1371,27 @@ static bool hashes_differ(void) {
 void glink_service(Emu* e) {
 	if (!e->core) return;
 	pthread_mutex_lock(&N.lock);
-	bool session = N.session, gone = N.gone;
-	GlinkState st = N.state;
+	bool roster = N.roster;
+	uint32_t epoch = N.epoch;
 	pthread_mutex_unlock(&N.lock);
-	if ((G.snap || G.linked) && (!session || gone)) {
-		teardown(gone ? "the other device left" : "turned off");
-		if (gone) {
-			pthread_mutex_lock(&N.lock);
-			char why[192];
-			snprintf(why, sizeof(why), tr("%s left the link"), N.peer);
-			end_link(why, true);
-			pthread_mutex_unlock(&N.lock);
-		}
-		return;
-	}
+	if ((G.snap || G.linked) && (!roster || epoch != G.epoch)) teardown(!roster ? "the session ended" : "the players changed");
+	if (!roster) return;
 	if (G.linked && hashes_differ()) {
-		teardown("the two games stopped matching");
+		teardown("the games stopped matching");
+		uint8_t m[4];
+		put32(m, G.epoch);
+		send_out(M_DESYNC, m, sizeof(m), NULL, 0);
 		pthread_mutex_lock(&N.lock);
-		end_link(tr("The two devices' games stopped matching: the cable came out"), true);
+		end_session(tr("The games stopped matching on the devices: the cable came out"), true);
 		pthread_mutex_unlock(&N.lock);
 		return;
 	}
-	if (st == GL_STARTING && gone && !G.snap) {
+	if (!G.snap && !G.linked) {
+		G.epoch = epoch;
 		pthread_mutex_lock(&N.lock);
-		char why[192];
-		snprintf(why, sizeof(why), tr("%s left the link"), N.peer);
-		end_link(why, true);
+		G.local = N.me; /* (sender() says whose) */
 		pthread_mutex_unlock(&N.lock);
-		return;
-	}
-	if (st == GL_STARTING && !G.snap && !G.linked) {
-		emu_cheats_clear(e); /* (the other device's copy of this game has none) */
+		emu_cheats_clear(e); /* (the others' copies of this game have none) */
 		snapshot(e);
 	}
 	if (G.snap && !G.sent && __atomic_load_n(&senderFinished, __ATOMIC_ACQUIRE)) {
@@ -1207,27 +1399,32 @@ void glink_service(Emu* e) {
 		sender_join();
 	}
 	if (G.snap && G.sent && !G.linked) {
+		uint8_t* blob[MAXP][2] = { { 0 } };
+		size_t blobN[MAXP][2] = { { 0 } };
 		pthread_mutex_lock(&N.lock);
-		bool ready = N.blob[B_ROM] && N.blob[B_STATE] && N.gotStart;
-		uint8_t *rom = N.blob[B_ROM], *stb = N.blob[B_STATE];
-		size_t romN = N.blobN[B_ROM], stN = N.blobN[B_STATE];
+		int n = N.n, me = N.me;
 		uint64_t base = N.rtcBase;
-		int player = N.player;
-		if (ready) N.blob[B_ROM] = N.blob[B_STATE] = NULL;
+		bool ready = N.epoch == G.epoch;
+		for (int p = 0; p < n && ready; ++p)
+			if (p != me && (!N.blob[p][B_ROM] || !N.blob[p][B_STATE])) ready = false;
+		if (ready)
+			for (int p = 0; p < n; ++p)
+				for (int k = 0; k < 2; ++k) blob[p][k] = N.blob[p][k], blobN[p][k] = N.blobN[p][k], N.blob[p][k] = NULL;
 		pthread_mutex_unlock(&N.lock);
 		if (ready) {
-			bool ok = plug(e, player, rom + 1, romN - 1, stb + 1, stN - 1, base);
-			free(rom), free(stb);
+			bool ok = plug(e, me, n, blob, blobN, base);
+			for (int p = 0; p < MAXP; ++p)
+				for (int k = 0; k < 2; ++k) free(blob[p][k]);
 			pthread_mutex_lock(&N.lock);
-			if (ok) {
+			if (ok && N.epoch == G.epoch) {
 				N.state = GL_LINKED;
-				fprintf(stderr, "gba link: linked to %s, player %d\n", N.peer, player + 1);
+				fprintf(stderr, "gba link: linked, %d players, this device is player %d\n", n, me + 1);
 			}
 			pthread_mutex_unlock(&N.lock);
 			if (!ok) {
-				teardown("the other player's game didn't start");
+				teardown("another player's game didn't start");
 				pthread_mutex_lock(&N.lock);
-				end_link(tr("The other player's game didn't start on this device"), true);
+				end_session(tr("Another player's game didn't start on this device"), true);
 				pthread_mutex_unlock(&N.lock);
 			}
 		}
@@ -1245,8 +1442,9 @@ void glink_stop(Emu* e) {
 	if (was) pthread_join(N.thread, NULL);
 	pthread_mutex_lock(&N.lock);
 	N.state = GL_OFF;
-	N.session = false;
-	for (int i = 0; i < 2; ++i) free(N.blob[i]), N.blob[i] = NULL;
+	N.roster = false;
+	for (int p = 0; p < MAXP; ++p)
+		for (int k = 0; k < 2; ++k) free(N.blob[p][k]), N.blob[p][k] = NULL;
 	pthread_mutex_unlock(&N.lock);
 	G.a = NULL;
 }
@@ -1280,6 +1478,17 @@ bool glink_waiting(void) {
 
 int glink_player(void) {
 	return G.linked ? G.local + 1 : 0;
+}
+
+int glink_players(void) {
+	return G.linked ? G.n : 0;
+}
+
+bool glink_hosting(void) {
+	pthread_mutex_lock(&N.lock);
+	bool h = N.host;
+	pthread_mutex_unlock(&N.lock);
+	return h;
 }
 
 #endif

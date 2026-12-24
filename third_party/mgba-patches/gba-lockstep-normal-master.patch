@@ -1,0 +1,22 @@
+--- a/src/gba/sio/lockstep.c
++++ b/src/gba/sio/lockstep.c
+@@ -615,6 +615,9 @@
+ 				data = coordinator->normalData[player->playerId - 1];
+ 				mLOG(GBA_SIO, DEBUG, "NORMAL8 transfer finished: %02X", data);
+ 			}
++		} else if (player->dataReceived) {
++			// The clock's owner shifts in what the next GBA sent, as on hardware
++			data = coordinator->normalData[1];
+ 		}
+ 		player->dataReceived = false;
+ 		if (player->playerId == 0) {
+@@ -639,6 +642,9 @@
+ 				data = coordinator->normalData[player->playerId - 1];
+ 				mLOG(GBA_SIO, DEBUG, "NORMAL32 transfer finished: %08X", data);
+ 			}
++		} else if (player->dataReceived) {
++			// The clock's owner shifts in what the next GBA sent, as on hardware
++			data = coordinator->normalData[1];
+ 		}
+ 		player->dataReceived = false;
+ 		if (player->playerId == 0) {

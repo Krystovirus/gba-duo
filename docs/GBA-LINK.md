@@ -1,4 +1,4 @@
-# GBA link: two GBA Duos over Wi-Fi (GBA, Game Boy and Game Boy Color games)
+# GBA link: GBA Duos over Wi-Fi (up to four GBAs, or two Game Boys)
 
 The link cable between two GBAs, with the two players on two devices on the same
 network: multiplayer races and battles, trades, anything a game does over its
@@ -11,8 +11,10 @@ cable. `src/glink.c` (`glink.h`); the menu row is Controls > GBA link.
    Both GBA games, or both Game Boy / Game Boy Color ones.
 2. On one device, pause, open Controls and step GBA link to the other device
    (it is found by itself: no address to type).
-3. On the other device, GBA link says that one asks to link: step to it to
-   accept. The device that accepts is player 1.
+3. On the other device, GBA link says that one asks to link: press ‹ or › to
+   accept. The device that accepts is player 1. A third and a fourth GBA ask
+   player 1 the same way (Game Boy games: two players). Each new player sends
+   the games over again, so link everyone before choosing the game's link mode.
 4. The games' copies go over (a few seconds), then both games carry on with the
    cable in. In the game, choose its link mode (Multi-pak, Link, Trade...) as
    with a real cable.
@@ -87,11 +89,31 @@ byte as it should be on both, the memory the same.
 headers, or the Game Boy cable's structures (debugging fields under
 `#ifndef NDEBUG`) come out another size than the library's.
 
+## Up to four
+
+Player 1 has a cable to each other device and passes on what each sends (the
+buttons, the games, the memory sums); the others have one, to player 1. Every
+device runs every player's GBA. Each time a player joins or leaves, player 1
+sends a new roster (a new epoch): every device takes its own game's state again
+and every game goes over again. The GBAs attach in the players' order on every
+device; players 2-4 come in with no mode and then say theirs (one event each:
+mGBA's cable holds eight a player until they run). The GBA that runs next is the
+last one awake (player 1 when the others sleep).
+
+Checked with four instances (Dec 24, 2026): Sonic Advance 3's Multi-pak counts 4
+and 3 players and goes to character select with three, the memory the same on
+every device; but after that the game says Communication error on players 2-3.
+Running them in another order (`GBADS_GBALINK_ORDER=up`, `=rr`) changes nothing,
+and mGBA's own cable is known to be unsure with more than two (the mGBA
+Splitscreen fork, which runs four in one place, has spent months on it): three
+and four players are experimental.
+
 ## Known limits
 
 - A GBA game and a Game Boy game can't link with each other (neither could the
   real ones, except through a GBA in Game Boy mode with the Game Boy's cable).
-- Two players. Four Swords and other four-player games link two of them.
+- Three and four players: experimental (above).
+- Game Boy games: two players (mGBA has no Four Player Adapter).
 - A game whose second-screen profile writes into the game (the SNES layout's
   camera pan) doesn't while linked.
 - Boktai's sunlight, a tilt or gyro cartridge: each device's own setting reaches

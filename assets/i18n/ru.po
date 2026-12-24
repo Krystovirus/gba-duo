@@ -4614,3 +4614,24 @@ msgstr "Ждём %s..."
 
 msgid "One device is playing a GBA game, the other a Game Boy one: they can't link"
 msgstr "На одном устройстве GBA-игра, на другом — Game Boy: их нельзя связать"
+
+msgid "%s asks to join (%s): pick it with ‹ › to add it as another player"
+msgstr "%s хочет присоединиться (%s): выбери ‹ ›, чтобы добавить игрока"
+
+msgid "Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"
+msgstr "Связь с %s: игроков — %d, этот GBA — игрок %d. Перемотка, сохранения состояний и читы недоступны, пока кабель подключён"
+
+msgid "No room for another player"
+msgstr "Нет места для ещё одного игрока"
+
+msgid "This device is player 1: the others ask it"
+msgstr "Это устройство — игрок 1: остальные отправляют запрос ему"
+
+msgid "%s is linked to %s: ask that one"
+msgstr "%s связан с %s: отправь запрос туда"
+
+msgid "The games stopped matching on the devices: the cable came out"
+msgstr "Игры на устройствах перестали совпадать: кабель отключён"
+
+msgid "Another player's game didn't start on this device"
+msgstr "Игра другого игрока не запустилась на этом устройстве"

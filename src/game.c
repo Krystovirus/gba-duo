@@ -3843,6 +3843,11 @@ static void gbalink_row_step(int dir) {
 		snprintf(menuNote, sizeof(menuNote), "%s", tr("No other GBA Duo found on this network yet"));
 		return;
 	}
+	for (int i = 0; i < n; ++i)
+		if (p[i].asks) { /* (one asks: either arrow accepts it, rather than stepping past Off on the way) */
+			glink_pick(p[i].ip, p[i].name);
+			return;
+		}
 	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
 	if (!next) glink_off();
 	else glink_pick(p[next - 1].ip, p[next - 1].name);
@@ -3858,7 +3863,8 @@ static const char* gbalink_row_text(char* val, size_t len) {
 		if (p[i].asks) asking = i;
 	if (cur) snprintf(val, len, "%s", p[cur - 1].name);
 	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
-	if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_player());
+	if (st == GL_LINKED && asking >= 0 && glink_hosting()) snprintf(note, sizeof(note), tr("%s asks to join (%s): pick it with ‹ › to add it as another player"), p[asking].name, p[asking].game);
+	else if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_players(), glink_player());
 	else if (st == GL_STARTING) snprintf(note, sizeof(note), tr("Linking with %s: the games are going over..."), glink_peer());
 	else if (st == GL_ASKING) snprintf(note, sizeof(note), tr("Asked %s: on it, pick this device in GBA link to accept"), glink_peer());
 	else if (asking >= 0) snprintf(note, sizeof(note), tr("%s asks to link (%s): pick it with ‹ › to accept"), p[asking].name, p[asking].game);
