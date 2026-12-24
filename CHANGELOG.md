@@ -10,6 +10,8 @@
 
 ### Fixes
 - Wide view chosen for one game is kept for that game.
+- On a phone (one display) the game has the whole screen, held on its side by default, instead of the screen cut in two with the logo; the on-screen buttons show there until a controller's button is pressed.
+- The interface says GBA Duo everywhere it said GBA DS.
 
 ## GBA Duo v1.0.1 (2026-12-24)
 
