@@ -660,7 +660,8 @@ static const char* do_capture_(MapCapture* mc, const void* state) {
 	const MacroStep* open = onA ? p->toB : onB ? p->toA :
 	                        p->openAlt[0].frames && memprobes_match(p->openAltIf, 2, s) ? p->openAlt : p->open;
 	/* (the button presses and the waits on memory aren't looked at: they run without drawing) */
-	for (int i = 0; i < 8 && open[i].frames; ++i) {
+	int openN = open == p->open || open == p->openAlt ? 12 : 8; /* (GBA Duo: open and openAlt have 12 steps) */
+	for (int i = 0; i < openN && open[i].frames; ++i) {
 		for (int f = 0; f < open[i].frames; ++f) {
 			emu_frame_blind(s, open[i].keys);
 		}
@@ -695,7 +696,7 @@ static const char* do_capture_(MapCapture* mc, const void* state) {
 			for (int c = 0; c < 2 && !got; ++c) {
 				if (!cand[c] || !emu_state_load(s, cand[c])) continue;
 				emu_frame(s, 0);
-				for (int i = 0; i < 8 && p->open[i].frames; ++i) {
+				for (int i = 0; i < 12 && p->open[i].frames; ++i) {
 					for (int f = 0; f < p->open[i].frames; ++f) emu_frame(s, p->open[i].keys);
 				}
 				for (g = 0; g < 90 && !memprobes_match(p->pageA, 2, s); ++g) emu_frame(s, 0);
@@ -742,7 +743,7 @@ static const char* do_capture_(MapCapture* mc, const void* state) {
 		if (!everUp && p->openWithin && f - base >= p->openWithin) {
 			if (presses < p->openTries) {
 				/* ignored for now: press it again */
-				for (int i = 0; i < 8 && open[i].frames; ++i) {
+				for (int i = 0; i < openN && open[i].frames; ++i) {
 					for (int g = 0; g < open[i].frames; ++g) emu_frame_blind(s, open[i].keys);
 				}
 				++presses, base = f;

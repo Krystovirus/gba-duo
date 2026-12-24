@@ -4,6 +4,10 @@
 
 ### New
 - GBA Duo's own logo (GBA in Jost Bold Italic, DUO in Orbitron) in the game list, on the generated bezel and as the app's icon.
+- Pokémon Crystal: the second screen shows the POKéGEAR's map of Johto, with your place on it, once you have the map card.
+
+### Fixes
+- Donkey Kong Country (GBC): the second screen shows the game's logo, not a screen from its intro.
 
 ## GBA Duo v1.0.0 (2026-12-24)
 

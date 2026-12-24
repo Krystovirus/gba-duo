@@ -213,12 +213,12 @@ typedef struct MapProfile {
 	const char* title;
 	const char* listName; /* name in the game list instead of the file name */
 
-	MacroStep open[8]; /* button sequence that brings up the map */
+	MacroStep open[12]; /* button sequence that brings up the map (GBA Duo: 12 steps, Pokemon's menus) */
 	/* Another sequence used instead when every openAltIf probe matches as
 	 * the capture starts (Super Mario Advance 4's World-e: on a level's
 	 * spot its info box takes no L; B twice, back to the map, first) */
 	MemProbe openAltIf[2];
-	MacroStep openAlt[8];
+	MacroStep openAlt[12];
 	/* A byte written on the hidden copy before `open` (Kirby & The Amazing
 	 * Mirror: the pause menu's page, kept by the game from its last use) */
 	struct { uint32_t addr; uint8_t value; } openPoke;

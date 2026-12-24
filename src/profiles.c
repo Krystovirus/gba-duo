@@ -18509,6 +18509,24 @@ static const MapProfile profiles[] = {
 		.mem = { { 0xCBCB, 0xFF, 0x02, 1 } },
 		.room = { { 0xCC4C, 0xFF, 0, 1 }, { 0xCC49, 0xFF, 0, 1 } },
 	},
+	/* GBA Duo: Pokemon Crystal (docs/games/pokemon-crystal.md). The POKeGEAR's map card (START,
+	 * POKeGEAR, one card right of the clock), once the player has it (from the Guide Gent in
+	 * Cherrygrove), captured on the hidden copy whenever the map (wMapGroup 0xDCB5, wMapNumber
+	 * 0xDCB6) changes. The start menu always opens on its first item: POKeGEAR is its third item,
+	 * the fourth once the POKeDEX is in it (wStatusFlags 0xD84C bit 0). The card shown: 0xCF64, 1. */
+	{
+		.codes = { "cqpk" },
+		.gbId = { 0xecbd0f78 },
+		.title = "Pokemon Crystal",
+		.open = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
+		.openAltIf = { { GB_BANK(1, 0xD84C), 0x01, 0x01, 1 } },
+		.openAlt = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
+		.settleMax = 240, .openWithin = 0, .stableFrames = 10, .maxDiff = 200,
+		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
+		.live = { { GB_BANK(1, 0xD22D), 0xFF, 0x00, 1 } },
+		.mem = { { GB_BANK(1, 0xCF64), 0xFF, 0x01, 1 } },
+		.room = { { GB_BANK(1, 0xDCB5), 0xFF, 0, 1 }, { GB_BANK(1, 0xDCB6), 0xFF, 0, 1 } },
+	},
 	/* PRELIMINARY (pokemon-preliminary): see docs/pokemon-ideas.md. One entry per engine (the USA and Europe releases) */
 #define PK_PROFILE(ENGINE_LOGO, TITLE, ...) \
 	{ \
