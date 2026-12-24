@@ -39,9 +39,9 @@
 #include <unistd.h>
 #ifdef __3DS__
 #include "host.h"
+#endif
 #include "dlink.h" /* (GBA Duo: the links live as long as the app: picked in the game list, they go in with a game) */
 #include "glink.h"
-#endif
 
 /* true if the folder has a .png in it */
 static bool dir_has_png(const char* path) {
