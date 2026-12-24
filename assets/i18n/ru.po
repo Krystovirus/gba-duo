@@ -4635,3 +4635,39 @@ msgstr "Игры на устройствах перестали совпадат
 
 msgid "Another player's game didn't start on this device"
 msgstr "Игра другого игрока не запустилась на этом устройстве"
+
+msgid "%s (trying again)"
+msgstr "%s (пробую снова)"
+
+msgid "%s is playing a %s game, this device a %s one: they can't link"
+msgstr "На %s идёт игра %s, а здесь %s: их нельзя связать"
+
+msgid "%s picked: the cable goes in when a game starts (or GBA without a cartridge)"
+msgstr "Выбран %s: кабель подключится, когда запустится игра (или «GBA без картриджа»)"
+
+msgid "A GBA without a cartridge needs a GBA BIOS: put gba_bios.bin in %s"
+msgstr "Для GBA без картриджа нужен BIOS GBA: положи gba_bios.bin в %s"
+
+msgid "Couldn't make the file for a GBA without a cartridge"
+msgstr "Не удалось создать файл для GBA без картриджа"
+
+msgid "Game Boy games link two players, not more"
+msgstr "Игры Game Boy связываются только на двоих"
+
+msgid "in the game list"
+msgstr "в списке игр"
+
+msgid "Linked to %s (%d players): start a game, and the cable goes in once every player's game is on"
+msgstr "Связь с %s (игроков: %d): запусти игру, кабель подключится, когда игры запущены у всех"
+
+msgid "Linked to %s: waiting for %s to start a game"
+msgstr "Связь с %s: ждём, пока %s запустит игру"
+
+msgid "Searching the network: open GBA Duo on the other devices too"
+msgstr "Поиск в сети: открой GBA Duo и на других устройствах"
+
+msgid "Starts a GBA with nothing in its slot, for a GameCube game to send it a program over Dolphin link (Wind Waker's Tingle Tuner, Pac-Man Vs.). Pick the Dolphin above first. Needs a GBA BIOS."
+msgstr "Запускает GBA с пустым слотом, чтобы игра GameCube загрузила в него программу через связь с Dolphin (Tingle Tuner в Wind Waker, Pac-Man Vs.). Сначала выбери Dolphin выше. Нужен BIOS GBA."
+
+msgid "GBA without a cartridge"
+msgstr "GBA без картриджа"

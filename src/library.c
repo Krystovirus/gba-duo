@@ -19,6 +19,8 @@
 #include "clocks.h"
 #include "game.h"
 #include "pixfont.h"
+#include "dlink.h" /* (GBA Duo: the links, picked before a game) */
+#include "glink.h"
 
 
 #include <ctype.h>
@@ -2494,13 +2496,13 @@ enum { SP_HOME = -1, SP_SYSTEM = 6, SP_COUNT = 7 };
 typedef struct {
 	const char* name;
 	const char* sub;
-	const char* keys[20];
+	const char* keys[24];
 } SetPage;
 static const SetPage setPages[SP_SYSTEM] = {
 	{ N_("Games"), N_("Which games, names, saving"), { "show_all", "name_tags", "save_on_quit", "auto_load", "custom_logos", "quick_bar_hint" } },
 	{ N_("Display"), N_("Scale, shader, theme, color"), { "wide_view", "scale", "map_scale", "gb_size", "gb_scale", "gb_palette", "gb_dual", "gb_border", "gb_correction", "gb_ghosting", "gb_shader", "shader", "lcd_strength", "color_correction", "lcd_ghosting", "smooth", "theme", "accent" } },
 	{ "Screens", N_("Placement, overlays"), { "one_screen", "swap", "single_layout", "single_size", "pad_cover", "screen_match", "screen_placement", "overlays", "overlay_screens", "bezel_logo", "brightness_top", "brightness_bottom" } },
-	{ "Controls", N_("Stick, buttons, hotkeys"), { "@map", "@hotkeys", "touch_controls", "left_stick_dpad", "ab_swap", "button_right", "button_bottom", "button_top", "button_left", "button_l", "button_r", "button_dpad_up", "button_dpad_down", "button_dpad_left", "button_dpad_right", "turbo_rate", "rumble_strength", "game_boy_player", "pause_menu" } },
+	{ "Controls", N_("Stick, buttons, hotkeys"), { "@dolphin", "@gbalink", "@nocart", "@map", "@hotkeys", "touch_controls", "left_stick_dpad", "ab_swap", "button_right", "button_bottom", "button_top", "button_left", "button_l", "button_r", "button_dpad_up", "button_dpad_down", "button_dpad_left", "button_dpad_right", "turbo_rate", "rumble_strength", "game_boy_player", "pause_menu" } },
 	{ N_("Speed and sound"), N_("Rewind, fast forward"), { "show_fps", "match_display", "frame_buffer", "rewind", "rewind_seconds", "fast_forward", "ff_mute", "ff_rewind_signs", "audio_latency", "performance", "cpu_boost" } },
 	{ "Second screen", N_("The map and the logo"), { "map", "logo_background", "map_interval", "toggle", "auto_rotate", "toggle_button", "pinball_live" } },
 };
@@ -2522,7 +2524,7 @@ static bool setRescan; /* the games shown changed: list them again */
  * (ids[i] is "@map" or "@hotkeys") */
 static int page_settings(int page, const Setting** out, const char** ids) {
 	int n = 0;
-	for (int i = 0; i < 20 && setPages[page].keys[i]; ++i) {
+	for (int i = 0; i < 24 && setPages[page].keys[i]; ++i) {
 		const char* k = setPages[page].keys[i];
 		const Setting* st = k[0] == '@' ? NULL : config_setting(k);
 		if (k[0] != '@' && (!st || (!strcmp(st->key, "performance") && !clocks_available()))) continue;
@@ -2535,9 +2537,52 @@ static int page_settings(int page, const Setting** out, const char** ids) {
 	return n;
 }
 
+/* GBA Duo: GBA without a cartridge (docs/NO-CARTRIDGE.md): the file the game list starts for it */
+static char startPath[1100];
+static char linkNote[256]; /* (a step's own word, for the note) */
+static void nocart_start(Config* cfg) {
+	char bios[1100];
+	bios_file(cfg, bios, sizeof(bios));
+	snprintf(emu_nocart_bios, sizeof(emu_nocart_bios), "%s", bios);
+	if (emu_bios_check(bios) != BIOS_FILE_OK) {
+		snprintf(linkNote, sizeof(linkNote), tr("A GBA without a cartridge needs a GBA BIOS: put gba_bios.bin in %s"), bios);
+		return;
+	}
+	char dir[1100];
+	snprintf(dir, sizeof(dir), "%s/link", cfg->stateDir);
+	mkdirs(dir);
+	snprintf(startPath, sizeof(startPath), "%s/%s", dir, EMU_NOCART_FILE);
+	if (!emu_nocart_write(startPath)) {
+		snprintf(linkNote, sizeof(linkNote), "%s", tr("Couldn't make the file for a GBA without a cartridge"));
+		startPath[0] = 0;
+	}
+}
+
 static void page_action(Config* cfg, const char* id) {
 	if (!strcmp(id, "@map")) mapper_run(cfg);
 	else if (!strcmp(id, "@hotkeys")) hotkeys_run(cfg);
+	else if (!strcmp(id, "@nocart")) nocart_start(cfg);
+}
+
+/* a row of the links (its value and note) or of an action */
+static bool link_row(const char* id) {
+	return !strcmp(id, "@dolphin") || !strcmp(id, "@gbalink");
+}
+static const char* link_row_text(const char* id, char* val, size_t len) {
+	return !strcmp(id, "@dolphin") ? dlink_row(val, len) : glink_row(val, len);
+}
+static void link_row_step(const char* id, int dir) {
+	linkNote[0] = 0;
+	if (!strcmp(id, "@dolphin")) {
+		if (glink_state() != GL_OFF && glink_state() != GL_FAILED) snprintf(linkNote, sizeof(linkNote), "%s", tr("Linked to another GBA Duo: turn that off first"));
+		else dlink_row_step(dir, linkNote, sizeof(linkNote));
+	} else {
+		if (dlink_state() != DL_OFF) snprintf(linkNote, sizeof(linkNote), "%s", tr("Linked to Dolphin: turn that off first"));
+		else glink_row_step(dir, linkNote, sizeof(linkNote));
+	}
+}
+static const char* action_label(const char* id) {
+	return !strcmp(id, "@map") ? N_("Map buttons") : !strcmp(id, "@hotkeys") ? N_("Hotkeys") : !strcmp(id, "@nocart") ? N_("GBA without a cartridge") : !strcmp(id, "@dolphin") ? N_("Dolphin link") : N_("GBA link");
 }
 
 /* the panel, as the older Settings has it */
@@ -2702,8 +2747,8 @@ static void draw_set_home(int scr, int sel) {
 static void draw_set_page(const Config* cfg, int scr, int page, int sel) {
 	int px = (int) ui_px(scr);
 	SDL_Rect p = set_panel(scr);
-	const Setting* rows[20];
-	const char* ids[20];
+	const Setting* rows[24];
+	const char* ids[24];
 	int n = page_settings(page, rows, ids), nv = setNVis(n);
 	setTop = SDL_clamp(setTop, 0, SDL_max(0, n - SET_VIS));
 	ui_dim(scr, 200);
@@ -2717,8 +2762,20 @@ static void draw_set_page(const Config* cfg, int scr, int page, int sel) {
 			ui_label(scr, r.x + r.w / 2, r.y + r.h / 2, px * 5, "Back", C_TEXT);
 			continue;
 		}
+		if (!rows[i] && link_row(ids[i])) {
+			char val[64];
+			link_row_text(ids[i], val, sizeof(val));
+			bool on = !strcmp(ids[i], "@dolphin") ? dlink_state() == DL_LINKED || dlink_state() == DL_CHOSEN : glink_state() == GL_LINKED || glink_state() == GL_LOBBY;
+			int ax = r.x + r.w - px * 6;
+			int vcap = fit_cap(TF_BOLD, px * 5, r.w * 55 / 100, val), vw = ui_font_width(TF_BOLD, vcap, val);
+			ui_font_text(scr, TF_BOLD, r.x + px * 6, r.y + r.h / 2, px * 5, tr(action_label(ids[i])), C_TEXT, -1);
+			ui_font_text(scr, TF_BOLD, ax, r.y + r.h / 2, px * 6, "›", i == sel ? C_TEXT : C_DIM, 1);
+			ui_font_text(scr, TF_BOLD, ax - px * 8, r.y + r.h / 2, vcap, val, on ? C_GOLD : C_DIM, 1);
+			ui_font_text(scr, TF_BOLD, ax - px * 16 - vw, r.y + r.h / 2, px * 6, "‹", i == sel ? C_TEXT : C_DIM, 1);
+			continue;
+		}
 		if (!rows[i]) {
-			ui_font_text(scr, TF_BOLD, r.x + px * 6, r.y + r.h / 2, px * 5, !strcmp(ids[i], "@map") ? "Map buttons" : "Hotkeys", C_TEXT, -1);
+			ui_font_text(scr, TF_BOLD, r.x + px * 6, r.y + r.h / 2, px * 5, tr(action_label(ids[i])), C_TEXT, -1);
 			ui_font_text(scr, TF_BOLD, r.x + r.w - px * 6, r.y + r.h / 2, px * 6, "›", i == sel ? C_TEXT : C_DIM, 1);
 			continue;
 		}
@@ -2747,7 +2804,11 @@ static void draw_set_page(const Config* cfg, int scr, int page, int sel) {
 	}
 	bool fGrey = false;
 	const char* fNote = sel < n && rows[sel] && !strcmp(rows[sel]->key, "smooth") ? ui_filter_note(cfg->filter, &fGrey) : NULL;
+	char lval[64];
 	const char* note = sel >= n ? NULL : fNote ? fNote : shader_row_off(rows[sel]) ? N_("Off while an upscaling filter is on") : rows[sel] ? rows[sel]->note
+	                 : linkNote[0] && (link_row(ids[sel]) || !strcmp(ids[sel], "@nocart")) ? linkNote
+	                 : link_row(ids[sel]) ? link_row_text(ids[sel], lval, sizeof(lval))
+	                 : !strcmp(ids[sel], "@nocart") ? N_("Starts a GBA with nothing in its slot, for a GameCube game to send it a program over Dolphin link (Wind Waker's Tingle Tuner, Pac-Man Vs.). Pick the Dolphin above first. Needs a GBA BIOS.")
 	                 : !strcmp(ids[sel], "@map") ? N_("Sets which of this device's buttons does what."): N_("Sets the shortcuts: the hotkey button held with another.");
 	if (note) {
 		set_notes(scr, p, set_row(scr, nv, nv), note, C_DIM, TF_BODY, NULL, C_DIM, TF_BODY);
@@ -2848,8 +2909,8 @@ static void system_action(Config* cfg, int row) {
 
 /* one frame of input for the pages; false when Settings should close */
 static bool settings_pages_input(Config* cfg, int ls) {
-	const Setting* rows[20];
-	const char* ids[20];
+	const Setting* rows[24];
+	const char* ids[24];
 	int n = setPage >= 0 && setPage < SP_SYSTEM ? page_settings(setPage, rows, ids) : 0;
 	bool back = btn_pressed(B_B) || btn_pressed(B_SELECT) || home_released();
 	if (setPage == SP_HOME) {
@@ -2866,15 +2927,18 @@ static bool settings_pages_input(Config* cfg, int ls) {
 		if (back) return false;
 	} else {
 		int dir = 0;
-		if (btn_pressed(B_DOWN)) setSel = (setSel + 1) % (n + 1);
-		if (btn_pressed(B_UP)) setSel = (setSel + n) % (n + 1);
+		if (btn_pressed(B_DOWN)) setSel = (setSel + 1) % (n + 1), linkNote[0] = 0;
+		if (btn_pressed(B_UP)) setSel = (setSel + n) % (n + 1), linkNote[0] = 0;
 		set_scroll(n);
 		if (btn_pressed(B_LEFT)) dir = -1;
 		if (btn_pressed(B_RIGHT) || btn_pressed(B_A) || btn_pressed(B_START)) dir = 1;
 		if (setSel == n) {
 			if (dir && !btn_pressed(B_LEFT) && !btn_pressed(B_RIGHT)) setPage = SP_HOME, setSel = 0;
+		} else if (!rows[setSel] && link_row(ids[setSel])) {
+			if (dir) link_row_step(ids[setSel], dir);
 		} else if (!rows[setSel]) {
 			if (dir > 0) page_action(cfg, ids[setSel]);
+			if (startPath[0]) return false; /* (GBA without a cartridge: the game list starts it) */
 		} else if (dir && !shader_row_off(rows[setSel]) && config_setting_step(cfg, rows[setSel], dir)) {
 			setting_changed(cfg, rows[setSel]);
 		}
@@ -2920,9 +2984,15 @@ static bool settings_pages_input(Config* cfg, int ls) {
 		for (int i = setTop; i < setTop + nv; ++i) {
 			SDL_Rect r = set_row(ls, nv, i - setTop);
 			if (!SDL_PointInRect(&q, &r)) continue;
+			if (setSel != i) linkNote[0] = 0;
 			setSel = i;
+			if (!rows[i] && link_row(ids[i])) {
+				link_row_step(ids[i], q.x > r.x + r.w * 62 / 100 && q.x < r.x + r.w * 75 / 100 ? -1 : 1);
+				continue;
+			}
 			if (!rows[i]) {
 				page_action(cfg, ids[i]);
+				if (startPath[0]) return false;
 				continue;
 			}
 			/* the left part of the value steps back, the rest forward */
@@ -4491,6 +4561,7 @@ bool library_run(Config* cfg, char* outPath, size_t outSize) {
 		if (settingsOpen && setPage != SP_SYSTEM) {
 			if (!settings_pages_input(cfg, ls)) {
 				settingsOpen = false;
+				if (startPath[0]) break; /* (GBA without a cartridge) */
 				if (setRescan) {
 					setRescan = false;
 					free_thumbs();
@@ -4750,6 +4821,11 @@ bool library_run(Config* cfg, char* outPath, size_t outSize) {
 	free_thumbs();
 	free_brand();
 	free_tiles();
+	if (startPath[0]) { /* (GBA without a cartridge) */
+		snprintf(outPath, outSize, "%s", startPath);
+		startPath[0] = 0;
+		return true;
+	}
 	if (chosen < 0) return false;
 	snprintf(outPath, outSize, "%s", games[chosen].path);
 	/* (Recently played) */

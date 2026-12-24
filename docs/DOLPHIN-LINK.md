@@ -6,6 +6,15 @@ and Metroid Fusion's unlocks, Zelda: Four Swords Adventures, Wind Waker's Tingle
 Tuner, Pokémon Colosseum / XD and Box, Final Fantasy Crystal Chronicles, Sonic
 Adventure's Chao and the rest.
 
+## Picked in the game list
+
+Settings > Controls > Dolphin link in the game list picks a Dolphin Duo before
+any game: the cable then goes in by itself when a GBA game (or GBA without a
+cartridge, docs/NO-CARTRIDGE.md) starts, and again with every game after, until
+the row is stepped to Off. If Dolphin isn't ready yet (no port set, the GameCube
+game not started), GBA Duo tries again every 3 seconds while the game runs.
+The search runs from GBA Duo's start (`dlink_init`) to its end (`dlink_shutdown`).
+
 ## For players
 
 1. In Dolphin Duo (or any Dolphin) set a GameCube port to **GBA (network)**

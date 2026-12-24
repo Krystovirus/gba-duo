@@ -636,6 +636,34 @@ bool emu_gb_tilt(const Emu* e) {
 static void gb_border_snapshot(Emu* e);
 
 static void rom_small_gpio(Emu* e); /* (issue #36: below) */
+/* GBA Duo: GBA without a cartridge (docs/NO-CARTRIDGE.md). The game list starts it as a small file
+ * of its own, a GBA header with the code GDNC, so the rest of the app sees a game like any other;
+ * emu_open loads no ROM for it and starts the BIOS (emu_nocart_bios, the player's). */
+char emu_nocart_bios[512];
+bool emu_is_nocart_file(const char* path) {
+	FILE* f = fopen(path, "rb");
+	uint8_t h[0xC0];
+	bool yes = f && fread(h, 1, sizeof(h), f) == sizeof(h) && !memcmp(h + 0xAC, EMU_NOCART_CODE, 4) && !memcmp(h + 0xA0, "NO CARTRIDGE", 12);
+	if (f) fclose(f);
+	return yes;
+}
+bool emu_nocart_write(const char* path) {
+	uint8_t h[0x200];
+	memset(h, 0, sizeof(h));
+	h[3] = 0xEA; /* (what mGBA looks for to call it a GBA ROM) */
+	memcpy(h + 0xA0, "NO CARTRIDGE", 12);
+	memcpy(h + 0xAC, EMU_NOCART_CODE, 4);
+	memcpy(h + 0xB0, "01", 2);
+	h[0xB2] = 0x96;
+	uint8_t c = 0;
+	for (int i = 0xA0; i < 0xBD; ++i) c = (uint8_t) (c - h[i]);
+	h[0xBD] = (uint8_t) (c - 0x19);
+	FILE* f = fopen(path, "wb");
+	bool ok = f && fwrite(h, 1, sizeof(h), f) == sizeof(h);
+	if (f) ok = fclose(f) == 0 && ok;
+	return ok;
+}
+
 bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 	double tOpen = trace_ms();
 	memset(e, 0, sizeof(*e));
@@ -789,8 +817,24 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 	}
 
 	size_t patchedSize = 0;
-	uint8_t* patchedRom = patched_rom(romPath, &patchedSize, &e->patch, e->patchName, &e->fileCrc, e->patchSkipped);
-	if (patchedRom) { /* a patch file beside the ROM, applied (GEN-9) */
+	bool nocart = e->platform == mPLATFORM_GBA && emu_is_nocart_file(romPath);
+	uint8_t* patchedRom = nocart ? NULL : patched_rom(romPath, &patchedSize, &e->patch, e->patchName, &e->fileCrc, e->patchSkipped);
+	if (nocart) {
+		/* GBA Duo: a GBA with nothing in its slot (docs/NO-CARTRIDGE.md): its BIOS runs, and waits
+		 * for a program sent over the cable (a GameCube's, through Dolphin link) */
+		GBALoadNull(e->core->board);
+		struct VFile* bvf = emu_nocart_bios[0] ? VFileOpen(emu_nocart_bios, O_RDONLY) : NULL;
+		if (!bvf) {
+			fprintf(stderr, "no cartridge: no GBA BIOS (%s)\n", emu_nocart_bios);
+			emu_close(e);
+			return false;
+		}
+		e->core->opts.skipBios = false;
+		e->core->opts.useBios = true;
+		e->core->loadBIOS(e->core, bvf, 0);
+		savePath = NULL;
+		fprintf(stderr, "no cartridge: the GBA BIOS waits for a program over the cable\n");
+	} else if (patchedRom) { /* a patch file beside the ROM, applied (GEN-9) */
 		struct VFile* vf = VFileMemChunk(patchedRom, patchedSize);
 		free(patchedRom);
 		if (!vf || !e->core->loadROM(e->core, vf)) {
@@ -816,7 +860,7 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 			fprintf(stderr, "warning: cannot open save file %s\n", savePath);
 		}
 	}
-	if (emu_bios_path[0] && e->platform == mPLATFORM_GBA) { /* the player's own BIOS (issue #78), started past its logo as the built-in one is */
+	if (emu_bios_path[0] && e->platform == mPLATFORM_GBA && !nocart) { /* the player's own BIOS (issue #78), started past its logo as the built-in one is */
 		pthread_mutex_lock(&biosLock);
 		if (!biosData || strcmp(biosDataPath, emu_bios_path)) {
 			BiosFile why;
@@ -844,6 +888,7 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 	e->core->getGameInfo(e->core, &info);
 	memcpy(e->gameCode, info.code, 4);
 	e->gameCode[4] = 0;
+	if (nocart) memcpy(e->gameCode, EMU_NOCART_CODE, 5);
 	e->core->checksum(e->core, &e->romCrc, mCHECKSUM_CRC32); /* (worked out by mGBA as it loaded the ROM) */
 	if (e->patch != PATCH_APPLIED && e->patch != PATCH_PARTIAL) e->fileCrc = e->romCrc;
 	if (audio) trace("emu_open: %s opened in %.0f ms (%s)", e->gameCode, trace_ms() - tOpen, savePath ? "with a battery save" : "no save");

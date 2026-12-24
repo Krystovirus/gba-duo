@@ -11,6 +11,7 @@
 #define DLINK_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
 #include "emu.h"
 
@@ -34,11 +35,16 @@ typedef enum {
 	DL_CONNECTING, /* a connection is being opened */
 	DL_LINKED,     /* the cable is in */
 	DL_FAILED,     /* the last try didn't connect (dlink_status says why) */
+	DL_CHOSEN,     /* picked in the game list: the cable goes in when a game starts */
 } DlinkState;
 
 #ifdef DLINK
-void dlink_start(void);           /* the search starts (a game started) */
-void dlink_stop(Emu* e);          /* the cable comes out and the search stops (the game ends) */
+void dlink_init(void);            /* the search starts (GBA Duo started) */
+void dlink_shutdown(void);        /* GBA Duo closes */
+void dlink_start(void);           /* a game started: the cable goes in if a Dolphin is picked */
+void dlink_stop(Emu* e);          /* the game ends: the cable comes out (the Dolphin stays picked, for the next game) */
+const char* dlink_row(char* val, size_t len); /* the menus' row: its value, and its note */
+void dlink_row_step(int dir, char* note, size_t len);
 int dlink_hosts(DlinkHost* out, int max); /* the Dolphins found in the last few seconds */
 void dlink_connect(const char* ip, const char* name); /* plug in (on the link's thread) */
 void dlink_disconnect(void);
@@ -49,6 +55,10 @@ const char* dlink_peer_ip(void);  /* and its address */
 const char* dlink_error(void);
 bool dlink_active(void);          /* linked: things that would break the cable's timing (rewind, run-ahead) wait */
 #else
+static inline void dlink_init(void) {}
+static inline void dlink_shutdown(void) {}
+static inline const char* dlink_row(char* val, size_t len) { if (len) val[0] = 0; return ""; }
+static inline void dlink_row_step(int dir, char* note, size_t len) { (void) dir; (void) note; (void) len; }
 static inline void dlink_start(void) {}
 static inline void dlink_stop(Emu* e) { (void) e; }
 static inline int dlink_hosts(DlinkHost* out, int max) { (void) out; (void) max; return 0; }

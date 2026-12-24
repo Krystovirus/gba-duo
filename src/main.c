@@ -39,6 +39,8 @@
 #include <unistd.h>
 #ifdef __3DS__
 #include "host.h"
+#include "dlink.h" /* (GBA Duo: the links live as long as the app: picked in the game list, they go in with a game) */
+#include "glink.h"
 #endif
 
 /* true if the folder has a .png in it */
@@ -272,6 +274,8 @@ int main(int argc, char** argv) {
 	if (cfg.inputScript[0]) ui_load_script(cfg.inputScript);
 
 	trace("main: ready (everything up to here took %.0f ms of the process's life)", trace_ms());
+	dlink_init();
+	glink_init(cfg.stateDir);
 	if (cfg.bench[0]) {
 		bench_run(&cfg);
 	} else if (cfg.rom[0]) {
@@ -298,6 +302,8 @@ int main(int argc, char** argv) {
 	tMain = trace_ms();
 	logo_shutdown();
 	tMain = trace_since("exit: logo workers stopped", tMain);
+	dlink_shutdown();
+	glink_shutdown();
 	ra_shutdown();
 	tMain = trace_since("exit: RetroAchievements stopped", tMain);
 	ui_shutdown();

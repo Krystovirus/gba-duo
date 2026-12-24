@@ -6,6 +6,13 @@ cable. `src/glink.c` (`glink.h`); the menu row is Controls > GBA link.
 
 ## For players
 
+The link can be made in the game list before any game (Settings > Controls >
+GBA link), and that is the steadier way: everyone links first, then starts a
+game, and the cable goes in once every player's game is on (and again with the
+next games, until GBA link is stepped to Off). Pausing or ending a game takes the
+cable out for all; starting it again puts it back in. It works from the pause
+menu too, as below.
+
 1. Start a game in GBA Duo on both devices (the same game, or two that link
    with each other: Pokémon Red and Gold, Ruby and Sapphire), on the same Wi-Fi.
    Both GBA games, or both Game Boy / Game Boy Color ones.
@@ -90,6 +97,11 @@ headers, or the Game Boy cable's structures (debugging fields under
 `#ifndef NDEBUG`) come out another size than the library's.
 
 ## Up to four
+
+The session lives as long as GBA Duo runs (`glink_init` .. `glink_shutdown`), not a
+game: each device tells player 1 when its game starts or ends (READY), and player
+1's roster says whether every game is on (and all GBA games, or all Game Boy ones,
+and no more than two of those). Only then do the games go over.
 
 Player 1 has a cable to each other device and passes on what each sends (the
 buttons, the games, the memory sums); the others have one, to player 1. Every

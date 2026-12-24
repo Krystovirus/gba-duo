@@ -17,6 +17,7 @@
 #define GLINK_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
 #include "emu.h"
 
@@ -39,16 +40,23 @@ typedef struct {
 typedef enum {
 	GL_OFF,      /* no cable */
 	GL_ASKING,   /* asked the other device; waiting for it to accept */
+	GL_LOBBY,    /* linked, waiting for every player's game to start */
 	GL_STARTING, /* accepted: the games' copies going over */
 	GL_LINKED,   /* the cable is in */
 	GL_FAILED,   /* the last try or the link ended (glink_error says why) */
 } GlinkState;
 
 #ifdef GLINK
-/* the search starts and this device can be found (a GBA game started): rom is the
- * game's file, stateDir where the other player's copy is kept, title what others see */
+/* a game started (its cable goes in once every player's has): rom is the game's file,
+ * stateDir where the other players' copies are kept, title what others see */
+void glink_init(const char* stateDir); /* the search starts and this device can be found (GBA Duo started) */
+void glink_shutdown(void);        /* GBA Duo closes */
+/* the row in the menus (the pause menu's Controls, the game list's): its value and its note;
+ * stepping it asks the next device, accepts one that asks, or (Off) takes the cable out */
+const char* glink_row(char* val, size_t len);
+void glink_row_step(int dir, char* note, size_t len);
 void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title);
-void glink_stop(Emu* e);          /* the game ends: the cable comes out, the search stops */
+void glink_stop(Emu* e);          /* the game ends: its cable comes out; the link itself stays, for the next game */
 int glink_peers(GlinkPeer* out, int max); /* the GBA Duos found in the last few seconds */
 void glink_pick(const char* ip, const char* name); /* ask that one (or accept its asking) */
 void glink_off(void);             /* the cable comes out */
@@ -63,6 +71,10 @@ int glink_player(void);           /* this device's player (1-4) while linked, 0 
 int glink_players(void);          /* how many while linked */
 bool glink_hosting(void);         /* this device is player 1 (the others joined it) */
 #else
+static inline void glink_init(const char* stateDir) { (void) stateDir; }
+static inline void glink_shutdown(void) {}
+static inline const char* glink_row(char* val, size_t len) { if (len) val[0] = 0; return ""; }
+static inline void glink_row_step(int dir, char* note, size_t len) { (void) dir; (void) note; (void) len; }
 static inline void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title) { (void) e; (void) rom; (void) stateDir; (void) title; }
 static inline void glink_stop(Emu* e) { (void) e; }
 static inline int glink_peers(GlinkPeer* out, int max) { (void) out; (void) max; return 0; }

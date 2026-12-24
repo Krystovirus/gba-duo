@@ -36,6 +36,12 @@ extern int emu_solar_level;
 /* The player's own GBA BIOS (issue #78; off unless Settings > System turns it on): the file's
  * path, or "" to run games with mGBA's built-in one, as always. emu_open gives it to every core. */
 extern char emu_bios_path[512];
+/* GBA Duo: GBA without a cartridge (docs/NO-CARTRIDGE.md) */
+#define EMU_NOCART_CODE "GDNC"
+#define EMU_NOCART_FILE "GBA without a cartridge.gba"
+extern char emu_nocart_bios[512];   /* the BIOS it runs (the player's gba_bios.bin) */
+bool emu_is_nocart_file(const char* path);
+bool emu_nocart_write(const char* path);
 /* The Game Boy Player (issue #85; Settings > Controls, game_boy_player, off by default): the game
  * being played (only it: the copy emu_open gives sound) runs as on a Game Boy Player, so a game that
  * looks for one at its boot finds it and rumbles through it (Mario & Luigi: Superstar Saga, Pokemon

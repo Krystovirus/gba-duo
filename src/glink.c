@@ -51,7 +51,7 @@
 
 uint32_t doCrc32(const void* buf, size_t size); /* (libmgba's) */
 
-#define PROTO 3
+#define PROTO 4
 #define MAGIC 0x314C4447u     /* "GDL1" */
 #define MAXP 4                /* players: the GBA's cable takes four; the Game Boy's two */
 #define PEER_TTL 6.0          /* a device not heard from for this long is gone from the list */
@@ -63,7 +63,7 @@ uint32_t doCrc32(const void* buf, size_t size); /* (libmgba's) */
 #define BLOB_MAX (40u * 1024 * 1024)
 #define WAIT_MS 14            /* the most a frame waits for another player's buttons before the loop goes on */
 
-enum { M_HELLO = 1, M_ROSTER, M_BLOB, M_INPUT, M_HASH, M_DESYNC, M_BYE, M_DENY };
+enum { M_HELLO = 1, M_ROSTER, M_BLOB, M_INPUT, M_HASH, M_DESYNC, M_BYE, M_DENY, M_READY };
 enum { B_ROM = 0, B_STATE = 1 };
 
 typedef struct {
@@ -81,6 +81,8 @@ typedef struct {
 	int sock;        /* (player 1's) a player's cable, -1: none */
 	uint32_t id;
 	char name[48], ip[48];
+	bool inGame;     /* its game has started (M_READY) */
+	int platform;    /* and is a GBA (mPLATFORM_GBA) or a Game Boy (mPLATFORM_GB) game */
 } Member;
 
 /* ---- the network's side (the link's thread; N.lock). Player 1 (the device that accepted) has a
@@ -93,6 +95,8 @@ static struct {
 	uint32_t myId;
 	char myName[48], myGame[64], myCode[5];
 	int myPlatform;
+	bool inGame;   /* this device's game has started (glink_start..glink_stop) */
+	char dir[1024]; /* <state_dir>/link */
 	Found found[GLINK_MAX_PEERS];
 	int nFound;
 	int pend;      /* a device that connected and hasn't been accepted (-1: none) */
@@ -112,6 +116,9 @@ static struct {
 	char names[MAXP][48];
 	uint32_t epoch;         /* the roster's number: a new one, the games go over again */
 	bool roster;            /* there is a roster (the session is on) */
+	bool ready;             /* every player's game has started, all of one kind: the cable goes in */
+	char why[160];          /* (player 1) why not ready, for the menu */
+	bool inGameOf[MAXP];    /* (the roster's) which players' games have started */
 	uint64_t rtcBase;
 	bool gone;              /* the session ended: N.error says why */
 	/* what the others sent, for this epoch */
@@ -337,7 +344,7 @@ static void tune(int s) {
 static Hello my_hello(void) {
 	Hello h;
 	memset(&h, 0, sizeof(h));
-	h.magic = MAGIC, h.proto = PROTO, h.id = N.myId, h.platform = (uint32_t) N.myPlatform;
+	h.magic = MAGIC, h.proto = PROTO, h.id = N.myId, h.platform = (uint32_t) (N.myPlatform & 0xFF) | (N.inGame ? 0x100 : 0);
 	snprintf(h.version, sizeof(h.version), "%s", GBADS_VERSION);
 	snprintf(h.name, sizeof(h.name), "%s", N.myName);
 	snprintf(h.game, sizeof(h.game), "%s", N.myGame);
@@ -390,7 +397,7 @@ static void roster_reset(void) {
 	N.desync = false;
 	N.gone = false;
 	N.roster = true;
-	N.state = GL_STARTING;
+	N.state = N.ready ? GL_STARTING : GL_LOBBY;
 	N.error[0] = 0;
 	peer_names();
 	pthread_cond_broadcast(&N.cond);
@@ -422,19 +429,41 @@ static void host_roster(void) {
 	snprintf(N.names[0], sizeof(N.names[0]), "%s", N.myName);
 	for (int p = 1; p < n; ++p) snprintf(N.names[p], sizeof(N.names[p]), "%s", N.mem[p].name);
 	snprintf(N.peerIp, sizeof(N.peerIp), "%s", N.mem[1].ip);
+	/* ready when every player's game has started, all GBA games or all Game Boy ones */
+	N.inGameOf[0] = N.inGame;
+	bool ready = N.inGame;
+	N.why[0] = 0;
+	for (int p = 1; p < n; ++p) {
+		N.inGameOf[p] = N.mem[p].inGame;
+		ready = ready && N.mem[p].inGame;
+		if (N.inGame && N.mem[p].inGame && N.mem[p].platform != N.myPlatform) {
+			ready = false;
+			snprintf(N.why, sizeof(N.why), tr("%s is playing a %s game, this device a %s one: they can't link"), N.mem[p].name,
+			         N.mem[p].platform == mPLATFORM_GB ? "Game Boy" : "GBA", N.myPlatform == mPLATFORM_GB ? "Game Boy" : "GBA");
+		}
+	}
+	if (ready && N.myPlatform == mPLATFORM_GB && n > 2) {
+		ready = false;
+		snprintf(N.why, sizeof(N.why), "%s", tr("Game Boy games link two players, not more"));
+	}
+	N.ready = ready;
 	roster_reset();
-	fprintf(stderr, "gba link: %d players (epoch %u), this device is player 1\n", n, N.epoch);
-	uint8_t r[20 + MAXP * 48];
+	fprintf(stderr, "gba link: %d players (epoch %u, %s), this device is player 1\n", n, N.epoch, ready ? "every game on" : "waiting for games");
+	uint8_t r[20 + MAXP * 48 + MAXP + 1 + 160];
 	memset(r, 0, sizeof(r));
 	put32(r, N.epoch), put32(r + 4, (uint32_t) n);
 	put32(r + 12, (uint32_t) N.rtcBase), put32(r + 16, (uint32_t) (N.rtcBase >> 32));
 	for (int p = 0; p < n; ++p) memcpy(r + 20 + p * 48, N.names[p], 48);
+	for (int p = 0; p < n; ++p) r[20 + n * 48 + p] = N.inGameOf[p];
+	r[20 + n * 48 + n] = ready;
+	memcpy(r + 20 + n * 48 + n + 1, N.why, 160);
+	size_t rn = 20 + (size_t) n * 48 + (size_t) n + 1 + 160;
 	int socks[MAXP];
 	for (int p = 1; p < n; ++p) socks[p] = N.mem[p].sock;
 	pthread_mutex_unlock(&N.lock);
 	for (int p = 1; p < n; ++p) {
 		put32(r + 8, (uint32_t) p);
-		send_msg(socks[p], M_ROSTER, r, 20 + (size_t) n * 48, NULL, 0);
+		send_msg(socks[p], M_ROSTER, r, rn, NULL, 0);
 	}
 	pthread_mutex_lock(&N.lock);
 }
@@ -442,10 +471,6 @@ static void host_roster(void) {
 static bool hello_ok(const Hello* h, char* err, size_t errLen) {
 	if (h->magic != MAGIC || h->proto != PROTO) {
 		snprintf(err, errLen, "%s", tr("The other device has another version of GBA Duo"));
-		return false;
-	}
-	if ((int) h->platform != N.myPlatform) {
-		snprintf(err, errLen, "%s", tr("One device is playing a GBA game, the other a Game Boy one: they can't link"));
 		return false;
 	}
 	if (strncmp(h->version, GBADS_VERSION, sizeof(h->version))) {
@@ -456,7 +481,7 @@ static bool hello_ok(const Hello* h, char* err, size_t errLen) {
 }
 
 static int max_players(void) {
-	return N.myPlatform == mPLATFORM_GB ? 2 : MAXP; /* (mGBA's Game Boy cable has two ends) */
+	return MAXP; /* (Game Boy games: two; the roster says so once the games are known) */
 }
 
 /* (N.lock held) the device that asked is accepted: this one is (or stays) player 1 */
@@ -480,6 +505,9 @@ static void accept_pend(void) {
 	m->id = N.pendHello.id;
 	snprintf(m->name, sizeof(m->name), "%s", N.pendHello.name);
 	snprintf(m->ip, sizeof(m->ip), "%s", N.pendIp);
+	m->inGame = false;
+	m->platform = (int) N.pendHello.platform;
+	if (N.pendHello.platform & 0x100) m->inGame = true, m->platform = (int) (N.pendHello.platform & 0xFF); /* (it asked from inside a game) */
 	N.pend = -1;
 	N.pendHelloed = false;
 	const char* min = getenv("GBADS_GBALINK_MIN"); /* (tests: the roster waits for that many players) */
@@ -520,6 +548,14 @@ static void got(int s, int type, uint8_t* b, size_t n) {
 				N.me = (int) get32(b + 8);
 				N.rtcBase = get32(b + 12) | (uint64_t) get32(b + 16) << 32;
 				for (int p = 0; p < N.n; ++p) memcpy(N.names[p], b + 20 + p * 48, 48), N.names[p][47] = 0;
+				size_t at = 20 + pl * 48;
+				N.ready = false;
+				N.why[0] = 0;
+				if (n >= at + pl + 1) {
+					for (int p = 0; p < N.n; ++p) N.inGameOf[p] = b[at + p];
+					N.ready = b[at + pl];
+					if (n >= at + pl + 1 + 160) memcpy(N.why, b + at + pl + 1, 160), N.why[159] = 0;
+				}
 				roster_reset();
 				fprintf(stderr, "gba link: %d players (epoch %u), this device is player %d\n", N.n, N.epoch, N.me + 1);
 			}
@@ -562,6 +598,14 @@ static void got(int s, int type, uint8_t* b, size_t n) {
 			uint32_t f = get32(b + 6), h = get32(b + 10);
 			int slot = (int) (f / HASH_EVERY) % HASHES;
 			N.hashAt[src][p][slot] = f, N.hash[src][p][slot] = h;
+		}
+		break;
+	case M_READY:
+		if (N.host && n >= 5) {
+			N.mem[from].inGame = b[0];
+			N.mem[from].platform = (int) get32(b + 1);
+			fprintf(stderr, "gba link: player %d's game %s\n", from + 1, b[0] ? "started" : "ended");
+			host_roster();
 		}
 		break;
 	case M_DESYNC:
@@ -827,12 +871,27 @@ static void* net_thread(void* arg) {
 	return NULL;
 }
 
-void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title) {
-	if (!e->core) return;
-	G.a = e;
-	snprintf(G.rom, sizeof(G.rom), "%s", rom);
-	snprintf(G.dir, sizeof(G.dir), "%s/link", stateDir);
+static void teardown(const char* why);
+/* (N.lock held) this device's game started or ended: player 1 makes a new roster, the others tell it */
+static void game_changed(void) {
+	if (N.host && N.roster) {
+		host_roster();
+	} else if (N.host) {
+		/* (players joined while the roster waited: GBADS_GBALINK_MIN) */
+	} else if (N.hostSock >= 0 && N.roster) {
+		uint8_t m[5];
+		m[0] = N.inGame;
+		put32(m + 1, (uint32_t) N.myPlatform);
+		int s = N.hostSock;
+		pthread_mutex_unlock(&N.lock);
+		send_msg(s, M_READY, m, sizeof(m), NULL, 0);
+		pthread_mutex_lock(&N.lock);
+	}
+}
+
+void glink_init(const char* stateDir) {
 	pthread_mutex_lock(&N.lock);
+	if (stateDir) snprintf(N.dir, sizeof(N.dir), "%s/link", stateDir);
 	if (!N.running) {
 		struct timespec ts;
 		clock_gettime(CLOCK_REALTIME, &ts);
@@ -840,19 +899,62 @@ void glink_start(Emu* e, const char* rom, const char* stateDir, const char* titl
 		device_name(N.myName, sizeof(N.myName));
 		const char* nm = getenv("GBADS_GBALINK_NAME"); /* (tests: a name of its own) */
 		if (nm && *nm) snprintf(N.myName, sizeof(N.myName), "%s", nm);
-		snprintf(N.myGame, sizeof(N.myGame), "%s", title);
-		memcpy(N.myCode, e->gameCode, 4);
-		N.myCode[4] = 0;
-		N.myPlatform = e->platform;
+		N.myGame[0] = 0;
+		N.myPlatform = -1;
 		N.quit = false;
 		N.nFound = 0;
 		N.state = GL_OFF;
 		for (int p = 0; p < MAXP; ++p) N.mem[p].sock = -1;
 		N.running = pthread_create(&N.thread, NULL, net_thread, NULL) == 0;
+		pthread_mutex_unlock(&N.lock);
+		const char* at = getenv("GBADS_GBALINK"); /* (tests: ask this address at once) */
+		if (at && *at) glink_pick(at, at);
+		return;
 	}
 	pthread_mutex_unlock(&N.lock);
-	const char* at = getenv("GBADS_GBALINK"); /* (tests: ask this address at once) */
-	if (at && *at) glink_pick(at, at);
+}
+
+void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title) {
+	if (!e->core) return;
+	glink_init(stateDir);
+	G.a = e;
+	snprintf(G.rom, sizeof(G.rom), "%s", rom);
+	snprintf(G.dir, sizeof(G.dir), "%s/link", stateDir);
+	pthread_mutex_lock(&N.lock);
+	snprintf(N.myGame, sizeof(N.myGame), "%s", title);
+	memcpy(N.myCode, e->gameCode, 4);
+	N.myCode[4] = 0;
+	N.myPlatform = e->platform;
+	N.inGame = true;
+	game_changed();
+	pthread_mutex_unlock(&N.lock);
+}
+
+void glink_stop(Emu* e) {
+	(void) e;
+	teardown("the game ended");
+	pthread_mutex_lock(&N.lock);
+	N.inGame = false;
+	N.myGame[0] = 0;
+	game_changed();
+	pthread_mutex_unlock(&N.lock);
+	G.a = NULL;
+}
+
+void glink_shutdown(void) {
+	teardown("GBA Duo closed");
+	pthread_mutex_lock(&N.lock);
+	bool was = N.running;
+	N.quit = true;
+	N.running = false;
+	pthread_mutex_unlock(&N.lock);
+	if (was) pthread_join(N.thread, NULL);
+	pthread_mutex_lock(&N.lock);
+	N.state = GL_OFF;
+	N.roster = false;
+	for (int p = 0; p < MAXP; ++p)
+		for (int k = 0; k < 2; ++k) free(N.blob[p][k]), N.blob[p][k] = NULL;
+	pthread_mutex_unlock(&N.lock);
 }
 
 int glink_peers(GlinkPeer* out, int max) {
@@ -1162,7 +1264,7 @@ static void hook(Emu* e, uint32_t keys) {
 		if (!G.started[p] && !(G.started[p] = frame_begin(p))) {
 			/* that player's buttons for that frame aren't here yet */
 			pthread_mutex_lock(&N.lock);
-			bool gone = N.gone || !N.roster;
+			bool gone = N.gone || !N.roster || !N.ready;
 			if (!gone && N.keysAt[p][G.frame[p] % RING] != G.frame[p]) {
 				struct timespec ts;
 				clock_gettime(CLOCK_REALTIME, &ts);
@@ -1402,10 +1504,10 @@ static bool hashes_differ(void) {
 void glink_service(Emu* e) {
 	if (!e->core) return;
 	pthread_mutex_lock(&N.lock);
-	bool roster = N.roster;
+	bool roster = N.roster && N.ready;
 	uint32_t epoch = N.epoch;
 	pthread_mutex_unlock(&N.lock);
-	if ((G.snap || G.linked) && (!roster || epoch != G.epoch)) teardown(!roster ? "the session ended" : "the players changed");
+	if ((G.snap || G.linked) && (!roster || epoch != G.epoch)) teardown(!N.roster ? "the session ended" : !roster ? "waiting for every player's game" : "the players changed");
 	if (!roster) return;
 	if (G.linked && hashes_differ()) {
 		teardown("the games stopped matching");
@@ -1462,22 +1564,83 @@ void glink_service(Emu* e) {
 	}
 }
 
-void glink_stop(Emu* e) {
-	(void) e;
-	teardown("the game ended");
+/* ---- the menu row (game.c's pause menu and library.c's Controls share it) */
+
+static int row_choices(GlinkPeer* p, int max, int* cur) {
+	int n = glink_peers(p, max);
+	*cur = 0;
+	GlinkState st = glink_state();
+	if (st == GL_LINKED || st == GL_STARTING || st == GL_ASKING || st == GL_LOBBY) {
+		int i = 0;
+		while (i < n && strcmp(p[i].ip, glink_peer_ip())) ++i;
+		if (i == n && n < max) { /* (linked to one whose announcements have stopped: keep it on the list) */
+			memset(&p[n], 0, sizeof(p[n]));
+			snprintf(p[n].ip, sizeof(p[n].ip), "%s", glink_peer_ip());
+			snprintf(p[n].name, sizeof(p[n].name), "%s", glink_peer());
+			++n;
+		}
+		*cur = i + 1;
+	}
+	return n;
+}
+
+void glink_row_step(int dir, char* note, size_t len) {
+	GlinkPeer p[GLINK_MAX_PEERS + 1];
+	int cur, n = row_choices(p, GLINK_MAX_PEERS + 1, &cur);
+	if (!n) {
+		snprintf(note, len, "%s", tr("No other GBA Duo found on this network yet"));
+		return;
+	}
+	for (int i = 0; i < n; ++i)
+		if (p[i].asks) { /* (one asks: either arrow accepts it, rather than stepping past Off on the way) */
+			glink_pick(p[i].ip, p[i].name);
+			return;
+		}
+	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
+	if (!next) glink_off();
+	else glink_pick(p[next - 1].ip, p[next - 1].name);
+}
+
+/* (N.lock held) the players whose games haven't started yet, for the note */
+static void not_started(char* out, size_t len) {
+	out[0] = 0;
+	for (int q = 0; q < N.n; ++q) {
+		if (N.inGameOf[q] || q == N.me) continue;
+		size_t l = strlen(out);
+		snprintf(out + l, len - l, "%s%s", l ? ", " : "", N.names[q]);
+	}
+}
+
+const char* glink_row(char* val, size_t len) {
+	static char note[256];
+	GlinkPeer p[GLINK_MAX_PEERS + 1];
+	int cur, n = row_choices(p, GLINK_MAX_PEERS + 1, &cur);
+	GlinkState st = glink_state();
+	int asking = -1;
+	for (int i = 0; i < n; ++i)
+		if (p[i].asks) asking = i;
 	pthread_mutex_lock(&N.lock);
-	bool was = N.running;
-	N.quit = true;
-	N.running = false;
+	bool inGame = N.inGame, host = N.host;
+	int players = N.n;
+	char waitFor[160], why[160];
+	not_started(waitFor, sizeof(waitFor));
+	snprintf(why, sizeof(why), "%s", N.why);
 	pthread_mutex_unlock(&N.lock);
-	if (was) pthread_join(N.thread, NULL);
-	pthread_mutex_lock(&N.lock);
-	N.state = GL_OFF;
-	N.roster = false;
-	for (int p = 0; p < MAXP; ++p)
-		for (int k = 0; k < 2; ++k) free(N.blob[p][k]), N.blob[p][k] = NULL;
-	pthread_mutex_unlock(&N.lock);
-	G.a = NULL;
+	if (cur) snprintf(val, len, "%s", p[cur - 1].name);
+	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
+	if (asking >= 0 && host) snprintf(note, sizeof(note), tr("%s asks to join (%s): pick it with ‹ › to add it as another player"), p[asking].name, p[asking].game[0] ? p[asking].game : tr("in the game list"));
+	else if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_players(), glink_player());
+	else if (st == GL_STARTING) snprintf(note, sizeof(note), tr("Linking with %s: the games are going over..."), glink_peer());
+	else if (st == GL_LOBBY && why[0]) snprintf(note, sizeof(note), "%s", why);
+	else if (st == GL_LOBBY && !inGame) snprintf(note, sizeof(note), tr("Linked to %s (%d players): start a game, and the cable goes in once every player's game is on"), glink_peer(), players);
+	else if (st == GL_LOBBY) snprintf(note, sizeof(note), tr("Linked to %s: waiting for %s to start a game"), glink_peer(), waitFor[0] ? waitFor : glink_peer());
+	else if (st == GL_ASKING) snprintf(note, sizeof(note), tr("Asked %s: on it, pick this device in GBA link to accept"), glink_peer());
+	else if (asking >= 0) snprintf(note, sizeof(note), tr("%s asks to link (%s): pick it with ‹ › to accept"), p[asking].name, p[asking].game[0] ? p[asking].game : tr("in the game list"));
+	else if (st == GL_FAILED && glink_error()[0]) snprintf(note, sizeof(note), "%s", glink_error());
+	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to ask it"), p[0].name, p[0].game[0] ? p[0].game : tr("in the game list"));
+	else if (n) snprintf(note, sizeof(note), tr("Found %d GBA Duo on this network: ‹ › to pick one"), n);
+	else snprintf(note, sizeof(note), "%s", tr("Searching the network: open GBA Duo on the other devices too"));
+	return note;
 }
 
 GlinkState glink_state(void) {

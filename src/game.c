@@ -3759,120 +3759,30 @@ static const char* row_disabled(const char* key) {
 	return NULL;
 }
 
-/* GBA Duo: the Dolphin link row (docs/DOLPHIN-LINK.md): Off, then each Dolphin Duo found on the
- * network; stepping to one plugs the cable in there. The value is who it's linked to, the note
- * what's happening. */
-static int dolphin_row_choices(DlinkHost* h, int max, int* cur) {
-	int n = dlink_hosts(h, max);
-	*cur = 0;
-	DlinkState st = dlink_state();
-	if (st == DL_LINKED || st == DL_CONNECTING) {
-		int i = 0;
-		while (i < n && strcmp(h[i].ip, dlink_peer_ip())) ++i;
-		if (i == n && n < max) { /* (linked to one that has gone quiet: keep it on the list) */
-			memset(&h[n], 0, sizeof(h[n]));
-			snprintf(h[n].ip, sizeof(h[n].ip), "%s", dlink_peer_ip());
-			snprintf(h[n].name, sizeof(h[n].name), "%s", dlink_peer());
-			++n;
-		}
-		*cur = i + 1;
-	}
-	return n;
-}
-
+/* GBA Duo: the Dolphin link row (docs/DOLPHIN-LINK.md): dlink.c's, shared with the game list */
 static void dolphin_row_step(int dir) {
 	if (glink_active()) {
 		snprintf(menuNote, sizeof(menuNote), "%s", tr("Linked to another GBA Duo: turn that off first"));
 		return;
 	}
-	DlinkHost h[DLINK_MAX_HOSTS + 1];
-	int cur, n = dolphin_row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
-	if (!n) {
-		snprintf(menuNote, sizeof(menuNote), "%s", tr("No Dolphin Duo found on this network yet"));
-		return;
-	}
-	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
-	if (!next) dlink_disconnect();
-	else dlink_connect(h[next - 1].ip, h[next - 1].name);
+	dlink_row_step(dir, menuNote, sizeof(menuNote));
 }
 
 static const char* dolphin_row_text(char* val, size_t len) {
-	static char note[160];
-	DlinkHost h[DLINK_MAX_HOSTS + 1];
-	int cur, n = dolphin_row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
-	DlinkState st = dlink_state();
-	if (cur) snprintf(val, len, "%s", h[cur - 1].name);
-	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
-	if (st == DL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s (%s): the GameCube game sees this GBA on its port"), dlink_peer(), dlink_peer_ip());
-	else if (st == DL_CONNECTING) snprintf(note, sizeof(note), tr("Connecting to %s..."), dlink_peer());
-	else if (st == DL_FAILED && dlink_error()[0]) snprintf(note, sizeof(note), "%s", dlink_error());
-	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to link"), h[0].name, h[0].ip);
-	else if (n) snprintf(note, sizeof(note), tr("Found %d Dolphin Duo on this network: ‹ › to pick one"), n);
-	else snprintf(note, sizeof(note), "%s", tr("Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"));
-	return note;
+	return dlink_row(val, len);
 }
 
-/* GBA Duo: the GBA link row (docs/GBA-LINK.md): Off, then each GBA Duo found on the network;
- * stepping to one asks it (or accepts it, if it asked). */
-static int gbalink_row_choices(GlinkPeer* p, int max, int* cur) {
-	int n = glink_peers(p, max);
-	*cur = 0;
-	GlinkState st = glink_state();
-	if (st == GL_LINKED || st == GL_STARTING || st == GL_ASKING) {
-		int i = 0;
-		while (i < n && strcmp(p[i].ip, glink_peer_ip())) ++i;
-		if (i == n && n < max) { /* (linked to one whose announcements have stopped: keep it on the list) */
-			memset(&p[n], 0, sizeof(p[n]));
-			snprintf(p[n].ip, sizeof(p[n].ip), "%s", glink_peer_ip());
-			snprintf(p[n].name, sizeof(p[n].name), "%s", glink_peer());
-			++n;
-		}
-		*cur = i + 1;
-	}
-	return n;
-}
-
+/* GBA Duo: the GBA link row (docs/GBA-LINK.md): glink.c's, shared with the game list */
 static void gbalink_row_step(int dir) {
 	if (dlink_active()) {
 		snprintf(menuNote, sizeof(menuNote), "%s", tr("Linked to Dolphin: turn that off first"));
 		return;
 	}
-	GlinkPeer p[GLINK_MAX_PEERS + 1];
-	int cur, n = gbalink_row_choices(p, GLINK_MAX_PEERS + 1, &cur);
-	if (!n) {
-		snprintf(menuNote, sizeof(menuNote), "%s", tr("No other GBA Duo found on this network yet"));
-		return;
-	}
-	for (int i = 0; i < n; ++i)
-		if (p[i].asks) { /* (one asks: either arrow accepts it, rather than stepping past Off on the way) */
-			glink_pick(p[i].ip, p[i].name);
-			return;
-		}
-	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
-	if (!next) glink_off();
-	else glink_pick(p[next - 1].ip, p[next - 1].name);
+	glink_row_step(dir, menuNote, sizeof(menuNote));
 }
 
 static const char* gbalink_row_text(char* val, size_t len) {
-	static char note[200];
-	GlinkPeer p[GLINK_MAX_PEERS + 1];
-	int cur, n = gbalink_row_choices(p, GLINK_MAX_PEERS + 1, &cur);
-	GlinkState st = glink_state();
-	int asking = -1;
-	for (int i = 0; i < n; ++i)
-		if (p[i].asks) asking = i;
-	if (cur) snprintf(val, len, "%s", p[cur - 1].name);
-	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
-	if (st == GL_LINKED && asking >= 0 && glink_hosting()) snprintf(note, sizeof(note), tr("%s asks to join (%s): pick it with ‹ › to add it as another player"), p[asking].name, p[asking].game);
-	else if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_players(), glink_player());
-	else if (st == GL_STARTING) snprintf(note, sizeof(note), tr("Linking with %s: the games are going over..."), glink_peer());
-	else if (st == GL_ASKING) snprintf(note, sizeof(note), tr("Asked %s: on it, pick this device in GBA link to accept"), glink_peer());
-	else if (asking >= 0) snprintf(note, sizeof(note), tr("%s asks to link (%s): pick it with ‹ › to accept"), p[asking].name, p[asking].game);
-	else if (st == GL_FAILED && glink_error()[0]) snprintf(note, sizeof(note), "%s", glink_error());
-	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to ask it"), p[0].name, p[0].game);
-	else if (n) snprintf(note, sizeof(note), tr("Found %d GBA Duo on this network: ‹ › to pick one"), n);
-	else snprintf(note, sizeof(note), "%s", tr("Searching the network: start a GBA game in GBA Duo on the other device too"));
-	return note;
+	return glink_row(val, len);
 }
 
 static void draw_assign(int scr, const MenuGeom* mg) {
