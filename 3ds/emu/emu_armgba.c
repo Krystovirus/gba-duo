@@ -1091,6 +1091,14 @@ int emu_wide_h(void) {
 const uint32_t* emu_wide_compose(const uint32_t* centre) {
 	return centre;
 }
+/* (GBA Duo's Game Boy wide view: not here) */
+bool emu_gb_wide_set(Emu* e, bool on) {
+	(void) e;
+	return !on;
+}
+bool emu_gb_wide_active(void) {
+	return false;
+}
 
 /* The HUD's sprites moved or given other tiles in its picture only (Mario Pinball Land's counters, MPL-3; hud.retile):
  * armGBA's second picture is drawn from the game's own sprite table, so these are left as the game has them. */
