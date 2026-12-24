@@ -581,12 +581,12 @@ bool android_package_installed(const char* package) {
 
 int android_rotation_get(void) {
 	char path[1100], line[32] = "";
-	if (!rotation_file(path, sizeof(path))) return 0;
+	if (!rotation_file(path, sizeof(path))) return 2;
 	FILE* f = fopen(path, "r");
-	if (!f) return 0;
+	if (!f) return 2; /* (GBA Duo: one display held on its side unless chosen otherwise) */
 	if (!fgets(line, sizeof(line), f)) line[0] = 0;
 	fclose(f);
-	return !strncmp(line, "portrait", 8) ? 1 : !strncmp(line, "landscape", 9) ? 2 : 0;
+	return !strncmp(line, "portrait", 8) ? 1 : !strncmp(line, "auto", 4) ? 0 : 2;
 }
 
 void android_rotation_set(int mode) {

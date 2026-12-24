@@ -32,27 +32,27 @@ msgstr " s"
 #: src/mapper.c:455
 #, c-format
 msgid ""
-"%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log"
-" too: send it in to have it built into GBA DS for this device."
+"%d key set, kept in keys.txt beside GBA Duo's save states. It's in gba-ds.log"
+" too: send it in to have it built into GBA Duo for this device."
 msgid_plural ""
-"%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-"
-"ds.log too: send them in to have them built into GBA DS for this device."
+"%d keys set, kept in keys.txt beside GBA Duo's save states. They're in gba-"
+"ds.log too: send them in to have them built into GBA Duo for this device."
 msgstr[0] ""
 "%d tecla definida, guardada em keys.txt ao lado dos estados salvos do GBA "
-"DS. Ela também está no gba-ds.log: envie-a para incluí-la no GBA DS para "
+"Duo. Ela também está no gba-ds.log: envie-a para incluí-la no GBA Duo para "
 "este aparelho."
 msgstr[1] ""
 "%d teclas definidas, guardadas em keys.txt ao lado dos estados salvos do GBA"
-" DS. Elas também estão no gba-ds.log: envie-as para incluí-las no GBA DS "
+" Duo. Elas também estão no gba-ds.log: envie-as para incluí-las no GBA Duo "
 "para este aparelho."
 
 #: src/library.c:3002
 msgid ""
-"GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save "
+"GBA Duo can't use that folder. In RetroArch, set Settings > Directory > Save "
 "States to a folder on your storage (not in Android/data), then choose it "
 "here."
 msgstr ""
-"O GBA DS não consegue usar essa pasta. No RetroArch, defina Settings > "
+"O GBA Duo não consegue usar essa pasta. No RetroArch, defina Settings > "
 "Directory > Save States como uma pasta do seu armazenamento (fora de "
 "Android/data) e depois escolha-a aqui."
 
@@ -129,13 +129,13 @@ msgstr "%d de %d"
 #: src/mapper.c:497
 #, c-format
 msgid ""
-"%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. "
+"%d of %d set for %s, kept in controllers.txt beside GBA Duo's save states. "
 "The line for it is in gba-ds.log too: send it in to have it built into GBA "
-"DS for this device."
+"Duo for this device."
 msgstr ""
 "%d de %d definidos para %s, guardados em controllers.txt ao lado dos estados"
-" do GBA DS. A linha também está em gba-ds.log: envie-a para que seja "
-"incluída no GBA DS para este dispositivo."
+" do GBA Duo. A linha também está em gba-ds.log: envie-a para que seja "
+"incluída no GBA Duo para este dispositivo."
 
 #: src/game.c:1172
 #, c-format
@@ -288,8 +288,8 @@ msgstr ""
 "também a pasta de saves dele para compartilhar o de cada jogo."
 
 #: src/library.c:3731
-msgid "A new version of GBA DS"
-msgstr "Uma nova versão do GBA DS"
+msgid "A new version of GBA Duo"
+msgstr "Uma nova versão do GBA Duo"
 
 #: src/config.c:695
 msgid "A pattern over every pixel, on both screens."
@@ -316,12 +316,12 @@ msgstr ""
 
 #: src/library.c:3621
 msgid ""
-"Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation."
+"Adds GBA Duo to the emulators for Game Boy Advance games in EmulationStation."
 " Pick it for one game (its Advanced Game Options > Emulator) or for all of "
 "them (the system's advanced settings). The other emulators keep working as "
 "before."
 msgstr ""
-"Adiciona o GBA DS aos emuladores de jogos de Game Boy Advance no "
+"Adiciona o GBA Duo aos emuladores de jogos de Game Boy Advance no "
 "EmulationStation. Escolha-o para um jogo (Opções avançadas do jogo > "
 "Emulador) ou para todos (configurações avançadas do sistema). Os outros "
 "emuladores continuam funcionando como antes."
@@ -370,10 +370,10 @@ msgstr "AM"
 
 #: src/game.c:1366
 msgid ""
-"An xdelta made with compression, which GBA DS can't read: patch the ROM with"
+"An xdelta made with compression, which GBA Duo can't read: patch the ROM with"
 " it beforehand, or make it again without (xdelta3 -S none)"
 msgstr ""
-"Um xdelta feito com compressão, que o GBA DS não consegue ler: aplique-o "
+"Um xdelta feito com compressão, que o GBA Duo não consegue ler: aplique-o "
 "antes à ROM, ou refaça-o sem compressão (xdelta3 -S none)"
 
 #: src/android.c:490
@@ -557,14 +557,14 @@ msgid "Can't be read: not a patch, or damaged"
 msgstr "Não pode ser lido: não é um patch ou está danificado"
 
 #: src/esinteg.c:171
-msgid "Can't find the GBA DS folder."
-msgstr "Não foi possível encontrar a pasta do GBA DS."
+msgid "Can't find the GBA Duo folder."
+msgstr "Não foi possível encontrar a pasta do GBA Duo."
 
 #: src/paths.c:724
 #, c-format
-msgid "Can't reach GBA DS's folder, using %s for now: %s"
+msgid "Can't reach GBA Duo's folder, using %s for now: %s"
 msgstr ""
-"Não foi possível acessar a pasta do GBA DS, usando %s por enquanto: %s"
+"Não foi possível acessar a pasta do GBA Duo, usando %s por enquanto: %s"
 
 #: src/game.c:2734
 msgid "Can't rewind further"
@@ -619,8 +619,8 @@ msgid "Choose a folder in Android's file picker..."
 msgstr "Escolha uma pasta no seletor de arquivos do Android..."
 
 #: src/library.c:3468
-msgid "Choose GBA DS folder"
-msgstr "Escolher a pasta do GBA DS"
+msgid "Choose GBA Duo folder"
+msgstr "Escolher a pasta do GBA Duo"
 
 #: src/game.c:6245
 #, c-format
@@ -641,9 +641,9 @@ msgstr "Escolher a pasta de saves"
 
 #: src/paths.c:751
 #, c-format
-msgid "Chosen folder is inside GBA DS's own, files not moved: %s"
+msgid "Chosen folder is inside GBA Duo's own, files not moved: %s"
 msgstr ""
-"A pasta escolhida está dentro da própria pasta do GBA DS, arquivos não "
+"A pasta escolhida está dentro da própria pasta do GBA Duo, arquivos não "
 "movidos: %s"
 
 #: src/paths.c:748
@@ -660,8 +660,8 @@ msgid "Close Game"
 msgstr "Fechar jogo"
 
 #: src/game.c:640 src/game.c:755
-msgid "Close GBA DS"
-msgstr "Fechar o GBA DS"
+msgid "Close GBA Duo"
+msgstr "Fechar o GBA Duo"
 
 #: src/config.c:654
 msgid "Closest to gap"
@@ -698,13 +698,13 @@ msgstr "Cores como a tela de um Game Boy Advance as mostrava."
 #: src/library.c:3774
 #, c-format
 msgid ""
-"Confirm the update to v%s in Android's installer. Android closes GBA DS "
+"Confirm the update to v%s in Android's installer. Android closes GBA Duo "
 "while it installs; open it again afterwards. If Android asks first, allow "
-"GBA DS to install apps."
+"GBA Duo to install apps."
 msgstr ""
 "Confirme a atualização para a v%s no instalador do Android. O Android fecha "
-"o GBA DS durante a instalação; abra-o de novo depois. Se o Android pedir "
-"permissão antes, permita que o GBA DS instale aplicativos."
+"o GBA Duo durante a instalação; abra-o de novo depois. Se o Android pedir "
+"permissão antes, permita que o GBA Duo instale aplicativos."
 
 #: src/game.c:4058
 msgid "Controls"
@@ -718,10 +718,10 @@ msgstr "Não foi possível alterar %s."
 #: src/esde.c:439
 #, c-format
 msgid ""
-"Couldn't change the files in %s/custom_systems: allow GBA DS All files "
+"Couldn't change the files in %s/custom_systems: allow GBA Duo All files "
 "access in Android's settings."
 msgstr ""
-"Não foi possível alterar os arquivos em %s/custom_systems: permita ao GBA DS"
+"Não foi possível alterar os arquivos em %s/custom_systems: permita ao GBA Duo"
 " o acesso a todos os arquivos nas configurações do Android."
 
 #: src/ra.c:1241
@@ -729,8 +729,8 @@ msgid "Couldn't connect"
 msgstr "Não foi possível conectar"
 
 #: src/esinteg.c:331
-msgid "Couldn't find GBA DS's folder."
-msgstr "Não foi possível encontrar a pasta do GBA DS."
+msgid "Couldn't find GBA Duo's folder."
+msgstr "Não foi possível encontrar a pasta do GBA Duo."
 
 #: src/library.c:3107 src/library.c:3313 src/library.c:3324
 msgid "Couldn't keep that choice."
@@ -746,8 +746,8 @@ msgstr "Não foi possível carregar o jogo"
 
 #: src/paths.c:767
 #, c-format
-msgid "Couldn't move GBA DS's files, they stay in %s"
-msgstr "Não foi possível mover os arquivos do GBA DS, eles continuam em %s"
+msgid "Couldn't move GBA Duo's files, they stay in %s"
+msgstr "Não foi possível mover os arquivos do GBA Duo, eles continuam em %s"
 
 #: src/library.c:3540 src/library.c:3565
 msgid "Couldn't open the file picker."
@@ -888,10 +888,10 @@ msgstr "Baixando"
 #: src/library.c:3205
 msgid ""
 "Earn achievements in casual mode with your retroachievements.org account. "
-"GBA DS keeps a sign-in token, not your password."
+"GBA Duo keeps a sign-in token, not your password."
 msgstr ""
 "Ganhe conquistas no modo casual com sua conta do retroachievements.org. O "
-"GBA DS guarda um token de login, não a sua senha."
+"GBA Duo guarda um token de login, não a sua senha."
 
 #: src/config.c:625
 msgid "Edge stretch"
@@ -1060,11 +1060,11 @@ msgstr ""
 
 #: src/library.c:3619
 msgid ""
-"Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it"
+"Games picked in BananaOS's own Game Boy Advance list start in GBA Duo when it"
 " has second-screen support for them. Restart BananaOS after switching this."
 msgstr ""
 "Os jogos escolhidos na lista de Game Boy Advance do próprio BananaOS iniciam"
-" no GBA DS quando ele tem suporte à segunda tela para eles. Reinicie o "
+" no GBA Duo quando ele tem suporte à segunda tela para eles. Reinicie o "
 "BananaOS depois de mudar isto."
 
 #: src/config.c:677
@@ -1097,116 +1097,116 @@ msgstr "GBA Baixo"
 
 #: src/library.c:2981 src/library.c:3322 src/library.c:3382
 msgid ""
-"GBA DS can't save files there: allow it All files access in Android's "
+"GBA Duo can't save files there: allow it All files access in Android's "
 "settings, or choose another folder."
 msgstr ""
-"O GBA DS não consegue salvar arquivos ali: permita a ele o acesso a todos os"
+"O GBA Duo não consegue salvar arquivos ali: permita a ele o acesso a todos os"
 " arquivos nas configurações do Android, ou escolha outra pasta."
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: Off"
-msgstr "GBA DS na lista de GBA do BananaOS: Não"
+msgid "GBA Duo in BananaOS's GBA list: Off"
+msgstr "GBA Duo na lista de GBA do BananaOS: Não"
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: On"
-msgstr "GBA DS na lista de GBA do BananaOS: Sim"
+msgid "GBA Duo in BananaOS's GBA list: On"
+msgstr "GBA Duo na lista de GBA do BananaOS: Sim"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: Off"
-msgstr "GBA DS no EmulationStation: Não"
+msgid "GBA Duo in EmulationStation: Off"
+msgstr "GBA Duo no EmulationStation: Não"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: On"
-msgstr "GBA DS no EmulationStation: Sim"
+msgid "GBA Duo in EmulationStation: On"
+msgstr "GBA Duo no EmulationStation: Sim"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: Off"
-msgstr "GBA DS no ES-DE: Não"
+msgid "GBA Duo in ES-DE: Off"
+msgstr "GBA Duo no ES-DE: Não"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: On"
-msgstr "GBA DS no ES-DE: Sim"
+msgid "GBA Duo in ES-DE: On"
+msgstr "GBA Duo no ES-DE: Sim"
 
 #: src/esde.c:441
 msgid ""
-"GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
+"GBA Duo is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
 "open it again to see it."
 msgstr ""
-"O GBA DS agora é o emulador do ES-DE para jogos de Game Boy Advance. Saia do"
+"O GBA Duo agora é o emulador do ES-DE para jogos de Game Boy Advance. Saia do"
 " ES-DE e abra-o de novo para ver."
 
 #: src/esde.c:443
 msgid ""
-"GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
+"GBA Duo is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
 "it."
 msgstr ""
-"O GBA DS saiu da lista de emuladores do ES-DE. Saia do ES-DE e abra-o de "
+"O GBA Duo saiu da lista de emuladores do ES-DE. Saia do ES-DE e abra-o de "
 "novo para ver."
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Hide"
-msgstr "Logo do GBA DS: Ocultar"
+msgid "GBA Duo Logo: Hide"
+msgstr "Logo do GBA Duo: Ocultar"
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Show"
-msgstr "Logo do GBA DS: Mostrar"
+msgid "GBA Duo Logo: Show"
+msgstr "Logo do GBA Duo: Mostrar"
 
 #: src/library.c:2664
-msgid "GBA DS Settings"
-msgstr "Configurações do GBA DS"
+msgid "GBA Duo Settings"
+msgstr "Configurações do GBA Duo"
 
 #: src/library.c:3748
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "install it: Android asks you to confirm. Your games, saves, states and "
 "settings are kept."
 msgstr ""
-"O GBA DS v%s foi lançado (esta é a v%s). Escolha Atualizar agora para baixá-"
+"O GBA Duo v%s foi lançado (esta é a v%s). Escolha Atualizar agora para baixá-"
 "lo (%.1f MB) e instalá-lo: o Android pede confirmação. Seus jogos, saves, "
 "estados e configurações são mantidos."
 
 #: src/library.c:3752
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "restart into it; your games, saves, states and settings are kept."
 msgstr ""
-"O GBA DS v%s foi lançado (esta é a v%s). Escolha Atualizar agora para baixá-"
+"O GBA Duo v%s foi lançado (esta é a v%s). Escolha Atualizar agora para baixá-"
 "lo (%.1f MB) e reiniciar nele; seus jogos, saves, estados e configurações "
 "são mantidos."
 
 #: src/config.c:708
-msgid "GBA DS's bezel, or your own PNGs, round the picture."
-msgstr "A moldura do GBA DS, ou seus próprios PNGs, em volta da imagem."
+msgid "GBA Duo's bezel, or your own PNGs, round the picture."
+msgstr "A moldura do GBA Duo, ou seus próprios PNGs, em volta da imagem."
 
 #: src/library.c:3317
-msgid "GBA DS's files are kept there already."
-msgstr "Os arquivos do GBA DS já estão lá."
+msgid "GBA Duo's files are kept there already."
+msgstr "Os arquivos do GBA Duo já estão lá."
 
 #: src/library.c:3327
 #, c-format
 msgid ""
-"GBA DS's files go to %s the next time it starts: close GBA DS and open it "
+"GBA Duo's files go to %s the next time it starts: close GBA Duo and open it "
 "again."
 msgstr ""
-"Os arquivos do GBA DS irão para %s na próxima vez que ele iniciar: feche o "
-"GBA DS e abra-o de novo."
+"Os arquivos do GBA Duo irão para %s na próxima vez que ele iniciar: feche o "
+"GBA Duo e abra-o de novo."
 
 #: src/library.c:3499
 #, c-format
 msgid ""
-"GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to"
+"GBA Duo's own files (states, settings, cheats, overlays) are in %s, moving to"
 " %s at the next start."
 msgstr ""
-"Os arquivos próprios do GBA DS (estados, configurações, cheats, overlays) "
+"Os arquivos próprios do GBA Duo (estados, configurações, cheats, overlays) "
 "estão em %s e vão para %s na próxima inicialização."
 
 #: src/library.c:3501
 #, c-format
-msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s."
+msgid "GBA Duo's own files (states, settings, cheats, overlays) are in %s."
 msgstr ""
-"Os arquivos próprios do GBA DS (estados, configurações, cheats, overlays) "
+"Os arquivos próprios do GBA Duo (estados, configurações, cheats, overlays) "
 "estão em %s."
 
 #: src/config.c:662
@@ -1493,11 +1493,11 @@ msgstr "Feito para outra versão do jogo: não pode ser ativado para esta ROM"
 
 #: src/library.c:3164
 msgid ""
-"Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it"
+"Makes GBA Duo the emulator for Game Boy Advance games in ES-DE. For a game it"
 " doesn't support, choose another in ES-DE (the game's metadata > Alternative"
 " emulator)."
 msgstr ""
-"Faz do GBA DS o emulador de jogos de Game Boy Advance no ES-DE. Para um jogo"
+"Faz do GBA Duo o emulador de jogos de Game Boy Advance no ES-DE. Para um jogo"
 " que ele não suporta, escolha outro no ES-DE (metadados do jogo > Emulador "
 "alternativo)."
 
@@ -1706,11 +1706,11 @@ msgstr "desativado"
 
 #: src/config.c:760
 msgid ""
-"Off for slower devices: the table on one screen. Close and restart GBA DS to"
+"Off for slower devices: the table on one screen. Close and restart GBA Duo to"
 " apply."
 msgstr ""
 "Desativado para dispositivos lentos: a mesa em uma tela só. Feche e reinicie"
-" o GBA DS para aplicar."
+" o GBA Duo para aplicar."
 
 #: src/ra.c:1736
 msgid "Off while a patch is on"
@@ -2100,10 +2100,10 @@ msgstr ""
 #: src/library.c:3016
 msgid ""
 "RetroArch's settings weren't found, so slots 0-9 and the automatic state are"
-" GBA DS's own again."
+" GBA Duo's own again."
 msgstr ""
 "As configurações do RetroArch não foram encontradas, então os slots 0-9 e o "
-"estado automático voltam a ser do próprio GBA DS."
+"estado automático voltam a ser do próprio GBA Duo."
 
 #: src/library.c:2990
 msgid "RetroArch's State Folder"
@@ -2212,8 +2212,8 @@ msgid "Save State %d"
 msgstr "Salvar estado %d"
 
 #: src/library.c:3139 src/library.c:3610
-msgid "Save States: GBA DS's Own"
-msgstr "Estados: próprios do GBA DS"
+msgid "Save States: GBA Duo's Own"
+msgstr "Estados: próprios do GBA Duo"
 
 #: src/library.c:3139 src/library.c:3610
 msgid "Save States: Shared with RetroArch"
@@ -2466,19 +2466,19 @@ msgstr "Slot %d: vazio"
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are GBA DS's own again. The states saved "
+"Slots 0-9 and the automatic state are GBA Duo's own again. The states saved "
 "in RetroArch's folder stay there."
 msgstr ""
-"Os slots 0-9 e o estado automático voltam a ser do próprio GBA DS. Os "
+"Os slots 0-9 e o estado automático voltam a ser do próprio GBA Duo. Os "
 "estados salvos na pasta do RetroArch ficam lá."
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states "
+"Slots 0-9 and the automatic state are now RetroArch's. GBA Duo's own states "
 "stay in its folder, for when this is switched back."
 msgstr ""
 "Os slots 0-9 e o estado automático agora são do RetroArch. Os estados "
-"próprios do GBA DS ficam na pasta dele, para quando isto for revertido."
+"próprios do GBA Duo ficam na pasta dele, para quando isto for revertido."
 
 #: src/library.c:3009
 #, c-format
@@ -2491,18 +2491,18 @@ msgstr ""
 #: src/library.c:2964
 #, c-format
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. Shared, they're "
+"Slots 0-9 and the resume point are GBA Duo's own. Shared, they're "
 "RetroArch's: %s."
 msgstr ""
-"Os slots 0-9 e o ponto de retomada são do próprio GBA DS. Compartilhados, "
+"Os slots 0-9 e o ponto de retomada são do próprio GBA Duo. Compartilhados, "
 "são do RetroArch: %s."
 
 #: src/library.c:2962
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. To share them, choose "
+"Slots 0-9 and the resume point are GBA Duo's own. To share them, choose "
 "RetroArch's state folder."
 msgstr ""
-"Os slots 0-9 e o ponto de retomada são do próprio GBA DS. Para compartilhá-"
+"Os slots 0-9 e o ponto de retomada são do próprio GBA Duo. Para compartilhá-"
 "los, escolha a pasta de estados do RetroArch."
 
 #: src/library.c:2966
@@ -2637,12 +2637,12 @@ msgid "Take Screenshot"
 msgstr "Tirar captura de tela"
 
 #: src/game.c:6035
-msgid "Takes effect after you close and restart GBA DS"
-msgstr "Tem efeito depois de fechar e reiniciar o GBA DS"
+msgid "Takes effect after you close and restart GBA Duo"
+msgstr "Tem efeito depois de fechar e reiniciar o GBA Duo"
 
 #: src/game.c:7290
-msgid "Tap again to close GBA DS."
-msgstr "Toque de novo para fechar o GBA DS."
+msgid "Tap again to close GBA Duo."
+msgstr "Toque de novo para fechar o GBA Duo."
 
 #: src/game.c:7057
 msgid "Tap the screen or press HOME for the menu"
@@ -2677,8 +2677,8 @@ msgid "That one is already %s. Press another, or tap to skip."
 msgstr "Este já é %s. Pressione outro, ou toque para pular."
 
 #: src/library.c:3319
-msgid "That's inside GBA DS's own folder: choose one outside it."
-msgstr "Isso está dentro da pasta do GBA DS: escolha uma fora dela."
+msgid "That's inside GBA Duo's own folder: choose one outside it."
+msgstr "Isso está dentro da pasta do GBA Duo: escolha uma fora dela."
 
 #: src/hotkeys.c:244
 msgid "That's the hotkey button: press another"
@@ -2689,16 +2689,16 @@ msgid "the bottom face button"
 msgstr "o botão de baixo"
 
 #: src/mapper.c:43
-msgid "the button that opens GBA DS's menu (Home, Menu or Function)"
-msgstr "o botão que abre o menu do GBA DS (Home, Menu ou Function)"
+msgid "the button that opens GBA Duo's menu (Home, Menu or Function)"
+msgstr "o botão que abre o menu do GBA Duo (Home, Menu ou Function)"
 
 #: src/game.c:6245
 msgid "the game"
 msgstr "o jogo"
 
 #: src/config.c:710
-msgid "The GBA DS logo in the generated bezel."
-msgstr "O logo do GBA DS na moldura gerada."
+msgid "The GBA Duo logo in the generated bezel."
+msgstr "O logo do GBA Duo na moldura gerada."
 
 #: src/hotkeys.c:213
 #, c-format
@@ -2766,8 +2766,8 @@ msgid "This folder can't be opened"
 msgstr "Esta pasta não pode ser aberta"
 
 #: src/folderpick.c:319
-msgid "GBA DS can't save in this folder: choose another"
-msgstr "O GBA DS não consegue salvar nesta pasta: escolha outra"
+msgid "GBA Duo can't save in this folder: choose another"
+msgstr "O GBA Duo não consegue salvar nesta pasta: escolha outra"
 
 #: src/game.c:3592
 msgid "This game"
@@ -2787,8 +2787,8 @@ msgstr "Este jogo ainda não tem conquistas"
 
 #: src/library.c:3795
 #, c-format
-msgid "This is GBA DS v%s."
-msgstr "Este é o GBA DS v%s."
+msgid "This is GBA Duo v%s."
+msgstr "Este é o GBA Duo v%s."
 
 #: src/library.c:2370
 #, c-format
@@ -3148,8 +3148,8 @@ msgstr "Não há espaço livre suficiente para instalar a atualização."
 
 # issue 92: the first-run language screen
 #: src/library.c:4026
-msgid "Choose the language for GBA DS's menus."
-msgstr "Escolha o idioma dos menus do GBA DS."
+msgid "Choose the language for GBA Duo's menus."
+msgstr "Escolha o idioma dos menus do GBA Duo."
 
 # issue 92: the first-run language screen
 #: src/library.c:4027
@@ -3210,9 +3210,9 @@ msgstr ""
 " Nítido. Fica guardado para um dispositivo que o consiga correr."
 
 #: src/ui.c:2009
-msgid "Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp."
+msgid "Needs OpenGL ES, which GBA Duo isn't drawing with here: drawn as Sharp."
 msgstr ""
-"Precisa de OpenGL ES, que o GBA DS não usa aqui para desenhar: é mostrado "
+"Precisa de OpenGL ES, que o GBA Duo não usa aqui para desenhar: é mostrado "
 "como Nítido."
 
 #: src/game.c:3573 src/library.c:2750
@@ -3350,10 +3350,10 @@ msgstr "Não foi possível salvá-los na pasta de cheats"
 
 #: src/chtdl.c:305
 msgid ""
-"libretro's files have changed since GBA DS's list was made: try again in a "
+"libretro's files have changed since GBA Duo's list was made: try again in a "
 "few days"
 msgstr ""
-"Os arquivos do libretro mudaram desde que a lista do GBA DS foi feita: tente"
+"Os arquivos do libretro mudaram desde que a lista do GBA Duo foi feita: tente"
 " de novo em alguns dias"
 
 #: src/game.c:1164
@@ -3602,10 +3602,10 @@ msgstr ""
 #: src/library.c:2277
 msgid ""
 "Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA "
-"DS's data folder."
+"Duo's data folder."
 msgstr ""
 "Os jogos iniciam com a BIOS de GBA em gba_bios.bin, na pasta bios da pasta "
-"de dados do GBA DS."
+"de dados do GBA Duo."
 
 #: src/library.c:2268
 msgid "GBA BIOS: Built-in"
@@ -3618,28 +3618,28 @@ msgstr "BIOS de GBA: a sua"
 #: src/game.c:1381
 #, c-format
 msgid ""
-"GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
+"GBA Duo widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
 "is on at a time"
 msgstr ""
-"Patch widescreen do GBA DS: o jogo em %d:%d (%d x %d). Só um patch "
+"Patch widescreen do GBA Duo: o jogo em %d:%d (%d x %d). Só um patch "
 "widescreen fica ativo por vez"
 
 #: src/game.c:1492
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the game's screen "
+"GBA Duo's widescreen patch for this game, at the shape of the game's screen "
 "(%d:%d). A: download it, switch it on and restart"
 msgstr ""
-"O patch widescreen do GBA DS para este jogo, no formato da tela do jogo "
+"O patch widescreen do GBA Duo para este jogo, no formato da tela do jogo "
 "(%d:%d). A: baixar, ativar e reiniciar"
 
 #: src/game.c:1493
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the other screen "
+"GBA Duo's widescreen patch for this game, at the shape of the other screen "
 "(%d:%d). A: download it, switch it on and restart"
 msgstr ""
-"O patch widescreen do GBA DS para este jogo, no formato da outra tela "
+"O patch widescreen do GBA Duo para este jogo, no formato da outra tela "
 "(%d:%d). A: baixar, ativar e reiniciar"
 
 #: src/config.c:626
@@ -3800,16 +3800,16 @@ msgstr ""
 
 #: src/game.c:7054
 msgid ""
-"Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is"
+"Not resumed: the automatic state was saved without a GBA BIOS, and GBA Duo is"
 " set to use yours. Switch it off in Settings > System > GBA BIOS."
 msgstr ""
-"Não retomado: o estado automático foi salvo sem BIOS de GBA, e o GBA DS está"
+"Não retomado: o estado automático foi salvo sem BIOS de GBA, e o GBA Duo está"
 " configurado para usar a sua. Desative-a em Configurações > Sistema > BIOS "
 "de GBA."
 
 #: src/library.c:2247
-msgid "Off: games start with GBA DS's built-in BIOS again."
-msgstr "Não: os jogos voltam a iniciar com a BIOS embutida do GBA DS."
+msgid "Off: games start with GBA Duo's built-in BIOS again."
+msgstr "Não: os jogos voltam a iniciar com a BIOS embutida do GBA Duo."
 
 #: src/config.c:648
 msgid "OmniScale"
@@ -3989,11 +3989,11 @@ msgstr "Ainda desativado: gba_bios.bin não é uma BIOS de GBA."
 
 #: src/library.c:2258
 msgid ""
-"Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, "
+"Still off: put your GBA BIOS in the bios folder of GBA Duo's data folder, "
 "named gba_bios.bin."
 msgstr ""
 "Ainda desativado: coloque sua BIOS de GBA na pasta bios da pasta de dados do"
-" GBA DS, com o nome gba_bios.bin."
+" GBA Duo, com o nome gba_bios.bin."
 
 #: src/library.c:2260
 msgid "Still off: that is a known broken BIOS dump."
@@ -4071,12 +4071,12 @@ msgstr ""
 
 #: src/library.c:2279
 msgid ""
-"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data "
+"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA Duo's data "
 "folder) instead of the built-in one. Only needed for save states made with "
 "one."
 msgstr ""
 "Usar sua própria BIOS de GBA (gba_bios.bin, na pasta bios da pasta de dados "
-"do GBA DS) em vez da embutida. Só é preciso para estados salvos com uma."
+"do GBA Duo) em vez da embutida. Só é preciso para estados salvos com uma."
 
 #: src/config.c:759
 msgid "Where it sits on the second screen, in games with something to turn."
@@ -4145,18 +4145,18 @@ msgstr "Tem certeza? Permitir RAOfflineProxy"
 #: src/library.c:3088
 #, c-format
 msgid ""
-"RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop"
+"RAOfflineProxy gets GBA Duo's RetroAchievements requests (%s). Choose to stop"
 " using it."
 msgstr ""
-"O RAOfflineProxy recebe as solicitações do RetroAchievements do GBA DS (%s)."
+"O RAOfflineProxy recebe as solicitações do RetroAchievements do GBA Duo (%s)."
 " Escolha para parar de usá-lo."
 
 #: src/library.c:3090
 msgid ""
-"RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn "
+"RAOfflineProxy can now ask GBA Duo to use it. It hasn't yet. Choose to turn "
 "it off."
 msgstr ""
-"O RAOfflineProxy já pode pedir ao GBA DS para usá-lo. Ainda não pediu. "
+"O RAOfflineProxy já pode pedir ao GBA Duo para usá-lo. Ainda não pediu. "
 "Escolha para desativá-lo."
 
 #: src/library.c:3092
@@ -4220,12 +4220,12 @@ msgstr "Ative o Dual-Stack Display"
 #: src/library.c:4240
 msgid ""
 "GammaOS shows its Control Center on the second screen unless Dual-Stack "
-"Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA "
-"DS again to use both screens."
+"Display is on for GBA Duo. Turn it on for GBA Duo in GammaOS, then start GBA "
+"Duo again to use both screens."
 msgstr ""
 "O GammaOS mostra o Control Center na segunda tela, a menos que o Dual-Stack "
-"Display esteja ativado para o GBA DS. Ative-o para o GBA DS no GammaOS e "
-"depois inicie o GBA DS de novo para usar as duas telas."
+"Display esteja ativado para o GBA Duo. Ative-o para o GBA Duo no GammaOS e "
+"depois inicie o GBA Duo de novo para usar as duas telas."
 
 #: src/library.c:4242
 msgid "A: OK"
@@ -4265,10 +4265,10 @@ msgstr ""
 #: src/game.c:1007
 #, c-format
 msgid ""
-"GBA DS can't see your \"GBA DS\" folder: allow it All files access in "
+"GBA Duo can't see your \"GBA Duo\" folder: allow it All files access in "
 "Android's settings, or put cheat files in %s"
 msgstr ""
-"O GBA DS não consegue ver a sua pasta \"GBA DS\": permita a ele o acesso a "
+"O GBA Duo não consegue ver a sua pasta \"GBA Duo\": permita a ele o acesso a "
 "todos os arquivos nas configurações do Android, ou coloque os arquivos de "
 "cheats em %s"
 
@@ -4279,29 +4279,29 @@ msgstr ""
 #: src/update.c:594
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: it was signed with "
-"another key (a test build?). Uninstall GBA DS, then install the new version "
-"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA DS "
+"Android won't install v%s over this copy of GBA Duo: it was signed with "
+"another key (a test build?). Uninstall GBA Duo, then install the new version "
+"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA Duo "
 "folder are kept."
 msgstr ""
-"O Android não instala a v%s por cima desta cópia do GBA DS: ela foi assinada"
-" com outra chave (uma versão de teste?). Desinstale o GBA DS e depois "
+"O Android não instala a v%s por cima desta cópia do GBA Duo: ela foi assinada"
+" com outra chave (uma versão de teste?). Desinstale o GBA Duo e depois "
 "instale a nova versão em github.com/Krystovirus/gba-duo/releases. Seus "
-"arquivos na pasta do GBA DS são mantidos."
+"arquivos na pasta do GBA Duo são mantidos."
 
 #: src/update.c:599
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: this copy is a test "
+"Android won't install v%s over this copy of GBA Duo: this copy is a test "
 "build made after it, and Android doesn't go back to an earlier build. Keep "
-"this one, or uninstall GBA DS and install v%s from "
-"github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are"
+"this one, or uninstall GBA Duo and install v%s from "
+"github.com/Krystovirus/gba-duo/releases (your files in the GBA Duo folder are"
 " kept)."
 msgstr ""
-"O Android não instala a v%s por cima desta cópia do GBA DS: esta cópia é uma"
+"O Android não instala a v%s por cima desta cópia do GBA Duo: esta cópia é uma"
 " versão de teste posterior, e o Android não volta para uma versão anterior. "
-"Fique com esta, ou desinstale o GBA DS e instale a v%s em "
-"github.com/Krystovirus/gba-duo/releases (seus arquivos na pasta do GBA DS "
+"Fique com esta, ou desinstale o GBA Duo e instale a v%s em "
+"github.com/Krystovirus/gba-duo/releases (seus arquivos na pasta do GBA Duo "
 "são mantidos)."
 
 #: src/library.c:3471
@@ -4431,8 +4431,8 @@ msgstr ""
 
 #: src/config.c:701
 msgid ""
-"One screen: GBA DS uses only one screen, as on a device that has one. Counts"
-" from the next start of GBA DS."
+"One screen: GBA Duo uses only one screen, as on a device that has one. Counts"
+" from the next start of GBA Duo."
 msgstr ""
 
 #: src/library.c:1549 src/library.c:1663
@@ -4471,11 +4471,11 @@ msgstr ""
 
 #: src/library.c:3807
 msgid ""
-"With automatic checks on, GBA DS looks for a new version once a day when the"
+"With automatic checks on, GBA Duo looks for a new version once a day when the"
 " game list opens, and asks before downloading anything. Updates come from "
 "the releases on github.com/Krystovirus/gba-duo."
 msgstr ""
-"Com a verificação automática ativada, o GBA DS procura uma nova versão uma "
+"Com a verificação automática ativada, o GBA Duo procura uma nova versão uma "
 "vez por dia ao abrir a lista de jogos e pergunta antes de baixar qualquer "
 "coisa. As atualizações vêm das versões publicadas em "
 "github.com/Krystovirus/gba-duo."

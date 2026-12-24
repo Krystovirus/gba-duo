@@ -32,23 +32,23 @@ msgstr " s"
 #: src/mapper.c:455
 #, c-format
 msgid ""
-"%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log"
-" too: send it in to have it built into GBA DS for this device."
+"%d key set, kept in keys.txt beside GBA Duo's save states. It's in gba-ds.log"
+" too: send it in to have it built into GBA Duo for this device."
 msgid_plural ""
-"%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-"
-"ds.log too: send them in to have them built into GBA DS for this device."
+"%d keys set, kept in keys.txt beside GBA Duo's save states. They're in gba-"
+"ds.log too: send them in to have them built into GBA Duo for this device."
 msgstr[0] ""
-"키 %d개를 지정했습니다. GBA DS 상태 저장 파일 옆의 keys.txt에 저장됩니다. gba-ds.log에도 기록되니, 보내 주시면"
-" 이 기기용으로 GBA DS에 넣을 수 있습니다."
+"키 %d개를 지정했습니다. GBA Duo 상태 저장 파일 옆의 keys.txt에 저장됩니다. gba-ds.log에도 기록되니, 보내 주시면"
+" 이 기기용으로 GBA Duo에 넣을 수 있습니다."
 msgstr[1] ""
 
 #: src/library.c:3002
 msgid ""
-"GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save "
+"GBA Duo can't use that folder. In RetroArch, set Settings > Directory > Save "
 "States to a folder on your storage (not in Android/data), then choose it "
 "here."
 msgstr ""
-"GBA DS가 그 폴더를 사용할 수 없습니다. RetroArch에서 Settings > Directory > Save States를 "
+"GBA Duo가 그 폴더를 사용할 수 없습니다. RetroArch에서 Settings > Directory > Save States를 "
 "저장소의 폴더(Android/data 밖)로 설정한 다음 여기서 선택하세요."
 
 #: src/config.c:744
@@ -120,12 +120,12 @@ msgstr "%d / %d"
 #: src/mapper.c:497
 #, c-format
 msgid ""
-"%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. "
+"%d of %d set for %s, kept in controllers.txt beside GBA Duo's save states. "
 "The line for it is in gba-ds.log too: send it in to have it built into GBA "
-"DS for this device."
+"Duo for this device."
 msgstr ""
-"%3$s에 %2$d개 중 %1$d개를 설정했습니다. GBA DS 상태 파일 옆의 controllers.txt에 저장됩니다. 해당 줄은 "
-"gba-ds.log에도 있으니, 이 기기용으로 GBA DS에 반영할 수 있게 보내 주세요."
+"%3$s에 %2$d개 중 %1$d개를 설정했습니다. GBA Duo 상태 파일 옆의 controllers.txt에 저장됩니다. 해당 줄은 "
+"gba-ds.log에도 있으니, 이 기기용으로 GBA Duo에 반영할 수 있게 보내 주세요."
 
 #: src/game.c:1172
 #, c-format
@@ -276,8 +276,8 @@ msgstr ""
 "RetroArch의 저장 폴더도 선택하면 각 게임의 저장 데이터를 공유할 수 있습니다."
 
 #: src/library.c:3731
-msgid "A new version of GBA DS"
-msgstr "GBA DS 새 버전"
+msgid "A new version of GBA Duo"
+msgstr "GBA Duo 새 버전"
 
 #: src/config.c:695
 msgid "A pattern over every pixel, on both screens."
@@ -301,12 +301,12 @@ msgstr "메모를 추가하세요 (선택): 무슨 일이 있었고 어떻게 �
 
 #: src/library.c:3621
 msgid ""
-"Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation."
+"Adds GBA Duo to the emulators for Game Boy Advance games in EmulationStation."
 " Pick it for one game (its Advanced Game Options > Emulator) or for all of "
 "them (the system's advanced settings). The other emulators keep working as "
 "before."
 msgstr ""
-"EmulationStation의 게임보이 어드밴스 에뮬레이터에 GBA DS를 추가합니다. 게임 하나(고급 게임 옵션 > 에뮬레이터)나 "
+"EmulationStation의 게임보이 어드밴스 에뮬레이터에 GBA Duo를 추가합니다. 게임 하나(고급 게임 옵션 > 에뮬레이터)나 "
 "전체(시스템 고급 설정)에 선택할 수 있습니다. 다른 에뮬레이터는 그대로 작동합니다."
 
 #: src/library.c:1944
@@ -350,10 +350,10 @@ msgstr "AM"
 
 #: src/game.c:1366
 msgid ""
-"An xdelta made with compression, which GBA DS can't read: patch the ROM with"
+"An xdelta made with compression, which GBA Duo can't read: patch the ROM with"
 " it beforehand, or make it again without (xdelta3 -S none)"
 msgstr ""
-"압축으로 만든 xdelta는 GBA DS에서 읽을 수 없습니다. 먼저 ROM에 패치를 적용하거나 압축 없이 다시 만드세요 (xdelta3"
+"압축으로 만든 xdelta는 GBA Duo에서 읽을 수 없습니다. 먼저 ROM에 패치를 적용하거나 압축 없이 다시 만드세요 (xdelta3"
 " -S none)"
 
 #: src/android.c:490
@@ -526,13 +526,13 @@ msgid "Can't be read: not a patch, or damaged"
 msgstr "읽을 수 없음: 패치가 아니거나 손상됨"
 
 #: src/esinteg.c:171
-msgid "Can't find the GBA DS folder."
-msgstr "GBA DS 폴더를 찾을 수 없습니다."
+msgid "Can't find the GBA Duo folder."
+msgstr "GBA Duo 폴더를 찾을 수 없습니다."
 
 #: src/paths.c:724
 #, c-format
-msgid "Can't reach GBA DS's folder, using %s for now: %s"
-msgstr "GBA DS 폴더에 접근할 수 없어 당분간 %s을(를) 사용합니다: %s"
+msgid "Can't reach GBA Duo's folder, using %s for now: %s"
+msgstr "GBA Duo 폴더에 접근할 수 없어 당분간 %s을(를) 사용합니다: %s"
 
 #: src/game.c:2734
 msgid "Can't rewind further"
@@ -583,8 +583,8 @@ msgid "Choose a folder in Android's file picker..."
 msgstr "Android 파일 선택기에서 폴더를 선택하세요..."
 
 #: src/library.c:3468
-msgid "Choose GBA DS folder"
-msgstr "GBA DS 폴더 선택"
+msgid "Choose GBA Duo folder"
+msgstr "GBA Duo 폴더 선택"
 
 #: src/game.c:6245
 #, c-format
@@ -605,8 +605,8 @@ msgstr "저장 폴더 선택"
 
 #: src/paths.c:751
 #, c-format
-msgid "Chosen folder is inside GBA DS's own, files not moved: %s"
-msgstr "선택한 폴더가 GBA DS 자체 폴더 안에 있어 파일을 옮기지 않았습니다: %s"
+msgid "Chosen folder is inside GBA Duo's own, files not moved: %s"
+msgstr "선택한 폴더가 GBA Duo 자체 폴더 안에 있어 파일을 옮기지 않았습니다: %s"
 
 #: src/paths.c:748
 #, c-format
@@ -622,8 +622,8 @@ msgid "Close Game"
 msgstr "게임 닫기"
 
 #: src/game.c:640 src/game.c:755
-msgid "Close GBA DS"
-msgstr "GBA DS 닫기"
+msgid "Close GBA Duo"
+msgstr "GBA Duo 닫기"
 
 #: src/config.c:654
 msgid "Closest to gap"
@@ -660,12 +660,12 @@ msgstr "게임보이 어드밴스 화면이 보여 주던 색상입니다."
 #: src/library.c:3774
 #, c-format
 msgid ""
-"Confirm the update to v%s in Android's installer. Android closes GBA DS "
+"Confirm the update to v%s in Android's installer. Android closes GBA Duo "
 "while it installs; open it again afterwards. If Android asks first, allow "
-"GBA DS to install apps."
+"GBA Duo to install apps."
 msgstr ""
-"Android 설치 프로그램에서 v%s 업데이트를 확인하세요. 설치하는 동안 Android가 GBA DS를 종료합니다. 끝나면 다시 "
-"여세요. Android가 먼저 묻는다면 GBA DS의 앱 설치를 허용하세요."
+"Android 설치 프로그램에서 v%s 업데이트를 확인하세요. 설치하는 동안 Android가 GBA Duo를 종료합니다. 끝나면 다시 "
+"여세요. Android가 먼저 묻는다면 GBA Duo의 앱 설치를 허용하세요."
 
 #: src/game.c:4058
 msgid "Controls"
@@ -679,18 +679,18 @@ msgstr "%s을(를) 변경할 수 없었습니다."
 #: src/esde.c:439
 #, c-format
 msgid ""
-"Couldn't change the files in %s/custom_systems: allow GBA DS All files "
+"Couldn't change the files in %s/custom_systems: allow GBA Duo All files "
 "access in Android's settings."
 msgstr ""
-"%s/custom_systems의 파일을 변경할 수 없었습니다. Android 설정에서 GBA DS에 모든 파일 접근 권한을 허용하세요."
+"%s/custom_systems의 파일을 변경할 수 없었습니다. Android 설정에서 GBA Duo에 모든 파일 접근 권한을 허용하세요."
 
 #: src/ra.c:1241
 msgid "Couldn't connect"
 msgstr "연결할 수 없었습니다"
 
 #: src/esinteg.c:331
-msgid "Couldn't find GBA DS's folder."
-msgstr "GBA DS 폴더를 찾을 수 없었습니다."
+msgid "Couldn't find GBA Duo's folder."
+msgstr "GBA Duo 폴더를 찾을 수 없었습니다."
 
 #: src/library.c:3107 src/library.c:3313 src/library.c:3324
 msgid "Couldn't keep that choice."
@@ -706,8 +706,8 @@ msgstr "게임을 불러올 수 없었습니다"
 
 #: src/paths.c:767
 #, c-format
-msgid "Couldn't move GBA DS's files, they stay in %s"
-msgstr "GBA DS 파일을 옮길 수 없어 %s에 남아 있습니다"
+msgid "Couldn't move GBA Duo's files, they stay in %s"
+msgstr "GBA Duo 파일을 옮길 수 없어 %s에 남아 있습니다"
 
 #: src/library.c:3540 src/library.c:3565
 msgid "Couldn't open the file picker."
@@ -844,9 +844,9 @@ msgstr "다운로드 중"
 #: src/library.c:3205
 msgid ""
 "Earn achievements in casual mode with your retroachievements.org account. "
-"GBA DS keeps a sign-in token, not your password."
+"GBA Duo keeps a sign-in token, not your password."
 msgstr ""
-"retroachievements.org 계정으로 캐주얼 모드에서 업적을 달성하세요. GBA DS는 비밀번호가 아닌 로그인 토큰을 "
+"retroachievements.org 계정으로 캐주얼 모드에서 업적을 달성하세요. GBA Duo는 비밀번호가 아닌 로그인 토큰을 "
 "보관합니다."
 
 #: src/config.c:625
@@ -1012,10 +1012,10 @@ msgstr "게임은 %s에서 읽어 옵니다 (하위 폴더 포함). 저장 데�
 
 #: src/library.c:3619
 msgid ""
-"Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it"
+"Games picked in BananaOS's own Game Boy Advance list start in GBA Duo when it"
 " has second-screen support for them. Restart BananaOS after switching this."
 msgstr ""
-"BananaOS 자체 게임보이 어드밴스 목록에서 고른 게임은, GBA DS가 해당 게임의 두 번째 화면을 지원하면 GBA DS에서 "
+"BananaOS 자체 게임보이 어드밴스 목록에서 고른 게임은, GBA Duo가 해당 게임의 두 번째 화면을 지원하면 GBA Duo에서 "
 "시작됩니다. 이것을 바꾼 뒤에는 BananaOS를 다시 시작하세요."
 
 #: src/config.c:677
@@ -1048,104 +1048,104 @@ msgstr "GBA 아래"
 
 #: src/library.c:2981 src/library.c:3322 src/library.c:3382
 msgid ""
-"GBA DS can't save files there: allow it All files access in Android's "
+"GBA Duo can't save files there: allow it All files access in Android's "
 "settings, or choose another folder."
 msgstr ""
-"GBA DS가 그곳에 파일을 저장할 수 없습니다. Android 설정에서 모든 파일 접근을 허용하거나 다른 폴더를 선택하세요."
+"GBA Duo가 그곳에 파일을 저장할 수 없습니다. Android 설정에서 모든 파일 접근을 허용하거나 다른 폴더를 선택하세요."
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: Off"
-msgstr "BananaOS GBA 목록의 GBA DS: 끔"
+msgid "GBA Duo in BananaOS's GBA list: Off"
+msgstr "BananaOS GBA 목록의 GBA Duo: 끔"
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: On"
-msgstr "BananaOS GBA 목록의 GBA DS: 켬"
+msgid "GBA Duo in BananaOS's GBA list: On"
+msgstr "BananaOS GBA 목록의 GBA Duo: 켬"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: Off"
-msgstr "EmulationStation의 GBA DS: 끔"
+msgid "GBA Duo in EmulationStation: Off"
+msgstr "EmulationStation의 GBA Duo: 끔"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: On"
-msgstr "EmulationStation의 GBA DS: 켬"
+msgid "GBA Duo in EmulationStation: On"
+msgstr "EmulationStation의 GBA Duo: 켬"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: Off"
-msgstr "ES-DE의 GBA DS: 끔"
+msgid "GBA Duo in ES-DE: Off"
+msgstr "ES-DE의 GBA Duo: 끔"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: On"
-msgstr "ES-DE의 GBA DS: 켬"
+msgid "GBA Duo in ES-DE: On"
+msgstr "ES-DE의 GBA Duo: 켬"
 
 #: src/esde.c:441
 msgid ""
-"GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
+"GBA Duo is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
 "open it again to see it."
-msgstr "이제 GBA DS가 ES-DE의 게임보이 어드밴스 에뮬레이터입니다. 확인하려면 ES-DE를 종료한 뒤 다시 여세요."
+msgstr "이제 GBA Duo가 ES-DE의 게임보이 어드밴스 에뮬레이터입니다. 확인하려면 ES-DE를 종료한 뒤 다시 여세요."
 
 #: src/esde.c:443
 msgid ""
-"GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
+"GBA Duo is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
 "it."
-msgstr "GBA DS가 ES-DE의 에뮬레이터 목록에서 빠졌습니다. 확인하려면 ES-DE를 종료한 뒤 다시 여세요."
+msgstr "GBA Duo가 ES-DE의 에뮬레이터 목록에서 빠졌습니다. 확인하려면 ES-DE를 종료한 뒤 다시 여세요."
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Hide"
-msgstr "GBA DS 로고: 숨김"
+msgid "GBA Duo Logo: Hide"
+msgstr "GBA Duo 로고: 숨김"
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Show"
-msgstr "GBA DS 로고: 표시"
+msgid "GBA Duo Logo: Show"
+msgstr "GBA Duo 로고: 표시"
 
 #: src/library.c:2664
-msgid "GBA DS Settings"
-msgstr "GBA DS 설정"
+msgid "GBA Duo Settings"
+msgstr "GBA Duo 설정"
 
 #: src/library.c:3748
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "install it: Android asks you to confirm. Your games, saves, states and "
 "settings are kept."
 msgstr ""
-"GBA DS v%s이(가) 나왔습니다 (현재 v%s). 지금 업데이트를 누르면 다운로드(%.1f MB)하여 설치합니다. Android가 "
+"GBA Duo v%s이(가) 나왔습니다 (현재 v%s). 지금 업데이트를 누르면 다운로드(%.1f MB)하여 설치합니다. Android가 "
 "확인을 요청합니다. 게임, 저장 데이터, 상태, 설정은 유지됩니다."
 
 #: src/library.c:3752
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "restart into it; your games, saves, states and settings are kept."
 msgstr ""
-"GBA DS v%s이(가) 나왔습니다 (현재 v%s). 지금 업데이트를 누르면 다운로드(%.1f MB)한 뒤 다시 시작합니다. 게임, "
+"GBA Duo v%s이(가) 나왔습니다 (현재 v%s). 지금 업데이트를 누르면 다운로드(%.1f MB)한 뒤 다시 시작합니다. 게임, "
 "저장 데이터, 상태, 설정은 유지됩니다."
 
 #: src/config.c:708
-msgid "GBA DS's bezel, or your own PNGs, round the picture."
-msgstr "GBA DS 베젤 또는 직접 만든 PNG를 화면 주위에 표시합니다."
+msgid "GBA Duo's bezel, or your own PNGs, round the picture."
+msgstr "GBA Duo 베젤 또는 직접 만든 PNG를 화면 주위에 표시합니다."
 
 #: src/library.c:3317
-msgid "GBA DS's files are kept there already."
-msgstr "GBA DS 파일은 이미 그곳에 있습니다."
+msgid "GBA Duo's files are kept there already."
+msgstr "GBA Duo 파일은 이미 그곳에 있습니다."
 
 #: src/library.c:3327
 #, c-format
 msgid ""
-"GBA DS's files go to %s the next time it starts: close GBA DS and open it "
+"GBA Duo's files go to %s the next time it starts: close GBA Duo and open it "
 "again."
-msgstr "GBA DS 파일은 다음 시작 때 %s(으)로 이동합니다. GBA DS를 닫고 다시 여세요."
+msgstr "GBA Duo 파일은 다음 시작 때 %s(으)로 이동합니다. GBA Duo를 닫고 다시 여세요."
 
 #: src/library.c:3499
 #, c-format
 msgid ""
-"GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to"
+"GBA Duo's own files (states, settings, cheats, overlays) are in %s, moving to"
 " %s at the next start."
-msgstr "GBA DS 자체 파일(상태, 설정, 치트, 오버레이)은 %s에 있으며, 다음 시작 때 %s(으)로 이동합니다."
+msgstr "GBA Duo 자체 파일(상태, 설정, 치트, 오버레이)은 %s에 있으며, 다음 시작 때 %s(으)로 이동합니다."
 
 #: src/library.c:3501
 #, c-format
-msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s."
-msgstr "GBA DS 자체 파일(상태, 설정, 치트, 오버레이)은 %s에 있습니다."
+msgid "GBA Duo's own files (states, settings, cheats, overlays) are in %s."
+msgstr "GBA Duo 자체 파일(상태, 설정, 치트, 오버레이)은 %s에 있습니다."
 
 #: src/config.c:662
 msgid "GBA L"
@@ -1425,11 +1425,11 @@ msgstr "게임의 다른 버전용으로 만들어져 이 ROM에서는 켤 수 �
 
 #: src/library.c:3164
 msgid ""
-"Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it"
+"Makes GBA Duo the emulator for Game Boy Advance games in ES-DE. For a game it"
 " doesn't support, choose another in ES-DE (the game's metadata > Alternative"
 " emulator)."
 msgstr ""
-"ES-DE에서 GBA DS를 게임보이 어드밴스 게임용 에뮬레이터로 만듭니다. 지원하지 않는 게임은 ES-DE에서 다른 것을 선택하세요 "
+"ES-DE에서 GBA Duo를 게임보이 어드밴스 게임용 에뮬레이터로 만듭니다. 지원하지 않는 게임은 ES-DE에서 다른 것을 선택하세요 "
 "(게임 메타데이터 > 대체 에뮬레이터)."
 
 #: src/game.c:723
@@ -1634,9 +1634,9 @@ msgstr "꺼짐"
 
 #: src/config.c:760
 msgid ""
-"Off for slower devices: the table on one screen. Close and restart GBA DS to"
+"Off for slower devices: the table on one screen. Close and restart GBA Duo to"
 " apply."
-msgstr "느린 기기용으로 꺼짐: 테이블을 한 화면에. 적용하려면 GBA DS를 닫고 다시 시작하세요."
+msgstr "느린 기기용으로 꺼짐: 테이블을 한 화면에. 적용하려면 GBA Duo를 닫고 다시 시작하세요."
 
 #: src/ra.c:1736
 msgid "Off while a patch is on"
@@ -2016,8 +2016,8 @@ msgstr "여기서 RetroArch 설정을 찾을 수 없습니다. RetroArch가 상�
 #: src/library.c:3016
 msgid ""
 "RetroArch's settings weren't found, so slots 0-9 and the automatic state are"
-" GBA DS's own again."
-msgstr "RetroArch 설정을 찾을 수 없어 슬롯 0-9와 자동 상태가 다시 GBA DS 자체 것이 됩니다."
+" GBA Duo's own again."
+msgstr "RetroArch 설정을 찾을 수 없어 슬롯 0-9와 자동 상태가 다시 GBA Duo 자체 것이 됩니다."
 
 #: src/library.c:2990
 msgid "RetroArch's State Folder"
@@ -2124,8 +2124,8 @@ msgid "Save State %d"
 msgstr "상태 %d 저장"
 
 #: src/library.c:3139 src/library.c:3610
-msgid "Save States: GBA DS's Own"
-msgstr "상태: GBA DS 자체"
+msgid "Save States: GBA Duo's Own"
+msgstr "상태: GBA Duo 자체"
 
 #: src/library.c:3139 src/library.c:3610
 msgid "Save States: Shared with RetroArch"
@@ -2376,16 +2376,16 @@ msgstr "슬롯 %d: 비어 있음"
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are GBA DS's own again. The states saved "
+"Slots 0-9 and the automatic state are GBA Duo's own again. The states saved "
 "in RetroArch's folder stay there."
-msgstr "슬롯 0-9와 자동 상태가 다시 GBA DS 자체 것이 됩니다. RetroArch 폴더에 저장된 상태는 그곳에 남습니다."
+msgstr "슬롯 0-9와 자동 상태가 다시 GBA Duo 자체 것이 됩니다. RetroArch 폴더에 저장된 상태는 그곳에 남습니다."
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states "
+"Slots 0-9 and the automatic state are now RetroArch's. GBA Duo's own states "
 "stay in its folder, for when this is switched back."
 msgstr ""
-"슬롯 0-9와 자동 상태가 이제 RetroArch 것입니다. GBA DS 자체 상태는 이것을 되돌릴 때를 위해 GBA DS 폴더에 "
+"슬롯 0-9와 자동 상태가 이제 RetroArch 것입니다. GBA Duo 자체 상태는 이것을 되돌릴 때를 위해 GBA Duo 폴더에 "
 "남습니다."
 
 #: src/library.c:3009
@@ -2397,15 +2397,15 @@ msgstr "슬롯 0-9와 자동 상태는 이제 %s에서 RetroArch와 공유됩니
 #: src/library.c:2964
 #, c-format
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. Shared, they're "
+"Slots 0-9 and the resume point are GBA Duo's own. Shared, they're "
 "RetroArch's: %s."
-msgstr "슬롯 0-9와 이어하기 지점은 GBA DS 자체 것입니다. 공유하면 RetroArch 것이 됩니다: %s."
+msgstr "슬롯 0-9와 이어하기 지점은 GBA Duo 자체 것입니다. 공유하면 RetroArch 것이 됩니다: %s."
 
 #: src/library.c:2962
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. To share them, choose "
+"Slots 0-9 and the resume point are GBA Duo's own. To share them, choose "
 "RetroArch's state folder."
-msgstr "슬롯 0-9와 이어하기 지점은 GBA DS 자체 것입니다. 공유하려면 RetroArch의 상태 폴더를 선택하세요."
+msgstr "슬롯 0-9와 이어하기 지점은 GBA Duo 자체 것입니다. 공유하려면 RetroArch의 상태 폴더를 선택하세요."
 
 #: src/library.c:2966
 #, c-format
@@ -2537,12 +2537,12 @@ msgid "Take Screenshot"
 msgstr "스크린샷 찍기"
 
 #: src/game.c:6035
-msgid "Takes effect after you close and restart GBA DS"
-msgstr "GBA DS를 닫고 다시 시작한 뒤에 적용됩니다"
+msgid "Takes effect after you close and restart GBA Duo"
+msgstr "GBA Duo를 닫고 다시 시작한 뒤에 적용됩니다"
 
 #: src/game.c:7290
-msgid "Tap again to close GBA DS."
-msgstr "GBA DS를 닫으려면 다시 탭하세요."
+msgid "Tap again to close GBA Duo."
+msgstr "GBA Duo를 닫으려면 다시 탭하세요."
 
 #: src/game.c:7057
 msgid "Tap the screen or press HOME for the menu"
@@ -2575,8 +2575,8 @@ msgid "That one is already %s. Press another, or tap to skip."
 msgstr "이것은 이미 %s입니다. 다른 것을 누르거나 탭하여 건너뛰세요."
 
 #: src/library.c:3319
-msgid "That's inside GBA DS's own folder: choose one outside it."
-msgstr "이곳은 GBA DS 폴더 안입니다: 그 밖의 폴더를 선택하세요."
+msgid "That's inside GBA Duo's own folder: choose one outside it."
+msgstr "이곳은 GBA Duo 폴더 안입니다: 그 밖의 폴더를 선택하세요."
 
 #: src/hotkeys.c:244
 msgid "That's the hotkey button: press another"
@@ -2587,16 +2587,16 @@ msgid "the bottom face button"
 msgstr "아래 버튼"
 
 #: src/mapper.c:43
-msgid "the button that opens GBA DS's menu (Home, Menu or Function)"
-msgstr "GBA DS 메뉴를 여는 버튼 (Home, Menu 또는 Function)"
+msgid "the button that opens GBA Duo's menu (Home, Menu or Function)"
+msgstr "GBA Duo 메뉴를 여는 버튼 (Home, Menu 또는 Function)"
 
 #: src/game.c:6245
 msgid "the game"
 msgstr "게임"
 
 #: src/config.c:710
-msgid "The GBA DS logo in the generated bezel."
-msgstr "생성된 베젤의 GBA DS 로고."
+msgid "The GBA Duo logo in the generated bezel."
+msgstr "생성된 베젤의 GBA Duo 로고."
 
 #: src/hotkeys.c:213
 #, c-format
@@ -2660,8 +2660,8 @@ msgid "This folder can't be opened"
 msgstr "이 폴더를 열 수 없습니다"
 
 #: src/folderpick.c:319
-msgid "GBA DS can't save in this folder: choose another"
-msgstr "GBA DS가 이 폴더에 저장할 수 없습니다: 다른 폴더를 선택하세요"
+msgid "GBA Duo can't save in this folder: choose another"
+msgstr "GBA Duo가 이 폴더에 저장할 수 없습니다: 다른 폴더를 선택하세요"
 
 #: src/game.c:3592
 msgid "This game"
@@ -2679,8 +2679,8 @@ msgstr "이 게임에는 아직 업적이 없습니다"
 
 #: src/library.c:3795
 #, c-format
-msgid "This is GBA DS v%s."
-msgstr "GBA DS v%s입니다."
+msgid "This is GBA Duo v%s."
+msgstr "GBA Duo v%s입니다."
 
 #: src/library.c:2370
 #, c-format
@@ -3030,8 +3030,8 @@ msgstr "업데이트를 설치할 저장 공간이 부족합니다."
 
 # issue 92: the first-run language screen
 #: src/library.c:4026
-msgid "Choose the language for GBA DS's menus."
-msgstr "GBA DS 메뉴의 언어를 선택하세요."
+msgid "Choose the language for GBA Duo's menus."
+msgstr "GBA Duo 메뉴의 언어를 선택하세요."
 
 # issue 92: the first-run language screen
 #: src/library.c:4027
@@ -3087,8 +3087,8 @@ msgid ""
 msgstr "이 기기의 그래픽 칩에는 너무 무겁습니다: 여기서는 선명하게로 표시됩니다. 돌릴 수 있는 기기를 위해 설정은 남겨 둡니다."
 
 #: src/ui.c:2009
-msgid "Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp."
-msgstr "OpenGL ES가 필요한데 GBA DS가 여기서는 그것으로 그리지 않습니다: 선명하게로 표시됩니다."
+msgid "Needs OpenGL ES, which GBA Duo isn't drawing with here: drawn as Sharp."
+msgstr "OpenGL ES가 필요한데 GBA Duo가 여기서는 그것으로 그리지 않습니다: 선명하게로 표시됩니다."
 
 #: src/game.c:3573 src/library.c:2750
 msgid "Off while an upscaling filter is on"
@@ -3220,9 +3220,9 @@ msgstr "치트 폴더에 저장하지 못했습니다"
 
 #: src/chtdl.c:305
 msgid ""
-"libretro's files have changed since GBA DS's list was made: try again in a "
+"libretro's files have changed since GBA Duo's list was made: try again in a "
 "few days"
-msgstr "GBA DS의 목록을 만든 뒤 libretro의 파일이 바뀌었습니다: 며칠 뒤에 다시 시도하세요"
+msgstr "GBA Duo의 목록을 만든 뒤 libretro의 파일이 바뀌었습니다: 며칠 뒤에 다시 시도하세요"
 
 #: src/game.c:1164
 msgid ""
@@ -3453,8 +3453,8 @@ msgstr "게임보이와 게임보이 컬러 둘 다용 게임: 컬러로, 또는
 #: src/library.c:2277
 msgid ""
 "Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA "
-"DS's data folder."
-msgstr "게임이 GBA DS 데이터 폴더의 bios 폴더에 있는 gba_bios.bin의 GBA BIOS로 시작합니다."
+"Duo's data folder."
+msgstr "게임이 GBA Duo 데이터 폴더의 bios 폴더에 있는 gba_bios.bin의 GBA BIOS로 시작합니다."
 
 #: src/library.c:2268
 msgid "GBA BIOS: Built-in"
@@ -3467,23 +3467,23 @@ msgstr "GBA BIOS: 내 것"
 #: src/game.c:1381
 #, c-format
 msgid ""
-"GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
+"GBA Duo widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
 "is on at a time"
-msgstr "GBA DS 와이드 패치: 게임을 %d:%d(%d x %d)로. 와이드 패치는 한 번에 하나만 켜집니다"
+msgstr "GBA Duo 와이드 패치: 게임을 %d:%d(%d x %d)로. 와이드 패치는 한 번에 하나만 켜집니다"
 
 #: src/game.c:1492
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the game's screen "
+"GBA Duo's widescreen patch for this game, at the shape of the game's screen "
 "(%d:%d). A: download it, switch it on and restart"
-msgstr "이 게임용 GBA DS 와이드 패치, 게임 화면 모양(%d:%d). A: 다운로드해 켜고 다시 시작"
+msgstr "이 게임용 GBA Duo 와이드 패치, 게임 화면 모양(%d:%d). A: 다운로드해 켜고 다시 시작"
 
 #: src/game.c:1493
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the other screen "
+"GBA Duo's widescreen patch for this game, at the shape of the other screen "
 "(%d:%d). A: download it, switch it on and restart"
-msgstr "이 게임용 GBA DS 와이드 패치, 다른 화면 모양(%d:%d). A: 다운로드해 켜고 다시 시작"
+msgstr "이 게임용 GBA Duo 와이드 패치, 다른 화면 모양(%d:%d). A: 다운로드해 켜고 다시 시작"
 
 #: src/config.c:626
 msgid "GBA frame"
@@ -3626,15 +3626,15 @@ msgstr ""
 
 #: src/game.c:7054
 msgid ""
-"Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is"
+"Not resumed: the automatic state was saved without a GBA BIOS, and GBA Duo is"
 " set to use yours. Switch it off in Settings > System > GBA BIOS."
 msgstr ""
-"이어 하지 않음: 자동 상태가 GBA BIOS 없이 저장되었고, GBA DS는 내 BIOS를 쓰도록 되어 있습니다. 설정 > 시스템 > "
+"이어 하지 않음: 자동 상태가 GBA BIOS 없이 저장되었고, GBA Duo는 내 BIOS를 쓰도록 되어 있습니다. 설정 > 시스템 > "
 "GBA BIOS에서 끄세요."
 
 #: src/library.c:2247
-msgid "Off: games start with GBA DS's built-in BIOS again."
-msgstr "끔: 게임이 다시 GBA DS 내장 BIOS로 시작합니다."
+msgid "Off: games start with GBA Duo's built-in BIOS again."
+msgstr "끔: 게임이 다시 GBA Duo 내장 BIOS로 시작합니다."
 
 #: src/config.c:648
 msgid "OmniScale"
@@ -3806,9 +3806,9 @@ msgstr "여전히 끔: gba_bios.bin은 GBA BIOS가 아닙니다."
 
 #: src/library.c:2258
 msgid ""
-"Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, "
+"Still off: put your GBA BIOS in the bios folder of GBA Duo's data folder, "
 "named gba_bios.bin."
-msgstr "여전히 끔: GBA BIOS를 gba_bios.bin이라는 이름으로 GBA DS 데이터 폴더의 bios 폴더에 넣으세요."
+msgstr "여전히 끔: GBA BIOS를 gba_bios.bin이라는 이름으로 GBA Duo 데이터 폴더의 bios 폴더에 넣으세요."
 
 #: src/library.c:2260
 msgid "Still off: that is a known broken BIOS dump."
@@ -3877,11 +3877,11 @@ msgstr "두 번째 화면의 페이지나 보기를 직접 전환합니다: HOME
 
 #: src/library.c:2279
 msgid ""
-"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data "
+"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA Duo's data "
 "folder) instead of the built-in one. Only needed for save states made with "
 "one."
 msgstr ""
-"내장 BIOS 대신 내 GBA BIOS(GBA DS 데이터 폴더의 bios 폴더에 있는 gba_bios.bin)를 씁니다. BIOS로 "
+"내장 BIOS 대신 내 GBA BIOS(GBA Duo 데이터 폴더의 bios 폴더에 있는 gba_bios.bin)를 씁니다. BIOS로 "
 "만든 상태 저장에만 필요합니다."
 
 #: src/config.c:759
@@ -3947,17 +3947,17 @@ msgstr "확실한가요? RAOfflineProxy 허용"
 #: src/library.c:3088
 #, c-format
 msgid ""
-"RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop"
+"RAOfflineProxy gets GBA Duo's RetroAchievements requests (%s). Choose to stop"
 " using it."
 msgstr ""
-"RAOfflineProxy가 GBA DS의 RetroAchievements 요청을 받고 있습니다 (%s). 선택하면 사용을 중지합니다."
+"RAOfflineProxy가 GBA Duo의 RetroAchievements 요청을 받고 있습니다 (%s). 선택하면 사용을 중지합니다."
 
 #: src/library.c:3090
 msgid ""
-"RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn "
+"RAOfflineProxy can now ask GBA Duo to use it. It hasn't yet. Choose to turn "
 "it off."
 msgstr ""
-"이제 RAOfflineProxy가 GBA DS에 자신을 사용하도록 요청할 수 있습니다. 아직 요청하지 않았습니다. 선택하면 끕니다."
+"이제 RAOfflineProxy가 GBA Duo에 자신을 사용하도록 요청할 수 있습니다. 아직 요청하지 않았습니다. 선택하면 끕니다."
 
 #: src/library.c:3092
 msgid ""
@@ -4012,11 +4012,11 @@ msgstr "Dual-Stack Display를 켜세요"
 #: src/library.c:4240
 msgid ""
 "GammaOS shows its Control Center on the second screen unless Dual-Stack "
-"Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA "
-"DS again to use both screens."
+"Display is on for GBA Duo. Turn it on for GBA Duo in GammaOS, then start GBA "
+"Duo again to use both screens."
 msgstr ""
-"GBA DS에 Dual-Stack Display가 켜져 있지 않으면 GammaOS는 두 번째 화면에 Control Center를 "
-"표시합니다. GammaOS에서 GBA DS의 Dual-Stack Display를 켠 다음 GBA DS를 다시 시작하면 두 화면을 모두 "
+"GBA Duo에 Dual-Stack Display가 켜져 있지 않으면 GammaOS는 두 번째 화면에 Control Center를 "
+"표시합니다. GammaOS에서 GBA Duo의 Dual-Stack Display를 켠 다음 GBA Duo를 다시 시작하면 두 화면을 모두 "
 "사용할 수 있습니다."
 
 #: src/library.c:4242
@@ -4052,10 +4052,10 @@ msgstr "되감기나 빨리 감기 중에 보이는 표시. 화면이 두 개면
 #: src/game.c:1007
 #, c-format
 msgid ""
-"GBA DS can't see your \"GBA DS\" folder: allow it All files access in "
+"GBA Duo can't see your \"GBA Duo\" folder: allow it All files access in "
 "Android's settings, or put cheat files in %s"
 msgstr ""
-"GBA DS가 \"GBA DS\" 폴더를 볼 수 없습니다. Android 설정에서 모든 파일 접근을 허용하거나 치트 파일을 %s에 "
+"GBA Duo가 \"GBA Duo\" 폴더를 볼 수 없습니다. Android 설정에서 모든 파일 접근을 허용하거나 치트 파일을 %s에 "
 "넣으세요."
 
 #: src/config.c:638
@@ -4065,26 +4065,26 @@ msgstr ""
 #: src/update.c:594
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: it was signed with "
-"another key (a test build?). Uninstall GBA DS, then install the new version "
-"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA DS "
+"Android won't install v%s over this copy of GBA Duo: it was signed with "
+"another key (a test build?). Uninstall GBA Duo, then install the new version "
+"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA Duo "
 "folder are kept."
 msgstr ""
-"Android는 이 GBA DS 위에 v%s를 설치하지 않습니다: 다른 키로 서명되었습니다(테스트 빌드?). GBA DS를 제거한 다음 "
-"github.com/Krystovirus/gba-duo/releases에서 새 버전을 설치하세요. GBA DS 폴더의 파일은 유지됩니다."
+"Android는 이 GBA Duo 위에 v%s를 설치하지 않습니다: 다른 키로 서명되었습니다(테스트 빌드?). GBA Duo를 제거한 다음 "
+"github.com/Krystovirus/gba-duo/releases에서 새 버전을 설치하세요. GBA Duo 폴더의 파일은 유지됩니다."
 
 #: src/update.c:599
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: this copy is a test "
+"Android won't install v%s over this copy of GBA Duo: this copy is a test "
 "build made after it, and Android doesn't go back to an earlier build. Keep "
-"this one, or uninstall GBA DS and install v%s from "
-"github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are"
+"this one, or uninstall GBA Duo and install v%s from "
+"github.com/Krystovirus/gba-duo/releases (your files in the GBA Duo folder are"
 " kept)."
 msgstr ""
-"Android는 이 GBA DS 위에 v%s를 설치하지 않습니다: 이 사본은 그 이후의 테스트 빌드이고, Android는 이전 빌드로 "
-"되돌리지 않습니다. 이대로 쓰거나, GBA DS를 제거하고 github.com/Krystovirus/gba-duo/releases에서 "
-"v%s를 설치하세요(GBA DS 폴더의 파일은 유지됩니다)."
+"Android는 이 GBA Duo 위에 v%s를 설치하지 않습니다: 이 사본은 그 이후의 테스트 빌드이고, Android는 이전 빌드로 "
+"되돌리지 않습니다. 이대로 쓰거나, GBA Duo를 제거하고 github.com/Krystovirus/gba-duo/releases에서 "
+"v%s를 설치하세요(GBA Duo 폴더의 파일은 유지됩니다)."
 
 #: src/library.c:3471
 msgid "Choose Game Boy Color ROM folder"
@@ -4213,8 +4213,8 @@ msgstr ""
 
 #: src/config.c:701
 msgid ""
-"One screen: GBA DS uses only one screen, as on a device that has one. Counts"
-" from the next start of GBA DS."
+"One screen: GBA Duo uses only one screen, as on a device that has one. Counts"
+" from the next start of GBA Duo."
 msgstr ""
 
 #: src/library.c:1549 src/library.c:1663
@@ -4253,11 +4253,11 @@ msgstr ""
 
 #: src/library.c:3807
 msgid ""
-"With automatic checks on, GBA DS looks for a new version once a day when the"
+"With automatic checks on, GBA Duo looks for a new version once a day when the"
 " game list opens, and asks before downloading anything. Updates come from "
 "the releases on github.com/Krystovirus/gba-duo."
 msgstr ""
-"자동 확인을 켜면 GBA DS가 게임 목록을 열 때 하루에 한 번 새 버전을 확인하고, 다운로드하기 전에 먼저 묻습니다. 업데이트는 "
+"자동 확인을 켜면 GBA Duo가 게임 목록을 열 때 하루에 한 번 새 버전을 확인하고, 다운로드하기 전에 먼저 묻습니다. 업데이트는 "
 "github.com/Krystovirus/gba-duo에 공개된 버전에서 가져옵니다."
 
 #~ msgid "Single screen only"

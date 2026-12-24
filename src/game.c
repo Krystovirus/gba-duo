@@ -638,7 +638,7 @@ enum MenuItem { M_RESUME, M_CHEATS, M_PATCHES, M_ACH, M_SHOT, M_SWAP, M_SCALE, M
 static const char* menuLabels[] = {
 	/* title case: drawn in Futura from the built-in images (tools/make_brand.py) */
 	[M_RESUME] = N_("Resume"), [M_SWAP] = N_("Swap Screens"), [M_SAVE] = N_("Save State"), [M_SCALE] = "", [M_LCD] = "", [M_FPS] = "", [M_FRAMEBUF] = "", [M_OVERLAY] = "", [M_LOGO] = "", [M_MATCH] = "", [M_REWIND] = "", [M_RESTART] = N_("Restart Game"),
-	[M_LOAD] = N_("Load State"), [M_CHEATS] = "Cheats", [M_PATCHES] = "Patches", [M_BUTTONS] = N_("Buttons"), [M_ACH] = "Achievements", [M_HARDCORE] = "", [M_SHOT] = N_("Take Screenshot"), [M_LIBRARY] = N_("Close Game"), [M_EXIT] = N_("Close GBA DS"),
+	[M_LOAD] = N_("Load State"), [M_CHEATS] = "Cheats", [M_PATCHES] = "Patches", [M_BUTTONS] = N_("Buttons"), [M_ACH] = "Achievements", [M_HARDCORE] = "", [M_SHOT] = N_("Take Screenshot"), [M_LIBRARY] = N_("Close Game"), [M_EXIT] = N_("Close GBA Duo"),
 	[M_AUTOSAVE] = "", [M_AUTOLOAD] = "", [M_BUG] = N_("Submit a Bug Report"), [M_SLOT] = "", [M_FF] = "", [M_COLOR] = "", [M_GHOST] = "", [M_PIXLOGO] = "", [M_PLACE] = "",
 };
 static int menuItems[MENU_MAX_ITEMS], nMenuItems;
@@ -753,7 +753,7 @@ static SDL_Rect ach_area(int scr);
  * widest fits (menu_geom). */
 static const char* const allLabels[] = {
 	N_("Resume"), N_("Restart Game"), N_("Are You Sure?"), N_("Save State"), N_("Load State"), "Cheats", "Patches", "Achievements",
-	N_("Take Screenshot"), N_("Close Game"), N_("Close GBA DS"), N_("Submit a Bug Report"),
+	N_("Take Screenshot"), N_("Close Game"), N_("Close GBA Duo"), N_("Submit a Bug Report"),
 	"\u2039   Slot 0: Sep 30, 12:59 PM   \u203A", /* (the slot row, with its arrows) */
 };
 /* the labels of the half-width buttons, which fit in half the width */
@@ -1005,7 +1005,7 @@ static void files_access_hint(char* out, size_t size) {
 	static const char storage[] = "/storage/emulated/0/";
 	if (!strncmp(dir, storage, sizeof(storage) - 1)) dir += sizeof(storage) - 1;
 	snprintf(out, size,
-	         tr("GBA DS can't see your \"GBA DS\" folder: allow it All files access in Android's settings, or put cheat files in %s"),
+	         tr("GBA Duo can't see your \"GBA Duo\" folder: allow it All files access in Android's settings, or put cheat files in %s"),
 	         dir);
 }
 
@@ -1364,7 +1364,7 @@ static void patch_describe(const uint8_t* rom, size_t romN, uint32_t romCrc, con
 		snprintf(pi->note, sizeof(pi->note), tr("Made for another version of the game: it can't be switched on for this ROM"));
 	} else if (r != PATCH_APPLIED && compressed) {
 		snprintf(pi->note, sizeof(pi->note),
-		         tr("An xdelta made with compression, which GBA DS can't read: patch the ROM with it beforehand, or make it again without (xdelta3 -S none)"));
+		         tr("An xdelta made with compression, which GBA Duo can't read: patch the ROM with it beforehand, or make it again without (xdelta3 -S none)"));
 	} else if (r != PATCH_APPLIED) {
 		snprintf(pi->note, sizeof(pi->note), tr("Can't be read: not a patch, or damaged"));
 	} else if (pi->known && !pi->baseOk) {
@@ -1379,7 +1379,7 @@ static void patch_describe(const uint8_t* rom, size_t romN, uint32_t romCrc, con
 	if (r == PATCH_APPLIED) patch_ranges(rom, romN, out, outN, pi);
 	memset(&pi->wide, 0, sizeof(pi->wide));
 	if (r == PATCH_APPLIED && emu_wide_parse(out, outN, &pi->wide) && !pi->known) {
-		snprintf(pi->note, sizeof(pi->note), tr("GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch is on at a time"),
+		snprintf(pi->note, sizeof(pi->note), tr("GBA Duo widescreen patch: the game at %d:%d (%d x %d). One widescreen patch is on at a time"),
 		         pi->wide.num, pi->wide.den, pi->wide.w, pi->wide.h);
 	}
 	free(out);
@@ -1490,8 +1490,8 @@ static void patch_rebuild(void) {
 			char label[300], note[600];
 			snprintf(label, sizeof(label), tr("Widescreen %d:%d: download"), e->num, e->den);
 			snprintf(note, sizeof(note),
-			         k == 0 ? tr("GBA DS's widescreen patch for this game, at the shape of the game's screen (%d:%d). A: download it, switch it on and restart")
-			                : tr("GBA DS's widescreen patch for this game, at the shape of the other screen (%d:%d). A: download it, switch it on and restart"),
+			         k == 0 ? tr("GBA Duo's widescreen patch for this game, at the shape of the game's screen (%d:%d). A: download it, switch it on and restart")
+			                : tr("GBA Duo's widescreen patch for this game, at the shape of the other screen (%d:%d). A: download it, switch it on and restart"),
 			         e->num, e->den);
 			patch_row_add(PR_DOWNLOAD, e->file, label, note, true);
 		}
@@ -2777,12 +2777,16 @@ static void draw_rewind(void) {
  * a touch on a button is the game's, not "a tap opens the menu". */
 enum { TP_DPAD, TP_A, TP_B, TP_L, TP_R, TP_SELECT, TP_START, TP_N };
 static uint32_t touchKeys;        /* the keys the fingers hold now */
+static Uint32 touchSeen, padSeen;  /* (when a finger last went down, a controller's button last pressed) */
 static bool touchShownLast;       /* (drawn last frame: logged when it changes) */
 
 static bool touch_active(void) {
 	if (menuOpen || barOpen || barShown > 0 || !strcmp(cfg->touchPad, "off")) return false; /* (the quick bar up: its buttons, not these) */
 	if (!strcmp(cfg->touchPad, "on")) return true;
-	return ui_controllers() == 0;
+	if (ui_controllers() == 0) return true;
+	/* one display (a phone): shown until a controller's button is pressed, and again from the next
+	 * touch (a phone may list a controller it hasn't got: its fingerprint reader, a stylus) */
+	return ui_one_display() && touchSeen >= padSeen;
 }
 
 /* the buttons' places on the touch screen (its own pixels) */
@@ -2836,6 +2840,8 @@ static bool touch_hit(int scr, int x, int y) {
 /* each frame: the keys every finger on a button holds */
 static void touch_step(void) {
 	touchKeys = 0;
+	for (int b = 0; b < B_COUNT; ++b)
+		if (btn_pressed(b)) padSeen = SDL_GetTicks();
 	if (!touch_active()) return;
 	int ts = ui_touch_screen();
 	Pointer f[10];
@@ -3136,7 +3142,7 @@ static const char* ovl_row_label(int row) {
 	switch (row) {
 	case OR_MODE: return modes[SDL_clamp(cfg->overlayMode, 0, 2)];
 	case OR_SCREENS: return cfg->overlays == OVL_TOP ? N_("Which Screen: Top Only"): cfg->overlays == OVL_BOTTOM ? N_("Which Screen: Bottom Only"): N_("Which Screen: Both");
-	case OR_LOGO: return cfg->bezelLogo ? N_("GBA DS Logo: Show"): N_("GBA DS Logo: Hide");
+	case OR_LOGO: return cfg->bezelLogo ? N_("GBA Duo Logo: Show"): N_("GBA Duo Logo: Hide");
 	case OR_INNER: return N_("Inner Bezel Color");
 	case OR_OUTER: return N_("Outer Bezel Color");
 	default: return N_("Reset Bezels");
@@ -4176,7 +4182,7 @@ static void draw_menu(void) {
 		int lc = cap;
 		if (tall_item(menuItems[i])) {
 			/* double height: the text as big as the button and its widest label allow */
-			static const char* const tallLabels[] = { "Close Game", "Close GBA DS", "Are You Sure?" };
+			static const char* const tallLabels[] = { "Close Game", "Close GBA Duo", "Are You Sure?" };
 			int widest = 1;
 			for (size_t k = 0; k < sizeof(tallLabels) / sizeof(*tallLabels); ++k) widest = SDL_max(widest, ui_label_width(scr, 100, tallLabels[k]));
 			lc = SDL_min(r.h * 2 / 5, (r.w - mg.pad * 2) * 100 / widest);
@@ -6381,7 +6387,7 @@ static void setting_applied(const Setting* st) {
 	} else if (!strcmp(k, "ab_swap") || !strncmp(k, "button_", 7)) {
 		fb_default();
 	} else if (!strcmp(k, "pinball_live")) {
-		snprintf(menuNote, sizeof(menuNote), tr("Takes effect after you close and restart GBA DS"));
+		snprintf(menuNote, sizeof(menuNote), tr("Takes effect after you close and restart GBA Duo"));
 	} else if (!strcmp(k, "cpu_boost")) {
 		second_cpu_speed_apply(); /* (at once: GTA-8) */
 	}
@@ -6599,7 +6605,7 @@ static bool activate(int item, enum GameExit* exitTo) {
 		const char* lost = cfg->autoSave ? N_("your place is saved"): N_("unsaved progress is lost");
 		if (item == M_HARDCORE) snprintf(menuNote, sizeof(menuNote), ra_hardcore() ? tr("Again for casual: the game restarts") : tr("Again for hardcore: restarts, no cheats, loads or fast forward"));
 		else if (item == M_RESTART) snprintf(menuNote, sizeof(menuNote), tr("Choose it again to restart: unsaved progress is lost"));
-		else snprintf(menuNote, sizeof(menuNote), tr("Choose it again to close %s: %s"), item == M_EXIT ? "GBA DS" : tr("the game"), tr(lost));
+		else snprintf(menuNote, sizeof(menuNote), tr("Choose it again to close %s: %s"), item == M_EXIT ? "GBA Duo" : tr("the game"), tr(lost));
 		return false;
 	}
 	armedItem = -1;
@@ -7413,7 +7419,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		} else if (stateLoadBios == BIOS_REFUSAL_STATE_HAS_BIOS) {
 			ui_osd_long("Not resumed: the automatic state was saved with a GBA BIOS (RetroArch's core had one). To use your own, see Settings > System > GBA BIOS.");
 		} else if (stateLoadBios == BIOS_REFUSAL_CORE_HAS_BIOS) {
-			ui_osd_long("Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is set to use yours. Switch it off in Settings > System > GBA BIOS.");
+			ui_osd_long("Not resumed: the automatic state was saved without a GBA BIOS, and GBA Duo is set to use yours. Switch it off in Settings > System > GBA BIOS.");
 		}
 	} else {
 		ui_osd("Tap the screen or press HOME for the menu");
@@ -7560,7 +7566,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		/* ---- pointer: any tap opens the menu (unless pause_menu = home); taps in the menu press buttons */
 		Pointer p;
 		while (ui_next_pointer(&p)) {
-			if (p.kind == 1) hint_dismiss(); /* (any touch puts the hint away) */
+			if (p.kind == 1) hint_dismiss(), touchSeen = SDL_GetTicks(); /* (any touch puts the hint away) */
 			if (!menuOpen) {
 				/* the quick bar: up from the bottom edge of the touchscreen
 				 * brings it up, down puts it away; a tap still opens the
@@ -7658,7 +7664,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 						} else if (bb == BB_EXIT) {
 							if (!barExitArmed) {
 								barExitArmed = barSince;
-								ui_osd("Tap again to close GBA DS.");
+								ui_osd("Tap again to close GBA Duo.");
 							} else {
 								exitTo = GAME_QUIT_APP;
 								done = true;

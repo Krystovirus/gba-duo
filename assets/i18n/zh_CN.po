@@ -32,23 +32,23 @@ msgstr " 秒"
 #: src/mapper.c:455
 #, c-format
 msgid ""
-"%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log"
-" too: send it in to have it built into GBA DS for this device."
+"%d key set, kept in keys.txt beside GBA Duo's save states. It's in gba-ds.log"
+" too: send it in to have it built into GBA Duo for this device."
 msgid_plural ""
-"%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-"
-"ds.log too: send them in to have them built into GBA DS for this device."
+"%d keys set, kept in keys.txt beside GBA Duo's save states. They're in gba-"
+"ds.log too: send them in to have them built into GBA Duo for this device."
 msgstr[0] ""
-"已设置 %d 个按键，保存在 GBA DS 即时存档旁的 keys.txt 中。gba-ds.log 里也有记录：发给我们即可为此设备内置到 GBA "
-"DS 中。"
+"已设置 %d 个按键，保存在 GBA Duo 即时存档旁的 keys.txt 中。gba-ds.log 里也有记录：发给我们即可为此设备内置到 GBA "
+"Duo 中。"
 msgstr[1] ""
 
 #: src/library.c:3002
 msgid ""
-"GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save "
+"GBA Duo can't use that folder. In RetroArch, set Settings > Directory > Save "
 "States to a folder on your storage (not in Android/data), then choose it "
 "here."
 msgstr ""
-"GBA DS 无法使用那个文件夹。请在 RetroArch 里把 Settings > Directory > Save States "
+"GBA Duo 无法使用那个文件夹。请在 RetroArch 里把 Settings > Directory > Save States "
 "设为存储空间里的一个文件夹（不要在 Android/data 里），再在这里选择它。"
 
 #: src/config.c:744
@@ -120,12 +120,12 @@ msgstr "第 %d / %d 个"
 #: src/mapper.c:497
 #, c-format
 msgid ""
-"%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. "
+"%d of %d set for %s, kept in controllers.txt beside GBA Duo's save states. "
 "The line for it is in gba-ds.log too: send it in to have it built into GBA "
-"DS for this device."
+"Duo for this device."
 msgstr ""
-"%d/%d 个按键设置好了（%s），保存在 GBA DS 即时存档旁边的 controllers.txt 里。gba-ds.log "
-"里也有对应的行：把它发过来，就能为这台设备把它内置到 GBA DS 里。"
+"%d/%d 个按键设置好了（%s），保存在 GBA Duo 即时存档旁边的 controllers.txt 里。gba-ds.log "
+"里也有对应的行：把它发过来，就能为这台设备把它内置到 GBA Duo 里。"
 
 #: src/game.c:1172
 #, c-format
@@ -276,8 +276,8 @@ msgstr ""
 "用的格式：把它的存档文件夹也选上，就能和它共享每个游戏的存档。"
 
 #: src/library.c:3731
-msgid "A new version of GBA DS"
-msgstr "GBA DS 有新版本"
+msgid "A new version of GBA Duo"
+msgstr "GBA Duo 有新版本"
 
 #: src/config.c:695
 msgid "A pattern over every pixel, on both screens."
@@ -301,12 +301,12 @@ msgstr "加个说明（可选）：发生了什么，你原本期望怎样。"
 
 #: src/library.c:3621
 msgid ""
-"Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation."
+"Adds GBA Duo to the emulators for Game Boy Advance games in EmulationStation."
 " Pick it for one game (its Advanced Game Options > Emulator) or for all of "
 "them (the system's advanced settings). The other emulators keep working as "
 "before."
 msgstr ""
-"在 EmulationStation 的 Game Boy Advance 模拟器里加入 GBA DS。可以给单个游戏选（它的高级游戏选项 > "
+"在 EmulationStation 的 Game Boy Advance 模拟器里加入 GBA Duo。可以给单个游戏选（它的高级游戏选项 > "
 "模拟器），也可以给全部游戏选（系统的进阶设置）。其他模拟器照旧可用。"
 
 #: src/library.c:1944
@@ -350,9 +350,9 @@ msgstr "上午"
 
 #: src/game.c:1366
 msgid ""
-"An xdelta made with compression, which GBA DS can't read: patch the ROM with"
+"An xdelta made with compression, which GBA Duo can't read: patch the ROM with"
 " it beforehand, or make it again without (xdelta3 -S none)"
-msgstr "用压缩做的 xdelta，GBA DS 读不了：请先用它把 ROM 打好，或者重新做一个不压缩的（xdelta3 -S none）"
+msgstr "用压缩做的 xdelta，GBA Duo 读不了：请先用它把 ROM 打好，或者重新做一个不压缩的（xdelta3 -S none）"
 
 #: src/android.c:490
 msgid "Android's installer couldn't be reached"
@@ -524,13 +524,13 @@ msgid "Can't be read: not a patch, or damaged"
 msgstr "无法读取：不是补丁，或者已损坏"
 
 #: src/esinteg.c:171
-msgid "Can't find the GBA DS folder."
-msgstr "找不到 GBA DS 的文件夹。"
+msgid "Can't find the GBA Duo folder."
+msgstr "找不到 GBA Duo 的文件夹。"
 
 #: src/paths.c:724
 #, c-format
-msgid "Can't reach GBA DS's folder, using %s for now: %s"
-msgstr "无法访问 GBA DS 的文件夹，暂时使用 %s：%s"
+msgid "Can't reach GBA Duo's folder, using %s for now: %s"
+msgstr "无法访问 GBA Duo 的文件夹，暂时使用 %s：%s"
 
 #: src/game.c:2734
 msgid "Can't rewind further"
@@ -581,8 +581,8 @@ msgid "Choose a folder in Android's file picker..."
 msgstr "在 Android 的文件选择器里选一个文件夹…"
 
 #: src/library.c:3468
-msgid "Choose GBA DS folder"
-msgstr "选择 GBA DS 文件夹"
+msgid "Choose GBA Duo folder"
+msgstr "选择 GBA Duo 文件夹"
 
 #: src/game.c:6245
 #, c-format
@@ -603,8 +603,8 @@ msgstr "选择存档文件夹"
 
 #: src/paths.c:751
 #, c-format
-msgid "Chosen folder is inside GBA DS's own, files not moved: %s"
-msgstr "所选文件夹在 GBA DS 自己的文件夹里面，文件未移动：%s"
+msgid "Chosen folder is inside GBA Duo's own, files not moved: %s"
+msgstr "所选文件夹在 GBA Duo 自己的文件夹里面，文件未移动：%s"
 
 #: src/paths.c:748
 #, c-format
@@ -620,8 +620,8 @@ msgid "Close Game"
 msgstr "关闭游戏"
 
 #: src/game.c:640 src/game.c:755
-msgid "Close GBA DS"
-msgstr "退出 GBA DS"
+msgid "Close GBA Duo"
+msgstr "退出 GBA Duo"
 
 #: src/config.c:654
 msgid "Closest to gap"
@@ -658,12 +658,12 @@ msgstr "按 Game Boy Advance 屏幕显示的颜色。"
 #: src/library.c:3774
 #, c-format
 msgid ""
-"Confirm the update to v%s in Android's installer. Android closes GBA DS "
+"Confirm the update to v%s in Android's installer. Android closes GBA Duo "
 "while it installs; open it again afterwards. If Android asks first, allow "
-"GBA DS to install apps."
+"GBA Duo to install apps."
 msgstr ""
-"在 Android 的安装程序里确认更新到 v%s。安装时 Android 会关闭 GBA DS，装完再打开它。如果 Android 先询问，请允许 "
-"GBA DS 安装应用。"
+"在 Android 的安装程序里确认更新到 v%s。安装时 Android 会关闭 GBA Duo，装完再打开它。如果 Android 先询问，请允许 "
+"GBA Duo 安装应用。"
 
 #: src/game.c:4058
 msgid "Controls"
@@ -677,17 +677,17 @@ msgstr "无法修改 %s。"
 #: src/esde.c:439
 #, c-format
 msgid ""
-"Couldn't change the files in %s/custom_systems: allow GBA DS All files "
+"Couldn't change the files in %s/custom_systems: allow GBA Duo All files "
 "access in Android's settings."
-msgstr "无法修改 %s/custom_systems 里的文件：请在 Android 设置里给 GBA DS“所有文件访问权限”。"
+msgstr "无法修改 %s/custom_systems 里的文件：请在 Android 设置里给 GBA Duo“所有文件访问权限”。"
 
 #: src/ra.c:1241
 msgid "Couldn't connect"
 msgstr "无法连接"
 
 #: src/esinteg.c:331
-msgid "Couldn't find GBA DS's folder."
-msgstr "找不到 GBA DS 的文件夹。"
+msgid "Couldn't find GBA Duo's folder."
+msgstr "找不到 GBA Duo 的文件夹。"
 
 #: src/library.c:3107 src/library.c:3313 src/library.c:3324
 msgid "Couldn't keep that choice."
@@ -703,8 +703,8 @@ msgstr "无法载入游戏"
 
 #: src/paths.c:767
 #, c-format
-msgid "Couldn't move GBA DS's files, they stay in %s"
-msgstr "无法移动 GBA DS 的文件，它们仍在 %s"
+msgid "Couldn't move GBA Duo's files, they stay in %s"
+msgstr "无法移动 GBA Duo 的文件，它们仍在 %s"
 
 #: src/library.c:3540 src/library.c:3565
 msgid "Couldn't open the file picker."
@@ -841,8 +841,8 @@ msgstr "正在下载"
 #: src/library.c:3205
 msgid ""
 "Earn achievements in casual mode with your retroachievements.org account. "
-"GBA DS keeps a sign-in token, not your password."
-msgstr "用你的 retroachievements.org 账号在休闲模式下获得成就。GBA DS 只保存登录令牌，不保存密码。"
+"GBA Duo keeps a sign-in token, not your password."
+msgstr "用你的 retroachievements.org 账号在休闲模式下获得成就。GBA Duo 只保存登录令牌，不保存密码。"
 
 #: src/config.c:625
 msgid "Edge stretch"
@@ -1007,10 +1007,10 @@ msgstr "游戏从 %s 读取（含子文件夹）。存档（%s）保存在游戏
 
 #: src/library.c:3619
 msgid ""
-"Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it"
+"Games picked in BananaOS's own Game Boy Advance list start in GBA Duo when it"
 " has second-screen support for them. Restart BananaOS after switching this."
 msgstr ""
-"在 BananaOS 自己的 Game Boy Advance 列表里选中的游戏，只要 GBA DS 支持它的副屏，就用 GBA DS "
+"在 BananaOS 自己的 Game Boy Advance 列表里选中的游戏，只要 GBA Duo 支持它的副屏，就用 GBA Duo "
 "启动。切换后请重启 BananaOS。"
 
 #: src/config.c:677
@@ -1043,100 +1043,100 @@ msgstr "GBA 下"
 
 #: src/library.c:2981 src/library.c:3322 src/library.c:3382
 msgid ""
-"GBA DS can't save files there: allow it All files access in Android's "
+"GBA Duo can't save files there: allow it All files access in Android's "
 "settings, or choose another folder."
-msgstr "GBA DS 无法在那里保存文件：在 Android 设置里给它“所有文件访问权限”，或者另选一个文件夹。"
+msgstr "GBA Duo 无法在那里保存文件：在 Android 设置里给它“所有文件访问权限”，或者另选一个文件夹。"
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: Off"
-msgstr "GBA DS 在 BananaOS 的 GBA 列表中：关"
+msgid "GBA Duo in BananaOS's GBA list: Off"
+msgstr "GBA Duo 在 BananaOS 的 GBA 列表中：关"
 
 #: src/library.c:3606
-msgid "GBA DS in BananaOS's GBA list: On"
-msgstr "GBA DS 在 BananaOS 的 GBA 列表中：开"
+msgid "GBA Duo in BananaOS's GBA list: On"
+msgstr "GBA Duo 在 BananaOS 的 GBA 列表中：开"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: Off"
-msgstr "GBA DS 在 EmulationStation 中：关"
+msgid "GBA Duo in EmulationStation: Off"
+msgstr "GBA Duo 在 EmulationStation 中：关"
 
 #: src/library.c:3607
-msgid "GBA DS in EmulationStation: On"
-msgstr "GBA DS 在 EmulationStation 中：开"
+msgid "GBA Duo in EmulationStation: On"
+msgstr "GBA Duo 在 EmulationStation 中：开"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: Off"
-msgstr "GBA DS 在 ES-DE 中：关"
+msgid "GBA Duo in ES-DE: Off"
+msgstr "GBA Duo 在 ES-DE 中：关"
 
 #: src/library.c:3137
-msgid "GBA DS in ES-DE: On"
-msgstr "GBA DS 在 ES-DE 中：开"
+msgid "GBA Duo in ES-DE: On"
+msgstr "GBA Duo 在 ES-DE 中：开"
 
 #: src/esde.c:441
 msgid ""
-"GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
+"GBA Duo is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
 "open it again to see it."
-msgstr "GBA DS 现在是 ES-DE 的 Game Boy Advance 模拟器。退出 ES-DE 再打开就能看到。"
+msgstr "GBA Duo 现在是 ES-DE 的 Game Boy Advance 模拟器。退出 ES-DE 再打开就能看到。"
 
 #: src/esde.c:443
 msgid ""
-"GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
+"GBA Duo is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
 "it."
-msgstr "GBA DS 已从 ES-DE 的模拟器列表中移除。退出 ES-DE 再打开就能看到。"
+msgstr "GBA Duo 已从 ES-DE 的模拟器列表中移除。退出 ES-DE 再打开就能看到。"
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Hide"
-msgstr "GBA DS 徽标：隐藏"
+msgid "GBA Duo Logo: Hide"
+msgstr "GBA Duo 徽标：隐藏"
 
 #: src/game.c:3035
-msgid "GBA DS Logo: Show"
-msgstr "GBA DS 徽标：显示"
+msgid "GBA Duo Logo: Show"
+msgstr "GBA Duo 徽标：显示"
 
 #: src/library.c:2664
-msgid "GBA DS Settings"
-msgstr "GBA DS 设置"
+msgid "GBA Duo Settings"
+msgstr "GBA Duo 设置"
 
 #: src/library.c:3748
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "install it: Android asks you to confirm. Your games, saves, states and "
 "settings are kept."
 msgstr ""
-"GBA DS v%s 发布了（当前是 v%s）。现在更新会下载它（%.1f MB）并安装：Android 会让你确认。你的游戏、存档、状态和设置都保留。"
+"GBA Duo v%s 发布了（当前是 v%s）。现在更新会下载它（%.1f MB）并安装：Android 会让你确认。你的游戏、存档、状态和设置都保留。"
 
 #: src/library.c:3752
 #, c-format
 msgid ""
-"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and "
 "restart into it; your games, saves, states and settings are kept."
-msgstr "GBA DS v%s 发布了（当前是 v%s）。现在更新会下载它（%.1f MB）并重启进入新版本；你的游戏、存档、状态和设置都保留。"
+msgstr "GBA Duo v%s 发布了（当前是 v%s）。现在更新会下载它（%.1f MB）并重启进入新版本；你的游戏、存档、状态和设置都保留。"
 
 #: src/config.c:708
-msgid "GBA DS's bezel, or your own PNGs, round the picture."
-msgstr "画面周围的 GBA DS 边框，或你自己的 PNG。"
+msgid "GBA Duo's bezel, or your own PNGs, round the picture."
+msgstr "画面周围的 GBA Duo 边框，或你自己的 PNG。"
 
 #: src/library.c:3317
-msgid "GBA DS's files are kept there already."
-msgstr "GBA DS 的文件已经在那里了。"
+msgid "GBA Duo's files are kept there already."
+msgstr "GBA Duo 的文件已经在那里了。"
 
 #: src/library.c:3327
 #, c-format
 msgid ""
-"GBA DS's files go to %s the next time it starts: close GBA DS and open it "
+"GBA Duo's files go to %s the next time it starts: close GBA Duo and open it "
 "again."
-msgstr "GBA DS 的文件下次启动时会移到 %s：请关闭 GBA DS 再打开。"
+msgstr "GBA Duo 的文件下次启动时会移到 %s：请关闭 GBA Duo 再打开。"
 
 #: src/library.c:3499
 #, c-format
 msgid ""
-"GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to"
+"GBA Duo's own files (states, settings, cheats, overlays) are in %s, moving to"
 " %s at the next start."
-msgstr "GBA DS 自己的文件（即时存档、设置、金手指、覆盖层）在 %s，下次启动会移到 %s。"
+msgstr "GBA Duo 自己的文件（即时存档、设置、金手指、覆盖层）在 %s，下次启动会移到 %s。"
 
 #: src/library.c:3501
 #, c-format
-msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s."
-msgstr "GBA DS 自己的文件（即时存档、设置、金手指、覆盖层）在 %s。"
+msgid "GBA Duo's own files (states, settings, cheats, overlays) are in %s."
+msgstr "GBA Duo 自己的文件（即时存档、设置、金手指、覆盖层）在 %s。"
 
 #: src/config.c:662
 msgid "GBA L"
@@ -1410,11 +1410,11 @@ msgstr "为另一个版本的游戏制作：不能给这个 ROM 开启"
 
 #: src/library.c:3164
 msgid ""
-"Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it"
+"Makes GBA Duo the emulator for Game Boy Advance games in ES-DE. For a game it"
 " doesn't support, choose another in ES-DE (the game's metadata > Alternative"
 " emulator)."
 msgstr ""
-"让 GBA DS 成为 ES-DE 中 Game Boy Advance 游戏的模拟器。遇到它不支持的游戏，在 ES-DE 里另选一个（游戏元数据 > "
+"让 GBA Duo 成为 ES-DE 中 Game Boy Advance 游戏的模拟器。遇到它不支持的游戏，在 ES-DE 里另选一个（游戏元数据 > "
 "替代模拟器）。"
 
 #: src/game.c:723
@@ -1615,9 +1615,9 @@ msgstr "关"
 
 #: src/config.c:760
 msgid ""
-"Off for slower devices: the table on one screen. Close and restart GBA DS to"
+"Off for slower devices: the table on one screen. Close and restart GBA Duo to"
 " apply."
-msgstr "慢的机器可以关掉：球台只显示在一屏。关闭并重新启动 GBA DS 后生效。"
+msgstr "慢的机器可以关掉：球台只显示在一屏。关闭并重新启动 GBA Duo 后生效。"
 
 #: src/ra.c:1736
 msgid "Off while a patch is on"
@@ -1997,8 +1997,8 @@ msgstr "这里没找到 RetroArch 的设置：请选择它保存即时存档的�
 #: src/library.c:3016
 msgid ""
 "RetroArch's settings weren't found, so slots 0-9 and the automatic state are"
-" GBA DS's own again."
-msgstr "没找到 RetroArch 的设置，0-9 号位和自动状态又归 GBA DS 自己。"
+" GBA Duo's own again."
+msgstr "没找到 RetroArch 的设置，0-9 号位和自动状态又归 GBA Duo 自己。"
 
 #: src/library.c:2990
 msgid "RetroArch's State Folder"
@@ -2105,8 +2105,8 @@ msgid "Save State %d"
 msgstr "保存状态 %d"
 
 #: src/library.c:3139 src/library.c:3610
-msgid "Save States: GBA DS's Own"
-msgstr "即时存档：GBA DS 自己的"
+msgid "Save States: GBA Duo's Own"
+msgstr "即时存档：GBA Duo 自己的"
 
 #: src/library.c:3139 src/library.c:3610
 msgid "Save States: Shared with RetroArch"
@@ -2357,15 +2357,15 @@ msgstr "存档位 %d：空"
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are GBA DS's own again. The states saved "
+"Slots 0-9 and the automatic state are GBA Duo's own again. The states saved "
 "in RetroArch's folder stay there."
-msgstr "0-9 号位和自动状态又归 GBA DS 自己。存在 RetroArch 文件夹里的状态仍然留在那里。"
+msgstr "0-9 号位和自动状态又归 GBA Duo 自己。存在 RetroArch 文件夹里的状态仍然留在那里。"
 
 #: src/library.c:3052
 msgid ""
-"Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states "
+"Slots 0-9 and the automatic state are now RetroArch's. GBA Duo's own states "
 "stay in its folder, for when this is switched back."
-msgstr "0-9 号位和自动状态现在归 RetroArch。GBA DS 自己的状态留在它的文件夹里，切回来时用。"
+msgstr "0-9 号位和自动状态现在归 RetroArch。GBA Duo 自己的状态留在它的文件夹里，切回来时用。"
 
 #: src/library.c:3009
 #, c-format
@@ -2376,15 +2376,15 @@ msgstr "0-9 号位和自动状态现在与 RetroArch 共享，在 %s。"
 #: src/library.c:2964
 #, c-format
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. Shared, they're "
+"Slots 0-9 and the resume point are GBA Duo's own. Shared, they're "
 "RetroArch's: %s."
-msgstr "0-9 号位和继续点是 GBA DS 自己的。共享时用 RetroArch 的：%s。"
+msgstr "0-9 号位和继续点是 GBA Duo 自己的。共享时用 RetroArch 的：%s。"
 
 #: src/library.c:2962
 msgid ""
-"Slots 0-9 and the resume point are GBA DS's own. To share them, choose "
+"Slots 0-9 and the resume point are GBA Duo's own. To share them, choose "
 "RetroArch's state folder."
-msgstr "0-9 号位和继续点都是 GBA DS 自己的。要共享它们，请选择 RetroArch 的即时存档文件夹。"
+msgstr "0-9 号位和继续点都是 GBA Duo 自己的。要共享它们，请选择 RetroArch 的即时存档文件夹。"
 
 #: src/library.c:2966
 #, c-format
@@ -2516,12 +2516,12 @@ msgid "Take Screenshot"
 msgstr "截图"
 
 #: src/game.c:6035
-msgid "Takes effect after you close and restart GBA DS"
-msgstr "关闭并重新启动 GBA DS 后生效"
+msgid "Takes effect after you close and restart GBA Duo"
+msgstr "关闭并重新启动 GBA Duo 后生效"
 
 #: src/game.c:7290
-msgid "Tap again to close GBA DS."
-msgstr "再点一次退出 GBA DS。"
+msgid "Tap again to close GBA Duo."
+msgstr "再点一次退出 GBA Duo。"
 
 #: src/game.c:7057
 msgid "Tap the screen or press HOME for the menu"
@@ -2554,8 +2554,8 @@ msgid "That one is already %s. Press another, or tap to skip."
 msgstr "那个已经是 %s 了。请按另一个，或点击跳过。"
 
 #: src/library.c:3319
-msgid "That's inside GBA DS's own folder: choose one outside it."
-msgstr "那在 GBA DS 自己的文件夹里面：请选一个外面的。"
+msgid "That's inside GBA Duo's own folder: choose one outside it."
+msgstr "那在 GBA Duo 自己的文件夹里面：请选一个外面的。"
 
 #: src/hotkeys.c:244
 msgid "That's the hotkey button: press another"
@@ -2566,16 +2566,16 @@ msgid "the bottom face button"
 msgstr "下面的主按键"
 
 #: src/mapper.c:43
-msgid "the button that opens GBA DS's menu (Home, Menu or Function)"
-msgstr "打开 GBA DS 菜单的键（Home、Menu 或 Function）"
+msgid "the button that opens GBA Duo's menu (Home, Menu or Function)"
+msgstr "打开 GBA Duo 菜单的键（Home、Menu 或 Function）"
 
 #: src/game.c:6245
 msgid "the game"
 msgstr "游戏"
 
 #: src/config.c:710
-msgid "The GBA DS logo in the generated bezel."
-msgstr "生成的边框里的 GBA DS 徽标。"
+msgid "The GBA Duo logo in the generated bezel."
+msgstr "生成的边框里的 GBA Duo 徽标。"
 
 #: src/hotkeys.c:213
 #, c-format
@@ -2639,8 +2639,8 @@ msgid "This folder can't be opened"
 msgstr "无法打开这个文件夹"
 
 #: src/folderpick.c:319
-msgid "GBA DS can't save in this folder: choose another"
-msgstr "GBA DS 无法保存到这个文件夹：请选择其他文件夹"
+msgid "GBA Duo can't save in this folder: choose another"
+msgstr "GBA Duo 无法保存到这个文件夹：请选择其他文件夹"
 
 #: src/game.c:3592
 msgid "This game"
@@ -2658,8 +2658,8 @@ msgstr "这个游戏还没有成就"
 
 #: src/library.c:3795
 #, c-format
-msgid "This is GBA DS v%s."
-msgstr "这是 GBA DS v%s。"
+msgid "This is GBA Duo v%s."
+msgstr "这是 GBA Duo v%s。"
 
 #: src/library.c:2370
 #, c-format
@@ -3013,8 +3013,8 @@ msgstr "可用存储空间不足，无法安装更新。"
 
 # issue 92: the first-run language screen
 #: src/library.c:4026
-msgid "Choose the language for GBA DS's menus."
-msgstr "选择 GBA DS 菜单的语言。"
+msgid "Choose the language for GBA Duo's menus."
+msgstr "选择 GBA Duo 菜单的语言。"
 
 # issue 92: the first-run language screen
 #: src/library.c:4027
@@ -3068,8 +3068,8 @@ msgid ""
 msgstr "对此设备的图形芯片来说太重：此处按锐利显示。设置会保留，供能运行它的设备使用。"
 
 #: src/ui.c:2009
-msgid "Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp."
-msgstr "需要 OpenGL ES，但 GBA DS 在此处没有用它绘制：按锐利显示。"
+msgid "Needs OpenGL ES, which GBA Duo isn't drawing with here: drawn as Sharp."
+msgstr "需要 OpenGL ES，但 GBA Duo 在此处没有用它绘制：按锐利显示。"
 
 #: src/game.c:3573 src/library.c:2750
 msgid "Off while an upscaling filter is on"
@@ -3201,9 +3201,9 @@ msgstr "无法保存到金手指文件夹"
 
 #: src/chtdl.c:305
 msgid ""
-"libretro's files have changed since GBA DS's list was made: try again in a "
+"libretro's files have changed since GBA Duo's list was made: try again in a "
 "few days"
-msgstr "GBA DS 的列表制作之后，libretro 的文件有了变化：请过几天再试"
+msgstr "GBA Duo 的列表制作之后，libretro 的文件有了变化：请过几天再试"
 
 #: src/game.c:1164
 msgid ""
@@ -3433,8 +3433,8 @@ msgstr "同时支持 Game Boy 和 Game Boy Color 的游戏：彩色，或像在 
 #: src/library.c:2277
 msgid ""
 "Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA "
-"DS's data folder."
-msgstr "游戏用 GBA DS 数据文件夹里 bios 文件夹中 gba_bios.bin 的 GBA BIOS 启动。"
+"Duo's data folder."
+msgstr "游戏用 GBA Duo 数据文件夹里 bios 文件夹中 gba_bios.bin 的 GBA BIOS 启动。"
 
 #: src/library.c:2268
 msgid "GBA BIOS: Built-in"
@@ -3447,23 +3447,23 @@ msgstr "GBA BIOS：你自己的"
 #: src/game.c:1381
 #, c-format
 msgid ""
-"GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
+"GBA Duo widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
 "is on at a time"
-msgstr "GBA DS 宽屏补丁：游戏以 %d:%d（%d x %d）显示。同一时间只启用一个宽屏补丁"
+msgstr "GBA Duo 宽屏补丁：游戏以 %d:%d（%d x %d）显示。同一时间只启用一个宽屏补丁"
 
 #: src/game.c:1492
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the game's screen "
+"GBA Duo's widescreen patch for this game, at the shape of the game's screen "
 "(%d:%d). A: download it, switch it on and restart"
-msgstr "GBA DS 为这个游戏做的宽屏补丁，按游戏屏幕的形状（%d:%d）。A：下载、启用并重新开始"
+msgstr "GBA Duo 为这个游戏做的宽屏补丁，按游戏屏幕的形状（%d:%d）。A：下载、启用并重新开始"
 
 #: src/game.c:1493
 #, c-format
 msgid ""
-"GBA DS's widescreen patch for this game, at the shape of the other screen "
+"GBA Duo's widescreen patch for this game, at the shape of the other screen "
 "(%d:%d). A: download it, switch it on and restart"
-msgstr "GBA DS 为这个游戏做的宽屏补丁，按另一个屏幕的形状（%d:%d）。A：下载、启用并重新开始"
+msgstr "GBA Duo 为这个游戏做的宽屏补丁，按另一个屏幕的形状（%d:%d）。A：下载、启用并重新开始"
 
 #: src/config.c:626
 msgid "GBA frame"
@@ -3605,14 +3605,14 @@ msgstr ""
 
 #: src/game.c:7054
 msgid ""
-"Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is"
+"Not resumed: the automatic state was saved without a GBA BIOS, and GBA Duo is"
 " set to use yours. Switch it off in Settings > System > GBA BIOS."
 msgstr ""
-"没有继续：自动存档没有用 GBA BIOS 保存，而 GBA DS 设置为使用你的 BIOS。请在 设置 > 系统 > GBA BIOS 中关掉。"
+"没有继续：自动存档没有用 GBA BIOS 保存，而 GBA Duo 设置为使用你的 BIOS。请在 设置 > 系统 > GBA BIOS 中关掉。"
 
 #: src/library.c:2247
-msgid "Off: games start with GBA DS's built-in BIOS again."
-msgstr "关：游戏重新用 GBA DS 的内置 BIOS 启动。"
+msgid "Off: games start with GBA Duo's built-in BIOS again."
+msgstr "关：游戏重新用 GBA Duo 的内置 BIOS 启动。"
 
 #: src/config.c:648
 msgid "OmniScale"
@@ -3784,9 +3784,9 @@ msgstr "仍然关闭：gba_bios.bin 不是 GBA BIOS。"
 
 #: src/library.c:2258
 msgid ""
-"Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, "
+"Still off: put your GBA BIOS in the bios folder of GBA Duo's data folder, "
 "named gba_bios.bin."
-msgstr "仍然关闭：请把你的 GBA BIOS 命名为 gba_bios.bin，放进 GBA DS 数据文件夹的 bios 文件夹。"
+msgstr "仍然关闭：请把你的 GBA BIOS 命名为 gba_bios.bin，放进 GBA Duo 数据文件夹的 bios 文件夹。"
 
 #: src/library.c:2260
 msgid "Still off: that is a known broken BIOS dump."
@@ -3854,11 +3854,11 @@ msgstr "手动切换副屏的页面或视图：HOME + A，或它的按钮。"
 
 #: src/library.c:2279
 msgid ""
-"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data "
+"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA Duo's data "
 "folder) instead of the built-in one. Only needed for save states made with "
 "one."
 msgstr ""
-"用你自己的 GBA BIOS（GBA DS 数据文件夹里 bios 文件夹中的 gba_bios.bin）代替内置的。只有用 BIOS 做的存档才需要。"
+"用你自己的 GBA BIOS（GBA Duo 数据文件夹里 bios 文件夹中的 gba_bios.bin）代替内置的。只有用 BIOS 做的存档才需要。"
 
 #: src/config.c:759
 msgid "Where it sits on the second screen, in games with something to turn."
@@ -3923,15 +3923,15 @@ msgstr "确定吗？允许 RAOfflineProxy"
 #: src/library.c:3088
 #, c-format
 msgid ""
-"RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop"
+"RAOfflineProxy gets GBA Duo's RetroAchievements requests (%s). Choose to stop"
 " using it."
-msgstr "RAOfflineProxy 正在接收 GBA DS 的 RetroAchievements 请求（%s）。选择即可停止使用。"
+msgstr "RAOfflineProxy 正在接收 GBA Duo 的 RetroAchievements 请求（%s）。选择即可停止使用。"
 
 #: src/library.c:3090
 msgid ""
-"RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn "
+"RAOfflineProxy can now ask GBA Duo to use it. It hasn't yet. Choose to turn "
 "it off."
-msgstr "RAOfflineProxy 现在可以请求 GBA DS 使用它，但还没有请求。选择即可关闭。"
+msgstr "RAOfflineProxy 现在可以请求 GBA Duo 使用它，但还没有请求。选择即可关闭。"
 
 #: src/library.c:3092
 msgid ""
@@ -3986,11 +3986,11 @@ msgstr "请打开 Dual-Stack Display"
 #: src/library.c:4240
 msgid ""
 "GammaOS shows its Control Center on the second screen unless Dual-Stack "
-"Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA "
-"DS again to use both screens."
+"Display is on for GBA Duo. Turn it on for GBA Duo in GammaOS, then start GBA "
+"Duo again to use both screens."
 msgstr ""
-"除非为 GBA DS 打开 Dual-Stack Display，否则 GammaOS 会在第二块屏幕上显示它的 Control Center。请在 "
-"GammaOS 里为 GBA DS 打开它，然后重新启动 GBA DS，就能使用两块屏幕。"
+"除非为 GBA Duo 打开 Dual-Stack Display，否则 GammaOS 会在第二块屏幕上显示它的 Control Center。请在 "
+"GammaOS 里为 GBA Duo 打开它，然后重新启动 GBA Duo，就能使用两块屏幕。"
 
 #: src/library.c:4242
 msgid "A: OK"
@@ -4025,9 +4025,9 @@ msgstr "倒带或快进时显示的内容。两个屏幕时，第二屏幕中间
 #: src/game.c:1007
 #, c-format
 msgid ""
-"GBA DS can't see your \"GBA DS\" folder: allow it All files access in "
+"GBA Duo can't see your \"GBA Duo\" folder: allow it All files access in "
 "Android's settings, or put cheat files in %s"
-msgstr "GBA DS 看不到你的“GBA DS”文件夹：在 Android 设置里给它“所有文件访问权限”，或者把金手指文件放到 %s"
+msgstr "GBA Duo 看不到你的“GBA Duo”文件夹：在 Android 设置里给它“所有文件访问权限”，或者把金手指文件放到 %s"
 
 #: src/config.c:638
 msgid "16:9 (experimental)"
@@ -4036,25 +4036,25 @@ msgstr ""
 #: src/update.c:594
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: it was signed with "
-"another key (a test build?). Uninstall GBA DS, then install the new version "
-"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA DS "
+"Android won't install v%s over this copy of GBA Duo: it was signed with "
+"another key (a test build?). Uninstall GBA Duo, then install the new version "
+"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA Duo "
 "folder are kept."
 msgstr ""
-"Android 不会在这份 GBA DS 上安装 v%s：它是用另一个密钥签名的（测试版？）。请卸载 GBA DS，然后从 "
-"github.com/Krystovirus/gba-duo/releases 安装新版本。GBA DS 文件夹中的文件会保留。"
+"Android 不会在这份 GBA Duo 上安装 v%s：它是用另一个密钥签名的（测试版？）。请卸载 GBA Duo，然后从 "
+"github.com/Krystovirus/gba-duo/releases 安装新版本。GBA Duo 文件夹中的文件会保留。"
 
 #: src/update.c:599
 #, c-format
 msgid ""
-"Android won't install v%s over this copy of GBA DS: this copy is a test "
+"Android won't install v%s over this copy of GBA Duo: this copy is a test "
 "build made after it, and Android doesn't go back to an earlier build. Keep "
-"this one, or uninstall GBA DS and install v%s from "
-"github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are"
+"this one, or uninstall GBA Duo and install v%s from "
+"github.com/Krystovirus/gba-duo/releases (your files in the GBA Duo folder are"
 " kept)."
 msgstr ""
-"Android 不会在这份 GBA DS 上安装 v%s：这份是之后的测试版，而 Android 不会退回到更早的版本。请继续使用这份，或卸载 GBA "
-"DS 并从 github.com/Krystovirus/gba-duo/releases 安装 v%s（GBA DS 文件夹中的文件会保留）。"
+"Android 不会在这份 GBA Duo 上安装 v%s：这份是之后的测试版，而 Android 不会退回到更早的版本。请继续使用这份，或卸载 GBA "
+"Duo 并从 github.com/Krystovirus/gba-duo/releases 安装 v%s（GBA Duo 文件夹中的文件会保留）。"
 
 #: src/library.c:3471
 msgid "Choose Game Boy Color ROM folder"
@@ -4183,8 +4183,8 @@ msgstr ""
 
 #: src/config.c:701
 msgid ""
-"One screen: GBA DS uses only one screen, as on a device that has one. Counts"
-" from the next start of GBA DS."
+"One screen: GBA Duo uses only one screen, as on a device that has one. Counts"
+" from the next start of GBA Duo."
 msgstr ""
 
 #: src/library.c:1549 src/library.c:1663
@@ -4223,11 +4223,11 @@ msgstr ""
 
 #: src/library.c:3807
 msgid ""
-"With automatic checks on, GBA DS looks for a new version once a day when the"
+"With automatic checks on, GBA Duo looks for a new version once a day when the"
 " game list opens, and asks before downloading anything. Updates come from "
 "the releases on github.com/Krystovirus/gba-duo."
 msgstr ""
-"开启自动检查后，GBA DS 每天在打开游戏列表时查找一次新版本，下载前会先询问。更新来自 github.com/Krystovirus/gba-duo"
+"开启自动检查后，GBA Duo 每天在打开游戏列表时查找一次新版本，下载前会先询问。更新来自 github.com/Krystovirus/gba-duo"
 " 的发布页。"
 
 #~ msgid "Single screen only"

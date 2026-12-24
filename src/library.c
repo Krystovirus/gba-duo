@@ -2244,7 +2244,7 @@ static void bios_switch(Config* cfg) {
 	bios_file(cfg, file, sizeof(file));
 	if (cfg->gbaBios) {
 		cfg->gbaBios = false;
-		snprintf(settingsMsg, sizeof(settingsMsg), "%s", tr("Off: games start with GBA DS's built-in BIOS again."));
+		snprintf(settingsMsg, sizeof(settingsMsg), "%s", tr("Off: games start with GBA Duo's built-in BIOS again."));
 	} else {
 		char dir[1100];
 		snprintf(dir, sizeof(dir), "%s/bios", cfg->assetDir);
@@ -2255,7 +2255,7 @@ static void bios_switch(Config* cfg) {
 			snprintf(settingsMsg, sizeof(settingsMsg), "%s", tr("On: games start with your BIOS from now on. A state saved with the other BIOS may not load."));
 		} else {
 			snprintf(settingsMsg, sizeof(settingsMsg), "%s",
-			         st == BIOS_FILE_MISSING ? tr("Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, named gba_bios.bin.")
+			         st == BIOS_FILE_MISSING ? tr("Still off: put your GBA BIOS in the bios folder of GBA Duo's data folder, named gba_bios.bin.")
 			         : st == BIOS_FILE_SIZE  ? tr("Still off: gba_bios.bin isn't a GBA BIOS (it should be 16 KB).")
 			         : st == BIOS_FILE_BROKEN ? tr("Still off: that is a known broken BIOS dump.")
 			                                  : tr("Still off: gba_bios.bin isn't a GBA BIOS."));
@@ -2274,9 +2274,9 @@ static const char* bios_note(const Config* cfg, SDL_Color* col) {
 			*col = C_GOLD;
 			return tr("gba_bios.bin can't be used now, so games run with the built-in BIOS. Put it back in the bios folder.");
 		}
-		return tr("Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA DS's data folder.");
+		return tr("Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA Duo's data folder.");
 	}
-	return tr("Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data folder) instead of the built-in one. Only needed for save states made with one.");
+	return tr("Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA Duo's data folder) instead of the built-in one. Only needed for save states made with one.");
 }
 
 /* System's Show ROM Path row: the selected game's file under the preview's hints (draw_path_text), and the
@@ -2661,7 +2661,7 @@ static void draw_set_home(int scr, int sel) {
 	SDL_Rect p = set_panel(scr);
 	ui_dim(scr, 200);
 	ui_fill_round(scr, p, C_HEADER, px * 4);
-	draw_set_heading(scr, p, "GBA DS Settings", -1);
+	draw_set_heading(scr, p, "GBA Duo Settings", -1);
 	for (int i = 0; i < 8; ++i) {
 		SDL_Rect t = set_tile(scr, i);
 		ui_key(scr, t, px * 3, i == sel ? KEY_SEL : KEY_PLAIN);
@@ -2959,9 +2959,9 @@ static void states_text(const Config* cfg, char* out, size_t n) {
 	bool compress;
 	bool found = retroarch_state_dir(cfg, states_rom(), dir, sizeof(dir), &compress);
 	if (!found)
-		snprintf(out, n, tr("Slots 0-9 and the resume point are GBA DS's own. To share them, choose RetroArch's state folder."));
+		snprintf(out, n, tr("Slots 0-9 and the resume point are GBA Duo's own. To share them, choose RetroArch's state folder."));
 	else if (strcmp(cfg->stateFolder, "retroarch"))
-		snprintf(out, n, tr("Slots 0-9 and the resume point are GBA DS's own. Shared, they're RetroArch's: %s."), path_tail(dir));
+		snprintf(out, n, tr("Slots 0-9 and the resume point are GBA Duo's own. Shared, they're RetroArch's: %s."), path_tail(dir));
 	else
 		snprintf(out, n, tr("Slots 0-9 and the resume point are RetroArch's (its GBA core set to mGBA): %s."), path_tail(dir));
 }
@@ -2978,7 +2978,7 @@ static void states_dir_pick(Config* cfg) {
 	DIR* top = opendir("/storage/emulated/0");
 	if (!top) {
 		snprintf(settingsMsg, sizeof(settingsMsg), "%s",
-		         tr("GBA DS can't save files there: allow it All files access in Android's settings, or choose another folder."));
+		         tr("GBA Duo can't save files there: allow it All files access in Android's settings, or choose another folder."));
 		return;
 	}
 	closedir(top);
@@ -2999,7 +2999,7 @@ static void states_dir_pick(Config* cfg) {
 		/* (another app's own folder: Android 11 and later keep it from GBA DS, All files access or not) */
 		if (strstr(chosen, "/Android/data/") || access(chosen, R_OK | W_OK) != 0) {
 			snprintf(settingsMsg, sizeof(settingsMsg), "%s",
-			         tr("GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save States to a folder on your "
+			         tr("GBA Duo can't use that folder. In RetroArch, set Settings > Directory > Save States to a folder on your "
 			            "storage (not in Android/data), then choose it here."));
 			return;
 		}
@@ -3013,7 +3013,7 @@ static void states_dir_pick(Config* cfg) {
 			snprintf(settingsMsg, sizeof(settingsMsg), tr("RetroArch's state folder is found from its settings again: %s."), path_tail(dir));
 		} else {
 			snprintf(cfg->stateFolder, sizeof(cfg->stateFolder), "gbads");
-			snprintf(settingsMsg, sizeof(settingsMsg), tr("RetroArch's settings weren't found, so slots 0-9 and the automatic state are GBA DS's own again."));
+			snprintf(settingsMsg, sizeof(settingsMsg), tr("RetroArch's settings weren't found, so slots 0-9 and the automatic state are GBA Duo's own again."));
 		}
 	}
 	save_library_cfg(cfg);
@@ -3049,7 +3049,7 @@ static void states_switch(Config* cfg) {
 	save_library_cfg(cfg);
 	fprintf(stderr, "library: save states %s\n", shared ? "in GBA DS's own folder" : "shared with RetroArch");
 	snprintf(settingsMsg, sizeof(settingsMsg), "%s",
-	         shared ? tr("Slots 0-9 and the automatic state are GBA DS's own again. The states saved in RetroArch's folder stay there."): tr("Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states stay in its folder, for when this is switched back."));
+	         shared ? tr("Slots 0-9 and the automatic state are GBA Duo's own again. The states saved in RetroArch's folder stay there."): tr("Slots 0-9 and the automatic state are now RetroArch's. GBA Duo's own states stay in its folder, for when this is switched back."));
 }
 
 #ifdef __ANDROID__
@@ -3085,9 +3085,9 @@ static const char* proxy_label(int row) {
 static void proxy_note(char* line, size_t n) {
 	char server[256];
 	if (ra_proxy_server(server, sizeof(server)))
-		snprintf(line, n, tr("RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop using it."), server);
+		snprintf(line, n, tr("RAOfflineProxy gets GBA Duo's RetroAchievements requests (%s). Choose to stop using it."), server);
 	else if (ra_proxy_allowed())
-		snprintf(line, n, "%s", tr("RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn it off."));
+		snprintf(line, n, "%s", tr("RAOfflineProxy can now ask GBA Duo to use it. It hasn't yet. Choose to turn it off."));
 	else
 		snprintf(line, n, "%s", tr("Lets RAOfflineProxy handle RetroAchievements offline. It gets your sign-in, and while allowed so could another app: only if you trust your apps."));
 }
@@ -3134,9 +3134,9 @@ static void draw_settings(const Config* cfg, int scr, int sel) {
 		labels[i] = k == ROW_LANGUAGE ? lang_label(cfg)
 		          : k == ROW_BIOS    ? bios_label(cfg)
 		          : k == ROW_ROMPATH ? rompath_label(cfg)
-		          : k == ROW_ESDE    ? (esde_integration_on() ? N_("GBA DS in ES-DE: On"): N_("GBA DS in ES-DE: Off"))
+		          : k == ROW_ESDE    ? (esde_integration_on() ? N_("GBA Duo in ES-DE: On"): N_("GBA Duo in ES-DE: Off"))
 		          : k == ROW_FOLDERS ? "Folders"
-		          : k == ROW_STATES  ? (!strcmp(cfg->stateFolder, "retroarch") ? N_("Save States: Shared with RetroArch"): N_("Save States: GBA DS's Own"))
+		          : k == ROW_STATES  ? (!strcmp(cfg->stateFolder, "retroarch") ? N_("Save States: Shared with RetroArch"): N_("Save States: GBA Duo's Own"))
 		          : k == ROW_STATES_DIR ? "RetroArch's State Folder"
 		          : k == ROW_RA      ? raLabel
 		          : k == ROW_RA_PROXY ? proxy_label(i)
@@ -3161,7 +3161,7 @@ static void draw_settings(const Config* cfg, int scr, int sel) {
 		text = rompath_note();
 		break;
 	case ROW_ESDE:
-		text = N_("Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it doesn't support, "
+		text = N_("Makes GBA Duo the emulator for Game Boy Advance games in ES-DE. For a game it doesn't support, "
 		       "choose another in ES-DE (the game's metadata > Alternative emulator).");
 		break;
 	case ROW_RESET:
@@ -3202,7 +3202,7 @@ static void draw_settings(const Config* cfg, int scr, int sel) {
 			snprintf(line, sizeof(line), tr("Switched off in gba-ds.cfg (retroachievements = 0)."));
 		} else {
 			snprintf(line, sizeof(line),
-			         tr("Earn achievements in casual mode with your retroachievements.org account. GBA DS keeps a sign-in token, "
+			         tr("Earn achievements in casual mode with your retroachievements.org account. GBA Duo keeps a sign-in token, "
 			         "not your password."));
 		}
 		text = line;
@@ -3314,17 +3314,17 @@ static void data_folder_picked(const char* path) {
 	} else if (home && !strcmp(to, home)) {
 		/* (chosen back before the move happened: nothing to move) */
 		kv_set(record, "data_dir", to, "# GBA DS's data folder");
-		snprintf(settingsMsg, sizeof(settingsMsg), tr("GBA DS's files are kept there already."));
+		snprintf(settingsMsg, sizeof(settingsMsg), tr("GBA Duo's files are kept there already."));
 	} else if (home && !strncmp(to, home, hn) && to[hn] == '/') {
-		snprintf(settingsMsg, sizeof(settingsMsg), tr("That's inside GBA DS's own folder: choose one outside it."));
+		snprintf(settingsMsg, sizeof(settingsMsg), tr("That's inside GBA Duo's own folder: choose one outside it."));
 	} else if (!can_write_in(path)) {
 		snprintf(settingsMsg, sizeof(settingsMsg),
-		         tr("GBA DS can't save files there: allow it All files access in Android's settings, or choose another folder."));
+		         tr("GBA Duo can't save files there: allow it All files access in Android's settings, or choose another folder."));
 	} else if (!kv_set(record, "data_dir", to, "# GBA DS's data folder")) {
 		snprintf(settingsMsg, sizeof(settingsMsg), tr("Couldn't keep that choice."));
 	} else {
 		snprintf(settingsMsg, sizeof(settingsMsg),
-		         tr("GBA DS's files go to %s the next time it starts: close GBA DS and open it again."), to);
+		         tr("GBA Duo's files go to %s the next time it starts: close GBA Duo and open it again."), to);
 		fprintf(stderr, "library: data folder to %s at the next start\n", to);
 	}
 }
@@ -3379,7 +3379,7 @@ static bool settings_poll(Config* cfg) {
 	if (pickFor == PICK_SAVES) {
 		if (!can_write_in(path)) {
 			snprintf(settingsMsg, sizeof(settingsMsg),
-			         tr("GBA DS can't save files there: allow it All files access in Android's settings, or choose another folder."));
+			         tr("GBA Duo can't save files there: allow it All files access in Android's settings, or choose another folder."));
 			return false;
 		}
 		snprintf(cfg->saveDir, sizeof(cfg->saveDir), "%s", path);
@@ -3465,7 +3465,7 @@ static void draw_folders(const Config* cfg, int scr, int sel) {
 	for (int i = 0; i < nb; ++i) {
 		SDL_Rect b = g.btn[i];
 		const char* label = ids[i] == FB_ROMS   ? N_("Choose ROM folder"): ids[i] == FB_SAVES  ? N_("Choose save folder"): ids[i] == FB_BESIDE ? N_("Keep saves next to the games"): ids[i] == FB_TYPE   ? (srm_saves(cfg) ? N_("Save files: .srm (RetroArch's)"): N_("Save files: .sav"))
-		                  : ids[i] == FB_DATA   ? N_("Choose GBA DS folder")
+		                  : ids[i] == FB_DATA   ? N_("Choose GBA Duo folder")
 		                  : ids[i] == FB_TABS   ? N_("Game Boy tabs: folders and names")
 		                  : ids[i] == FB_GB     ? N_("Choose Game Boy ROM folder")
 		                  : ids[i] == FB_GBC    ? N_("Choose Game Boy Color ROM folder")
@@ -3496,9 +3496,9 @@ static void draw_folders(const Config* cfg, int scr, int sel) {
 	const char* home = android_home();
 	if (home) {
 		if (data_folder_wanted(want, sizeof(want)) && strcmp(want, home))
-			snprintf(line, sizeof(line), tr("GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to %s at the next start."), home, want);
+			snprintf(line, sizeof(line), tr("GBA Duo's own files (states, settings, cheats, overlays) are in %s, moving to %s at the next start."), home, want);
 		else
-			snprintf(line, sizeof(line), tr("GBA DS's own files (states, settings, cheats, overlays) are in %s."), home);
+			snprintf(line, sizeof(line), tr("GBA Duo's own files (states, settings, cheats, overlays) are in %s."), home);
 		y = draw_wrapped(scr, tx, y + px * 3, tw, px, line, C_TEXT);
 	}
 	if (settingsMsg[0]) y = draw_wrapped(scr, tx, y + px * 3, tw, px, settingsMsg, C_GOLD);
@@ -3603,11 +3603,11 @@ static void draw_settings(const Config* cfg, int scr, int sel) {
 		labels[i] = rowKind[i] == ROW_LANGUAGE ? lang_label(cfg)
 		          : rowKind[i] == ROW_BIOS   ? bios_label(cfg)
 		          : rowKind[i] == ROW_ROMPATH ? rompath_label(cfg)
-		          : rowKind[i] == ROW_BANANA ? (banana_integration_on() ? N_("GBA DS in BananaOS's GBA list: On"): N_("GBA DS in BananaOS's GBA list: Off"))
-		          : rowKind[i] == ROW_ES     ? (es_integration_on(cfg) ? N_("GBA DS in EmulationStation: On"): N_("GBA DS in EmulationStation: Off"))
+		          : rowKind[i] == ROW_BANANA ? (banana_integration_on() ? N_("GBA Duo in BananaOS's GBA list: On"): N_("GBA Duo in BananaOS's GBA list: Off"))
+		          : rowKind[i] == ROW_ES     ? (es_integration_on(cfg) ? N_("GBA Duo in EmulationStation: On"): N_("GBA Duo in EmulationStation: Off"))
 		          : rowKind[i] == ROW_RESET  ? (confirmRow == i ? N_("Are you sure? Reset settings"): N_("Reset settings to defaults"))
 		          : rowKind[i] == ROW_DELCFG ? (confirmRow == i ? N_("Are you sure? Delete them"): N_("Delete per-game settings"))
-		          : rowKind[i] == ROW_STATES ? (shared ? N_("Save States: Shared with RetroArch"): N_("Save States: GBA DS's Own"))
+		          : rowKind[i] == ROW_STATES ? (shared ? N_("Save States: Shared with RetroArch"): N_("Save States: GBA Duo's Own"))
 		          : rowKind[i] == ROW_STATES_DIR ? "RetroArch's State Folder"
 		                                     : N_("Updates");
 	}
@@ -3616,9 +3616,9 @@ static void draw_settings(const Config* cfg, int scr, int sel) {
 	int i = sel;
 	const char* text = rowKind[i] == ROW_LANGUAGE ? N_("Automatic follows the system. Text that isn't translated yet stays in English.")
 	                   : rowKind[i] == ROW_BANANA
-	                       ? N_("Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it has "
+	                       ? N_("Games picked in BananaOS's own Game Boy Advance list start in GBA Duo when it has "
 	                         "second-screen support for them. Restart BananaOS after switching this."): rowKind[i] == ROW_ES
-	                       ? N_("Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation. Pick it for one game "
+	                       ? N_("Adds GBA Duo to the emulators for Game Boy Advance games in EmulationStation. Pick it for one game "
 	                         "(its Advanced Game Options > Emulator) or for all of them (the system's advanced settings). "
 	                         "The other emulators keep working as before."): rowKind[i] == ROW_RESET || rowKind[i] == ROW_DELCFG ? NULL
 	                   : rowKind[i] == ROW_STATES ? statesText
@@ -3729,7 +3729,7 @@ static void draw_updates(int scr, int sel) {
 	ui_dim(scr, 200);
 	ui_fill_round(scr, g.panel, C_HEADER, px * 4);
 	ui_label(scr, g.panel.x + g.panel.w / 2, g.panel.y + px * 12, px * 6,
-	         u.state == UPD_AVAILABLE ? "A new version of GBA DS" : "Updates", C_TEXT);
+	         u.state == UPD_AVAILABLE ? "A new version of GBA Duo" : "Updates", C_TEXT);
 	for (int i = 0; i < nb; ++i) {
 		SDL_Rect b = g.btn[i];
 		const char* label = ids[i] == UB_CHECK  ? N_("Check now"): ids[i] == UB_AUTO   ? (u.autoOn ? N_("Automatic checks: On"): N_("Automatic checks: Off"))
@@ -3745,11 +3745,11 @@ static void draw_updates(int scr, int sel) {
 	switch (u.state) {
 	case UPD_AVAILABLE:
 #ifdef __ANDROID__
-		snprintf(line, sizeof(line), tr("GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and install "
+		snprintf(line, sizeof(line), tr("GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and install "
 		         "it: Android asks you to confirm. Your games, saves, states and settings are kept."), u.version,
 		         GBADS_VERSION, u.size / 1048576.0);
 #else
-		snprintf(line, sizeof(line), tr("GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and restart "
+		snprintf(line, sizeof(line), tr("GBA Duo v%s is out (this is v%s). Update now to download it (%.1f MB) and restart "
 		         "into it; your games, saves, states and settings are kept."), u.version, GBADS_VERSION, u.size / 1048576.0);
 #endif
 		y = draw_wrapped(scr, tx, y, tw, px, line, C_TEXT) + px * 2;
@@ -3771,8 +3771,8 @@ static void draw_updates(int scr, int sel) {
 		if (u.state == UPD_DONE) {
 			/* Android's installer is asking; it closes GBA DS while it installs */
 			snprintf(line, sizeof(line),
-			         tr("Confirm the update to v%s in Android's installer. Android closes GBA DS while it installs; open it "
-			         "again afterwards. If Android asks first, allow GBA DS to install apps."), u.version);
+			         tr("Confirm the update to v%s in Android's installer. Android closes GBA Duo while it installs; open it "
+			         "again afterwards. If Android asks first, allow GBA Duo to install apps."), u.version);
 			draw_wrapped(scr, tx, y, tw, px, line, C_TEXT);
 			break;
 		}
@@ -3792,7 +3792,7 @@ static void draw_updates(int scr, int sel) {
 		break;
 	}
 	default: {
-		snprintf(line, sizeof(line), tr("This is GBA DS v%s."), GBADS_VERSION);
+		snprintf(line, sizeof(line), tr("This is GBA Duo v%s."), GBADS_VERSION);
 		if (u.state == UPD_CHECKING) snprintf(line + strlen(line), sizeof(line) - strlen(line), tr(" Checking for a new version..."));
 		else if (u.state == UPD_LATEST) snprintf(line + strlen(line), sizeof(line) - strlen(line), tr(" It's the newest version."));
 		y = draw_wrapped(scr, tx, y, tw, px, line, C_TEXT);
@@ -3805,7 +3805,7 @@ static void draw_updates(int scr, int sel) {
 			y = draw_wrapped(scr, tx, y + px * 3, tw, px, line, C_DIM);
 		}
 		draw_wrapped(scr, tx, y + px * 3, tw, px,
-		             "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks "
+		             "With automatic checks on, GBA Duo looks for a new version once a day when the game list opens, and asks "
 		             "before downloading anything. Updates come from the releases on github.com/Krystovirus/gba-duo.",
 		             C_DIM);
 	}
@@ -4023,11 +4023,11 @@ static void la_draw_top(int scr) {
 	int blockH = la_words(scr, 0, px * 9, maxW, false) + px * 8 + px * (en ? 14 : 36);
 	int y0 = px * 30 + (r.h - px * 16 - px * 30 - blockH) / 2;
 	int y = la_words(scr, y0, px * 9, maxW, true) + px * 8;
-	la_line(scr, TF_BOLD, r.w / 2, y, px * 6, r.w - px * 16, N_("Choose the language for GBA DS's menus."), C_TEXT, false);
+	la_line(scr, TF_BOLD, r.w / 2, y, px * 6, r.w - px * 16, N_("Choose the language for GBA Duo's menus."), C_TEXT, false);
 	la_line(scr, TF_BODY, r.w / 2, y + px * 11, px * 4, r.w - px * 16, N_("You can change it later in Settings > System."), C_DIM, false);
 	if (!en) {
 		/* and in English, which most players read some of */
-		la_line(scr, TF_BODY, r.w / 2, y + px * 25, px * 4, r.w - px * 16, "Choose the language for GBA DS's menus.", (SDL_Color) { 120, 117, 142, 255 }, true);
+		la_line(scr, TF_BODY, r.w / 2, y + px * 25, px * 4, r.w - px * 16, "Choose the language for GBA Duo's menus.", (SDL_Color) { 120, 117, 142, 255 }, true);
 		la_line(scr, TF_BODY, r.w / 2, y + px * 33, px * 4, r.w - px * 16, "You can change it later in Settings > System.", (SDL_Color) { 96, 94, 116, 255 }, true);
 	}
 	/* the buttons: A picks, START keeps it */
@@ -4237,8 +4237,8 @@ static void gammaos_note(Config* cfg) { /* HW-5 */
 			ui_fill(scr, (SDL_Rect) { 0, 0, r.w, r.h }, C_BG);
 			ui_label(scr, r.w / 2, r.h / 2 - px * 34, px * 6, tr("Turn on Dual-Stack Display"), C_TEXT);
 			ui_font_wrap(scr, TF_BODY, (r.w - w) / 2, r.h / 2 - px * 20, w, (int) (px * 4),
-			             tr("GammaOS shows its Control Center on the second screen unless Dual-Stack Display is on for GBA DS. "
-			                "Turn it on for GBA DS in GammaOS, then start GBA DS again to use both screens."), C_DIM);
+			             tr("GammaOS shows its Control Center on the second screen unless Dual-Stack Display is on for GBA Duo. "
+			                "Turn it on for GBA Duo in GammaOS, then start GBA Duo again to use both screens."), C_DIM);
 			ui_label(scr, r.w / 2, r.h / 2 + px * 30, px * 4, tr("A: OK"), C_TEXT);
 		}
 		ui_present();

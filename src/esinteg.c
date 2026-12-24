@@ -168,7 +168,7 @@ bool es_present(const Config* cfg) {
 static bool install(const Config* cfg, char* msg, size_t msgSize) {
 	char dir[600];
 	if (!app_dir(dir, sizeof(dir))) {
-		snprintf(msg, msgSize, tr("Can't find the GBA DS folder."));
+		snprintf(msg, msgSize, tr("Can't find the GBA Duo folder."));
 		return false;
 	}
 	char src[700];
@@ -328,7 +328,7 @@ static bool gba_run_line(const char* t, const char** start, const char** end) {
 static bool banana_on(char* msg, size_t msgSize) {
 	char dir[600];
 	if (!app_dir(dir, sizeof(dir))) {
-		snprintf(msg, msgSize, tr("Couldn't find GBA DS's folder."));
+		snprintf(msg, msgSize, tr("Couldn't find GBA Duo's folder."));
 		return false;
 	}
 	bool copy = access(BANANA_USER, F_OK) != 0;

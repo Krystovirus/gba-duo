@@ -591,14 +591,14 @@ static void android_poll(void) {
 	}
 	if (st == -3) {
 		error_text(true,
-		         N_("Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). "
-		         "Uninstall GBA DS, then install the new version from github.com/Krystovirus/gba-duo/releases. Your files in "
-		         "the GBA DS folder are kept."), U.info.version);
+		         N_("Android won't install v%s over this copy of GBA Duo: it was signed with another key (a test build?). "
+		         "Uninstall GBA Duo, then install the new version from github.com/Krystovirus/gba-duo/releases. Your files in "
+		         "the GBA Duo folder are kept."), U.info.version);
 	} else if (st == -5) {
 		error_text(true,
-		         N_("Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and "
-		         "Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from "
-		         "github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are kept)."), U.info.version,
+		         N_("Android won't install v%s over this copy of GBA Duo: this copy is a test build made after it, and "
+		         "Android doesn't go back to an earlier build. Keep this one, or uninstall GBA Duo and install v%s from "
+		         "github.com/Krystovirus/gba-duo/releases (your files in the GBA Duo folder are kept)."), U.info.version,
 		         U.info.version);
 	} else if (st == -4) {
 		error_text(true, N_("There isn't enough storage free to install the update."));

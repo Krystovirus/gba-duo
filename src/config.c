@@ -702,16 +702,16 @@ static const Setting settingsTable[] = {
 	{ "lcd_ghosting", "LCD ghosting", SF_BOOL, OFFB(ghosting), ARR(chOnOff), 0, 0, 0, NULL, "Moving things leave a short trail, as on a GBA." },
 	{ "smooth", "Scaling filter", SF_INT, OFFB(filter), ARR(chFilter), 0, 0, 0, NULL, "How the game's pixels are enlarged: sharp, blurry, or redrawn with rounded edges by an upscaling filter. An upscaling filter turns every shader off." },
 
-	{ "one_screen", "Layout", SF_BOOL, OFFB(oneScreen), ARR(chOneScreen), 0, 0, 0, NULL, "One screen: GBA DS uses only one screen, as on a device that has one. Counts from the next start of GBA DS." },
+	{ "one_screen", "Layout", SF_BOOL, OFFB(oneScreen), ARR(chOneScreen), 0, 0, 0, NULL, "One screen: GBA Duo uses only one screen, as on a device that has one. Counts from the next start of GBA Duo." },
 	{ "swap", "Screens", SF_BOOL, OFFB(swap), ARR(chSwap), 0, 0, 0, NULL, "Which screen the game is on." },
 	{ "screen_match", "Screen shapes", SF_STR, OFFB(screenMatch), ARR(chMatch), 0, 0, 0, NULL, "Only when your two screens differ in shape. Experimental." },
 	{ "screen_placement", "Screen placement", SF_STR, OFFB(screenPlace), ARR(chPlace), 0, 0, 0, NULL, "Pictures in the middle of their screens, or close together." },
 	{ "single_layout", "One display", SF_STR, OFFB(singleLayout), ARR(chSingleLayout), 0, 0, 0, NULL, "With one display: the game alone (flip to the second screen), or both screens on it." },
 	{ "single_size", "Second screen size", SF_STR, OFFB(singleSize), ARR(chSingleSize), 0, 0, 0, NULL, "With both screens on one display: how much of it the second screen gets." },
 	{ "pad_cover", "Controller over the screen", SF_STR, OFFB(padCover), ARR(chPadCover), 0, 0, 0, NULL, "A controller that folds over the bottom of a phone held upright, such as the 8BitDo FlipPad: the screens move up above it. Automatic: while one is plugged in." },
-	{ "overlays", "Overlays", SF_INT, OFFB(overlayMode), ARR(chOverlays), 0, 0, 0, NULL, "GBA DS's bezel, or your own PNGs, round the picture." },
+	{ "overlays", "Overlays", SF_INT, OFFB(overlayMode), ARR(chOverlays), 0, 0, 0, NULL, "GBA Duo's bezel, or your own PNGs, round the picture." },
 	{ "overlay_screens", "Overlays on", SF_INT, OFFB(overlays), ARR(chOvlScreens), 0, 0, 0, NULL, "Which screens have them." },
-	{ "bezel_logo", "Bezel logo", SF_BOOL, OFFB(bezelLogo), ARR(chOnOff), 0, 0, 0, NULL, "The GBA DS logo in the generated bezel." },
+	{ "bezel_logo", "Bezel logo", SF_BOOL, OFFB(bezelLogo), ARR(chOnOff), 0, 0, 0, NULL, "The GBA Duo logo in the generated bezel." },
 	{ "show_fps", "Show FPS", SF_BOOL, OFFB(showFps), ARR(chOnOff), 0, 0, 0, NULL, "Frames a second above the game, all the time." },
 
 	{ "theme", "Light/dark mode", SF_BOOL, OFFB(lightTheme), ARR(chTheme), 0, 0, 0, NULL, "The menus' buttons: dark grey, or light grey like the web player's." },
@@ -762,7 +762,7 @@ static const Setting settingsTable[] = {
 	{ "toggle", "Contextual toggle", SF_BOOL, OFFB(toggle), ARR(chOnOff), 0, 0, 0, NULL, "Turn the second screen's pages or view by hand: HOME + A, or its button." },
 	{ "auto_rotate", "Auto-rotate", SF_BOOL, OFFB(autoRotate), ARR(chOnOff), 0, 0, 0, NULL, "Timed pages keep turning by themselves. Off: a page stays until you press." },
 	{ "toggle_button", "Toggle button", SF_STR, OFFB(toggleButton), ARR(chToggleBtn), 0, 0, 0, NULL, "Where it sits on the second screen, in games with something to turn." },
-	{ "pinball_live", "Pinball two-screen view", SF_BOOL, OFFB(tallLive), ARR(chOnOff), 0, 0, 0, NULL, "Off for slower devices: the table on one screen. Close and restart GBA DS to apply." },
+	{ "pinball_live", "Pinball two-screen view", SF_BOOL, OFFB(tallLive), ARR(chOnOff), 0, 0, 0, NULL, "Off for slower devices: the table on one screen. Close and restart GBA Duo to apply." },
 };
 
 const Setting* config_setting(const char* key) {

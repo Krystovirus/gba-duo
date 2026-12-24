@@ -1191,6 +1191,12 @@ static void layout_screens(void) {
 	if (!strcmp(lay, "auto") || !strcmp(lay, "dual")) {
 		if (gap > 0) lay = h > w ? "span-v" : "span-h";
 		else lay = w >= h * 18 / 10 ? "span-h" : h >= w * 12 / 10 ? "span-v" : "single";
+#ifdef __ANDROID__
+		/* GBA Duo: one Android display with no hinge is one screen (a phone, landscape or upright):
+		 * the game on all of it, not cut in two by its shape (the owner's choice, Dec 24, 2026; layout = dual in gba-ds.cfg
+		 * still cuts it) */
+		if (gap == 0 && !strcmp(cfg->layout, "auto")) lay = "single";
+#endif
 	}
 	/* HW-14: a small display cut in two by itself (Android, no hinge; the CAT
 	 * S22 Flip's 480x640): each half too small for the game list (GEN-19's
@@ -1226,7 +1232,8 @@ static void layout_screens(void) {
 		const char* sl = cfg->singleLayout;
 		/* HW-14: a small display's Game only (the default) is automatic: both screens,
 		 * but the whole display for a game with nothing but its logo for the second */
-		if (smallSplit && !strcmp(sl, "off") && !(face == UI_FACE_GAME && gameAlone)) sl = "auto";
+		/* (GBA Duo: Game only stays the game alone on any display, a phone's too: the owner's choice, Dec 24, 2026) */
+		(void) smallSplit;
 		bool together = strcmp(sl, "off") != 0 && strcmp(sl, "single") != 0 && face != UI_FACE_MENU;
 		if (together) {
 			bool side = !strcmp(sl, "side") || (!strcmp(sl, "auto") && w >= h);
@@ -2048,7 +2055,7 @@ const char* ui_filter_note(int filter, bool* grey) {
 	int fit = ui_filter_fit(filter);
 	*grey = fit == UPSCALE_TOO_HEAVY || fit == UPSCALE_NO_GL;
 	if (fit == UPSCALE_TOO_HEAVY) return N_("Too heavy for this device's graphics chip: drawn as Sharp here. Kept for a device that can run it.");
-	if (fit == UPSCALE_NO_GL) return N_("Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp.");
+	if (fit == UPSCALE_NO_GL) return N_("Needs OpenGL ES, which GBA Duo isn't drawing with here: drawn as Sharp.");
 	if (fit == UPSCALE_UNTRIED) return N_("Heavy: not yet tried on this device's graphics chip, so it may not run at full speed.");
 	return NULL;
 }

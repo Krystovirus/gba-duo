@@ -272,12 +272,12 @@ public class GbaDsActivity extends SDLActivity {
             String l = r.readLine();
             if (l != null) {
                 l = l.trim();
-                if (l.equals("portrait") || l.equals("landscape")) return l;
+                if (l.equals("portrait") || l.equals("auto")) return l;
             }
         } catch (java.io.IOException e) {
-            /* none: auto */
+            /* none: landscape (GBA Duo's default) */
         }
-        return "auto";
+        return "landscape";
     }
 
     /** Called by the native side when Settings > Rotation changes (the file is written already). */
