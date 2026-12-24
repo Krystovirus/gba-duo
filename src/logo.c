@@ -236,6 +236,111 @@ void logo_fresh_forget(const char* path) {
 
 /* want: the ROM's CRC32 as played must be this known mod's, or (0) not a known
  * mod's (GEN-20); NULL: any ROM */
+/* GBA Duo: a Game Boy game's picture for the idle second screen and the game list: its title
+ * screen, the game's own picture (Philosophy, principle 4). Found by running it from the start
+ * with no keys for up to half a minute: the still frame with the most drawn on it (its colours
+ * and the pixels off its commonest colour), a frame that stays the same for a sixth of a second.
+ * A game's publisher screens are plainer than its title, so the title wins. */
+/* (games whose title screen never stands still, or whose intro is stiller than it: START pressed
+ * once at `pressAt` skips the intro, and the picture is taken `grabAfter` frames later) */
+static const struct { const char* code; int pressAt, grabAfter; } gbTitleHints[] = {
+	{ "cqpk", 300, 100 }, /* Pokemon Crystal: Suicune runs across it */
+};
+
+static bool gb_title(const char* romPath, const char* gameCode, const char* outPng) {
+	enum { W = 160, H = 144, X0 = 40, Y0 = 8, STEP = 10, FRAMES = 2700, HOLD = 6 /* steps: a second */ };
+	Emu e;
+	if (!emu_open(&e, romPath, NULL, false)) {
+		openFailed = true;
+		return false;
+	}
+	uint32_t* prev = malloc((size_t) W * H * 4 * HOLD); /* (the last HOLD pictures, a ring) */
+	uint32_t* best = malloc(W * H * 4);
+	uint32_t* cur = malloc(W * H * 4);
+	if (!prev || !best || !cur) {
+		free(prev), free(best), free(cur);
+		emu_close(&e);
+		return false;
+	}
+	long bestScore = -1;
+	int have = 0;
+	for (size_t k = 0; k < sizeof(gbTitleHints) / sizeof(gbTitleHints[0]); ++k) {
+		if (strncmp(gbTitleHints[k].code, gameCode, 4)) continue;
+		for (int f = 0; f < gbTitleHints[k].pressAt && !stopped(); ++f) job_frame(&e, 0);
+		for (int f = 0; f < 4; ++f) job_frame(&e, K_START);
+		for (int f = 0; f < gbTitleHints[k].grabAfter && !stopped(); ++f) job_frame(&e, 0);
+		const uint32_t* fb = emu_fb(&e);
+		for (int y = 0; y < H; ++y) memcpy(best + y * W, fb + (Y0 + y) * GBA_W + X0, W * 4);
+		bestScore = W * H; /* (taken: no search) */
+		have = -1;
+	}
+	for (int f = 0; f < FRAMES && have >= 0 && !stopped(); ++f) {
+		job_frame(&e, 0);
+		if (f % STEP) continue;
+		const uint32_t* fb = emu_fb(&e);
+		for (int y = 0; y < H; ++y) memcpy(cur + y * W, fb + (Y0 + y) * GBA_W + X0, W * 4);
+		if (have >= HOLD) {
+			/* still for a second: like each of the last HOLD pictures (a blinking "Press start" allowed) */
+			bool still = true;
+			for (int k = 0; k < HOLD && still; ++k) {
+				const uint32_t* o = prev + (size_t) k * W * H;
+				int diff = 0;
+				for (int i = 0; i < W * H; ++i) diff += (cur[i] & 0xFFFFFF) != (o[i] & 0xFFFFFF);
+				still = diff < W * H / 30;
+			}
+			if (still) {
+				/* (still: score it) the colours, and the pixels off the commonest one */
+				uint32_t cols[64];
+				int counts[64], nc = 0;
+				for (int i = 0; i < W * H; ++i) {
+					uint32_t c = cur[i] & 0xFFFFFF;
+					int k = 0;
+					while (k < nc && cols[k] != c) ++k;
+					if (k == nc) {
+						if (nc == 64) continue;
+						cols[nc] = c, counts[nc++] = 0;
+					}
+					++counts[k];
+				}
+				int most = 0;
+				for (int k = 0; k < nc; ++k) if (counts[k] > most) most = counts[k];
+				long score = (long) (W * H - most) + (long) nc * 300;
+				if (nc >= 3 && score > bestScore) bestScore = score, memcpy(best, cur, W * H * 4);
+			}
+		}
+		memcpy(prev + (size_t) (have % HOLD) * W * H, cur, W * H * 4);
+		++have;
+	}
+	emu_close(&e);
+	free(prev), free(cur);
+	bool ok = false;
+	if (bestScore > W * H / 20 && !stopped()) {
+		uint8_t* rgba = malloc(W * H * 4);
+		if (rgba) {
+			for (int i = 0; i < W * H; ++i) {
+				uint32_t c = best[i];
+				/* (emu_fb is 0xAABBGGRR in memory as R, G, B, A bytes) */
+				memcpy(rgba + i * 4, &c, 4);
+				rgba[i * 4 + 3] = 255;
+			}
+			char tmp[1100];
+#ifdef __wasi__
+			snprintf(tmp, sizeof(tmp), "%s.%lx.tmp", outPng, (unsigned long) (uintptr_t) &cancelAll);
+#else
+			snprintf(tmp, sizeof(tmp), "%s.%ld-%lx.tmp", outPng, (long) getpid(), (unsigned long) (uintptr_t) &cancelAll);
+#endif
+			ok = stbi_write_png(tmp, W, H, 4, rgba, W * 4) && rename(tmp, outPng) == 0;
+			if (!ok) unlink(tmp);
+			if (ok) fresh_put(romPath, outPng, rgba, W, H);
+			else free(rgba);
+		}
+	}
+	free(best);
+	fprintf(stderr, "logo: %s title screen %s\n", gameCode, ok ? outPng : "not found");
+	if (!stopped()) failed_mark(outPng, !ok);
+	return ok;
+}
+
 static bool extract(const char* romPath, const char* gameCode, const char* outPng, const uint32_t* want) {
 	/* The game's own profile, not the one being played's (issue #123): profile_find
 	 * gives the profile profile_set_rom rewrites each time a game starts (a romhack's
@@ -245,7 +350,8 @@ static bool extract(const char* romPath, const char* gameCode, const char* outPn
 	 * never the LogoSpec, and a romhack's own logo is in logoFor, picked below by
 	 * this job's own ROM's CRC32. */
 	const MapProfile* p = profile_find_stable(gameCode);
-	if (!p || profile_code_is_gb(gameCode)) return false; /* (a Game Boy game has no logo yet: GB-3) */
+	if (profile_code_is_gb(gameCode)) return gb_title(romPath, gameCode, outPng); /* (GBA Duo: its title screen; GB-3) */
+	if (!p) return false;
 	Emu e;
 	/* a game whose logos are per ROM file: the file's own logo, whatever
 	 * patch is beside it or switched on (a patched game shows its base's) */
@@ -883,7 +989,7 @@ void logo_request(const char* romPath, const char* gameCode, uint32_t crc, const
 	}
 #endif
 	const MapProfile* p = profile_find_stable(gameCode); /* (as extract's) */
-	if (!p || (!p->logo.wait && !p->logo.steps[0].frames) || profile_code_is_gb(gameCode)) return;
+	if (!profile_code_is_gb(gameCode) && (!p || (!p->logo.wait && !p->logo.steps[0].frames))) return; /* (GBA Duo: any Game Boy game, its title screen) */
 	enqueue(romPath, gameCode, crc, outPng);
 }
 

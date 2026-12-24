@@ -1294,7 +1294,11 @@ uint32_t second_idle_back(void) {
 
 int second_idle_picture(uint32_t** px, int* w, int* h, int* sub) {
 	*px = NULL;
-	if (emu_is_gb(sec.emu)) {
+	LogoPic gbt;
+	int gbs = 1;
+	bool gbTitle = emu_is_gb(sec.emu) && sec.hooks.logoLoad && sec.hooks.logoLoad(&gbt, &gbs); /* (GBA Duo: its title screen, as a logo) */
+	if (gbTitle) sec.hooks.logoFree(&gbt);
+	if (emu_is_gb(sec.emu) && !gbTitle) {
 		uint32_t* grey = malloc((size_t) GBA_W * GBA_H * 4);
 		*sub = 1;
 		if (!grey) return IDLE_NOPIC;
