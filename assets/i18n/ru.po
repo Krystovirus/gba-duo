@@ -3448,14 +3448,6 @@ msgstr "Выход из RetroAchievements выполнен."
 msgid "Signing in as %s..."
 msgstr "Вход как %s..."
 
-#: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
-msgid "Single screen only"
-msgstr "Только один экран"
-
-#: src/library.c:1549 src/library.c:1663
-msgid "Single screen only: plays normally"
-msgstr "Только один экран: играется как обычно"
-
 #: src/game.c:2107
 msgid "Skip"
 msgstr "Пропустить"
@@ -4440,3 +4432,13 @@ msgstr "Широкий экран"
 #: src/library.c:1549 src/library.c:1663
 msgid "Second screen: the game's title screen"
 msgstr "Второй экран: титульный экран игры"
+
+#: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
+msgid "Title screen only"
+msgstr "Только титул"
+
+#~ msgid "Single screen only"
+#~ msgstr "Только один экран"
+
+#~ msgid "Single screen only: plays normally"
+#~ msgstr "Только один экран: играется как обычно"

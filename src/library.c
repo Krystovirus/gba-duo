@@ -1546,7 +1546,7 @@ static void draw_preview_compact(Config* cfg, int scr, int sel) {
 		const MapProfile* prof = profile_find(g->code);
 		if (prof && prof->title) draw_title_right(scr, (SDL_Rect) { r.w - m - maxW, m, maxW, gameH }, prof->title, TF_BODY, px * 5, C_TEXT, 0);
 	}
-	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, profile_code_is_gb(g->code) ? N_("Second screen: the game's title screen") : "Single screen only: plays normally", C_DIM, 1); /* (GBA Duo: GB-3) */
+	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, N_("Second screen: the game's title screen"), C_DIM, 1); /* (GBA Duo: GB-3) */
 	/* the line between the logos and the hints: the save state on the left (in place of its
 	 * picture), a romhack / modified ROM note on the right */
 	int ly = (m + gameH + gy) / 2 + px;
@@ -1660,7 +1660,7 @@ static void draw_preview(Config* cfg, int scr, int sel) {
 	}
 	/* (a game with no profile has no logo either: the note goes where a
 	 * game's logo would, at the top right, beside ours) */
-	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, profile_code_is_gb(g->code) ? N_("Second screen: the game's title screen") : "Single screen only: plays normally", C_DIM, 1); /* (GBA Duo: GB-3) */
+	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, N_("Second screen: the game's title screen"), C_DIM, 1); /* (GBA Duo: GB-3) */
 	/* a romhack, or a modified ROM, under the game's logo (GEN-8), patched
 	 * by a patch file beside it or not (GEN-9) */
 	char line[400];
@@ -2110,7 +2110,7 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 		ui_key(scr, t, px * 3, on ? KEY_SEL : KEY_PLAIN);
 		draw_star_mark(scr, &t, games[i].fav);
 		if (listMode) {
-			/* name on the left; region flag and "Single screen only" on the right */
+			/* name on the left; region flag and "Title screen only" on the right (GBA Duo: a game with no profile has its title screen on the second screen) */
 			int right = t.x + t.w - px * 14;
 			if (games[i].flag >= 0) {
 				int fh = px * 7;
@@ -2119,10 +2119,10 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 				right -= fw + px * 4;
 			}
 			if (!games[i].supported && cfg->showAll && libTab == TAB_GBA) {
-				int tagW = ui_label_width(scr, px * 4, "Single screen only") + px * 6;
+				int tagW = ui_label_width(scr, px * 4, N_("Title screen only")) + px * 6;
 				SDL_Rect tg = { right - tagW, t.y + (t.h - px * 11) / 2, tagW, px * 11 };
 				ui_fill_round(scr, tg, C_TAG, px * 2);
-				ui_label(scr, tg.x + tg.w / 2, tg.y + tg.h / 2, px * 4, "Single screen only", C_TEXT);
+				ui_label(scr, tg.x + tg.w / 2, tg.y + tg.h / 2, px * 4, N_("Title screen only"), C_TEXT);
 				right -= tagW + px * 4;
 			}
 			char line[300];
@@ -2166,10 +2166,10 @@ static void draw_list(Config* cfg, int scr, int sel, int scroll) {
 			draw_brand(scr, games[i].flag, t.x + t.w - fw - px * 3, t.y + t.h - fh - px * 3, fh);
 		}
 		if (!games[i].supported && cfg->showAll && libTab == TAB_GBA) {
-			int tagW = ui_label_width(scr, px * 4, "Single screen only") + px * 6;
+			int tagW = ui_label_width(scr, px * 4, N_("Title screen only")) + px * 6;
 			SDL_Rect tg = { t.x + t.w - tagW - px * 3, t.y + px * 3, tagW, px * 11 };
 			ui_fill_round(scr, tg, C_TAG, px * 2);
-			ui_label(scr, tg.x + tg.w / 2, tg.y + tg.h / 2, px * 4, "Single screen only", C_TEXT);
+			ui_label(scr, tg.x + tg.w / 2, tg.y + tg.h / 2, px * 4, N_("Title screen only"), C_TEXT);
 		}
 	}
 	draw_sort_bar(scr, &g, scroll);

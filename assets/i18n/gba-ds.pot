@@ -3127,14 +3127,6 @@ msgstr ""
 msgid "Signing in as %s..."
 msgstr ""
 
-#: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
-msgid "Single screen only"
-msgstr ""
-
-#: src/library.c:1549 src/library.c:1663
-msgid "Single screen only: plays normally"
-msgstr ""
-
 #: src/game.c:2107
 msgid "Skip"
 msgstr ""
@@ -3600,6 +3592,10 @@ msgstr ""
 
 #: src/config.c:758
 msgid "Timed pages keep turning by themselves. Off: a page stays until you press."
+msgstr ""
+
+#: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
+msgid "Title screen only"
 msgstr ""
 
 #: src/game.c:1570

@@ -5836,7 +5836,7 @@ static void draw_game(void) {
 			if (nScreens == 2 && !mapOn && s != game_screen()) {
 				/* no map: the other screen black, in its bezel if it has one (a Game Boy game's:
 				 * idle grey, the same as a logo's, with no logo: GB-3) */
-				if (emu_is_gb(&emu) && (logoCanvasTex[0] || logoCanvasTex[1]))
+				if ((emu_is_gb(&emu) || !profile_find(emu.gameCode)) && (logoCanvasTex[0] || logoCanvasTex[1])) /* (GBA Duo: a GBA game with no profile, its title screen) */
 					ui_image_pixels(s, logoCanvasTex, GBA_W, GBA_H, cfg->mapScale, SHADER_ON | UI_PIX_UPSCALE);
 				if (overlay_on(s)) draw_overlay(s, 1);
 				continue;
