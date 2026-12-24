@@ -18475,6 +18475,24 @@ static const MapProfile profiles[] = {
 			.keep = { { 0xC101, 1 }, { 0xC103, 1 } },  /* (the room drawn, and up: the copy's own) */
 		},
 	},
+	/* GBA Duo: The Legend of Zelda: Link's Awakening DX (docs/games/zelda-links-awakening-dx.md). The
+	 * map SELECT opens (wGameplayType 0xDB95: 0x0B playing, 0x07 the map), captured on the hidden
+	 * copy whenever the screen (hMapRoom 0xFFF6) or indoors / outdoors (0xDBA5) changes. The whole
+	 * GBA frame, the Game Boy picture in its middle at its own size (GEN-5). Indoors, where SELECT
+	 * opens nothing, the last map stays. */
+	{
+		.codes = { "cgvk" },
+		.gbId = { 0x1da6c2f0 },
+		.title = "The Legend of Zelda: Link's Awakening DX",
+		.open = { { K_SELECT, 10 } },
+		.settleMax = 150, .openWithin = 60, .stableFrames = 4, .maxDiff = 120,
+		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
+		/* the map fades in from white: wait for it to be drawn */
+		.bgColor = 0xFFFFFF, .tolerance = 24, .minForeground = 6000,
+		.live = { { 0xDB95, 0xFF, 0x0B, 1 } },
+		.mem = { { 0xDB95, 0xFF, 0x07, 1 } },
+		.room = { { 0xFFF6, 0xFF, 0, 1 }, { 0xDBA5, 0xFF, 0, 1 } },
+	},
 	/* PRELIMINARY (pokemon-preliminary): see docs/pokemon-ideas.md. One entry per engine (the USA and Europe releases) */
 #define PK_PROFILE(ENGINE_LOGO, TITLE, ...) \
 	{ \

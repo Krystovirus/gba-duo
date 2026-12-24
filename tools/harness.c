@@ -241,6 +241,13 @@ int main(int argc, char** argv) {
 			char path[512];
 			snprintf(path, sizeof(path), "%s/%s.ram", outdir, a1);
 			FILE* f = fopen(path, "wb");
+			if (emu_is_gb(&emu)) {
+				/* (a Game Boy game: 0xC000-0xDFFF as switched in, then 0xFF80-0xFFFF) */
+				for (uint32_t i = 0xC000; i < 0xE000; ++i) fputc(emu_read8(&emu, i), f);
+				for (uint32_t i = 0xFF80; i < 0x10000; ++i) fputc(emu_read8(&emu, i), f);
+				fclose(f);
+				continue;
+			}
 			for (uint32_t i = 0; i < 0x40000; ++i) fputc(emu_read8(&emu, 0x02000000 + i), f);
 			for (uint32_t i = 0; i < 0x8000; ++i) fputc(emu_read8(&emu, 0x03000000 + i), f);
 			fclose(f);
