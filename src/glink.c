@@ -1,4 +1,9 @@
 /* GBA Duo: a link cable between two GBA Duos over the network (glink.h, docs/GBA-LINK.md). */
+/* (mGBA is built for release, NDEBUG: its cable's structures leave out their debugging fields
+ * then, so this file must see them the same way) */
+#ifndef NDEBUG
+#define NDEBUG
+#endif
 #if !defined(__wasi__) && !defined(__3DS__) && !defined(GBADS_ARMGBA) /* (armGBA, the 3DS's core: no mGBA, no link) */
 /* (mGBA's first: emu.h has its own GBA_H, the screen's height, which would hide gba.h) */
 #include <mgba/core/core.h>
@@ -8,6 +13,10 @@
 #include <mgba/internal/gba/io.h>
 #include <mgba/internal/gba/sio.h>
 #include <mgba/internal/gba/sio/lockstep.h>
+#include <mgba/internal/gb/gb.h>
+#include <mgba/internal/gb/io.h>
+#include <mgba/internal/gb/sio.h>
+#include <mgba/internal/gb/sio/lockstep.h>
 #undef GBA_H
 #endif
 #include "glink.h"
@@ -42,7 +51,7 @@
 
 uint32_t doCrc32(const void* buf, size_t size); /* (libmgba's) */
 
-#define PROTO 1
+#define PROTO 2
 #define MAGIC 0x314C4447u     /* "GDL1" */
 #define PEER_TTL 6.0          /* a device not heard from for this long is gone from the list */
 #define ANNOUNCE_EVERY 1.5
@@ -63,7 +72,7 @@ typedef struct {
 } Found;
 
 typedef struct {
-	uint32_t magic, proto, id;
+	uint32_t magic, proto, id, platform;
 	char version[24], name[48], game[64], code[4];
 } Hello;
 
@@ -75,6 +84,7 @@ static struct {
 	bool running, quit;
 	uint32_t myId;
 	char myName[48], myGame[64], myCode[5];
+	int myPlatform;
 	Found found[GLINK_MAX_PEERS];
 	int nFound;
 	int sock;      /* the cable (-1: none) */
@@ -119,6 +129,7 @@ static struct {
 	User user[2];
 	struct GBASIODriver* before; /* the driver this device's game had (the Game Boy Player's, or none) */
 	bool linked, snap, sent;
+	bool gb;             /* Game Boy games: mGBA's Game Boy cable (GBSIOLockstep) instead of the GBA's */
 	uint32_t frame[2];   /* frames run by each player since the cable went in */
 	bool started[2];     /* this frame's buttons given */
 	bool begun;          /* this device's frame under way (its buttons sent) */
@@ -298,7 +309,7 @@ static void tune(int s) {
 static Hello my_hello(void) {
 	Hello h;
 	memset(&h, 0, sizeof(h));
-	h.magic = MAGIC, h.proto = PROTO, h.id = N.myId;
+	h.magic = MAGIC, h.proto = PROTO, h.id = N.myId, h.platform = (uint32_t) N.myPlatform;
 	snprintf(h.version, sizeof(h.version), "%s", GBADS_VERSION);
 	snprintf(h.name, sizeof(h.name), "%s", N.myName);
 	snprintf(h.game, sizeof(h.game), "%s", N.myGame);
@@ -363,6 +374,10 @@ static void end_link(const char* why, bool failed) {
 static bool hello_ok(const Hello* h, char* err, size_t errLen) {
 	if (h->magic != MAGIC || h->proto != PROTO) {
 		snprintf(err, errLen, "%s", tr("The other device has another version of GBA Duo"));
+		return false;
+	}
+	if ((int) h->platform != N.myPlatform) {
+		snprintf(err, errLen, "%s", tr("One device is playing a GBA game, the other a Game Boy one: they can't link"));
 		return false;
 	}
 	if (strncmp(h->version, GBADS_VERSION, sizeof(h->version))) {
@@ -639,7 +654,7 @@ static void* net_thread(void* arg) {
 }
 
 void glink_start(Emu* e, const char* rom, const char* stateDir, const char* title) {
-	if (!e->core || emu_is_gb(e)) return;
+	if (!e->core) return;
 	G.a = e;
 	snprintf(G.rom, sizeof(G.rom), "%s", rom);
 	snprintf(G.dir, sizeof(G.dir), "%s/link", stateDir);
@@ -651,6 +666,7 @@ void glink_start(Emu* e, const char* rom, const char* stateDir, const char* titl
 		device_name(N.myName, sizeof(N.myName));
 		snprintf(N.myGame, sizeof(N.myGame), "%s", title);
 		memcpy(N.myCode, e->gameCode, 4);
+		N.myPlatform = e->platform;
 		N.myCode[4] = 0;
 		N.quit = false;
 		N.nFound = 0;
@@ -714,6 +730,89 @@ static int user_id(struct mLockstepUser* u) {
 	return ((User*) u)->id;
 }
 
+/* ---- the Game Boy cable: mGBA's older one, which leaves to the frontend who sleeps and how many
+ * cycles the second Game Boy may run (as mGBA's own MultiplayerController does, per Game Boy) */
+typedef struct {
+	struct GBSIOLockstepNode node; /* (first: the node's pointer is the player's) */
+	int awake;
+	unsigned waitMask;
+	int32_t posted;
+} GbPlayer;
+static struct GBSIOLockstep gbl;
+static GbPlayer gbp[2];
+static struct GBSIODriver* gbBefore;
+
+static GbPlayer* gb_node(int id) {
+	return (GbPlayer*) gbl.players[id];
+}
+static bool gbl_signal(struct mLockstep* l, unsigned mask) {
+	(void) l;
+	GbPlayer* m = gb_node(0);
+	m->waitMask &= ~mask;
+	if (!m->waitMask && m->awake < 1) {
+		m->awake = 1;
+		return true;
+	}
+	return false;
+}
+static bool gbl_wait(struct mLockstep* l, unsigned mask) {
+	(void) l;
+	GbPlayer* m = gb_node(0);
+	m->waitMask |= mask;
+	if (m->awake > 0) {
+		m->awake = 0;
+		return true;
+	}
+	return false;
+}
+static void gbl_add(struct mLockstep* l, int id, int32_t cycles) {
+	(void) l;
+	if (cycles < 0) return;
+	if (!id) {
+		GbPlayer* s = gb_node(1);
+		if (!s) return;
+		s->posted += cycles;
+		if (s->awake < 1) s->node.nextEvent += s->posted;
+		s->awake = 1;
+	} else {
+		gb_node(id)->posted += cycles;
+	}
+}
+static int32_t gbl_use(struct mLockstep* l, int id, int32_t cycles) {
+	(void) l;
+	GbPlayer* p = gb_node(id);
+	p->posted -= cycles;
+	if (p->posted <= 0) p->awake = 0;
+	return p->posted;
+}
+static int32_t gbl_unused(struct mLockstep* l, int id) {
+	(void) l;
+	return gb_node(id)->posted;
+}
+static void gbl_unload(struct mLockstep* l, int id) {
+	(void) l;
+	if (id) {
+		GbPlayer* p = gb_node(id);
+		if (p) p->posted = 0;
+		GbPlayer* m = gb_node(0);
+		if (m) {
+			m->waitMask &= ~(1u << id);
+			if (!m->waitMask && m->awake < 1) m->awake = 1;
+		}
+	} else {
+		GbPlayer* s = gb_node(1);
+		if (s && gb_node(0)) {
+			s->posted += gb_node(0)->node.eventDiff;
+			if (s->awake < 1) s->node.nextEvent += s->posted;
+			s->awake = 1;
+		}
+	}
+}
+
+static struct GB* gbc(int p) {
+	return (struct GB*) G.core[p]->core->board;
+}
+
 static struct GBA* gba(int p) {
 	return (struct GBA*) G.core[p]->core->board;
 }
@@ -746,6 +845,10 @@ static bool frame_begin(int p) {
 }
 
 static uint32_t mem_hash(int p) {
+	if (G.gb) {
+		struct GB* b = gbc(p);
+		return doCrc32(b->memory.wram, GB_SIZE_WORKING_RAM) ^ (doCrc32(b->memory.hram, GB_SIZE_HRAM) * 2654435761u);
+	}
 	struct GBA* g = gba(p);
 	uint32_t h = doCrc32(g->memory.wram, GBA_SIZE_EWRAM);
 	return h ^ (doCrc32(g->memory.iwram, GBA_SIZE_IWRAM) * 2654435761u);
@@ -753,7 +856,11 @@ static uint32_t mem_hash(int p) {
 
 static void frame_end(int p) {
 	++G.frame[p];
-	if (getenv("GBADS_GBALINK_DEBUG") && G.frame[p] % 30 == 0) {
+	if (getenv("GBADS_GBALINK_DEBUG") && G.frame[p] % 30 == 0 && G.gb) {
+		struct GB* b = gbc(p);
+		fprintf(stderr, "gba link: GB%d frame %u: SB %02x SC %02x; node id %d awake %d posted %d wait %x\n", p + 1, G.frame[p],
+		        b->memory.io[GB_REG_SB], b->memory.io[GB_REG_SC], gbp[p].node.id, gbp[p].awake, gbp[p].posted, gbp[p].waitMask);
+	} else if (getenv("GBADS_GBALINK_DEBUG") && G.frame[p] % 30 == 0) {
 		struct GBA* g = gba(p);
 		fprintf(stderr, "gba link: P%d frame %u: mode %d siocnt %04x rcnt %04x multi %04x %04x send %04x; attached %d, transfer %d, waiting %x, asleep %d/%d\n", p + 1, G.frame[p],
 		        (int) g->sio.mode, g->sio.siocnt, g->sio.rcnt, g->memory.io[GBA_REG(SIOMULTI0)], g->memory.io[GBA_REG(SIOMULTI1)], g->memory.io[GBA_REG(SIOMLT_SEND)],
@@ -771,7 +878,8 @@ static void frame_end(int p) {
 			char path[1200];
 			snprintf(path, sizeof(path), "%s/P%d-%u.ram", G.dir, p + 1, f);
 			FILE* df = fopen(path, "wb");
-			if (df) fwrite(gba(p)->memory.wram, 1, GBA_SIZE_EWRAM, df), fwrite(gba(p)->memory.iwram, 1, GBA_SIZE_IWRAM, df), fclose(df);
+			if (df && G.gb) fwrite(gbc(p)->memory.wram, 1, GB_SIZE_WORKING_RAM, df), fclose(df);
+			else if (df) fwrite(gba(p)->memory.wram, 1, GBA_SIZE_EWRAM, df), fwrite(gba(p)->memory.iwram, 1, GBA_SIZE_IWRAM, df), fclose(df);
 		}
 		int slot = (int) (f / HASH_EVERY) % HASHES;
 		G.myHashAt[p][slot] = f, G.myHash[p][slot] = h;
@@ -818,7 +926,19 @@ static void hook(Emu* e, uint32_t keys) {
 		 * mGBA's cable comes out the same on both. (Player 2 first, as if the two ran side by
 		 * side: each of player 1's waits is answered by the event it waits for, not by one that
 		 * player 2 hadn't got to yet.) */
-		int p = !G.user[1].asleep ? 1 : !G.user[0].asleep ? 0 : -1;
+		int p;
+		if (G.gb) {
+			/* The Game Boy cable lets the second Game Boy run on freely while no byte is going
+			 * across, so here the one behind in frames goes first (the second one when they're
+			 * level); an asleep one waits for the other. */
+			GbPlayer *m = gb_node(0), *s = gb_node(1);
+			int ps = s ? (int) (s - gbp) : -1, pm = m ? (int) (m - gbp) : -1;
+			bool sOk = s && s->awake > 0, mOk = m && m->awake > 0;
+			if (sOk && mOk) p = G.frame[pm] < G.frame[ps] ? pm : ps;
+			else p = sOk ? ps : mOk ? pm : -1;
+		} else {
+			p = !G.user[1].asleep ? 1 : !G.user[0].asleep ? 0 : -1;
+		}
 		if (p < 0) {
 			fprintf(stderr, "gba link: both GBAs are waiting on each other\n");
 			pthread_mutex_lock(&N.lock);
@@ -892,8 +1012,10 @@ static void snapshot(Emu* e) {
 	G.out[B_ROM] = rom, G.outN[B_ROM] = romN;
 	uint32_t scale = 0;
 #ifdef ARM_CYCLE_SCALE
-	scale = ((struct GBA*) e->core->board)->cpu->cycleScale;
-	((struct GBA*) e->core->board)->cpu->cycleFrac = 0;
+	if (!emu_is_gb(e)) {
+		scale = ((struct GBA*) e->core->board)->cpu->cycleScale;
+		((struct GBA*) e->core->board)->cpu->cycleFrac = 0;
+	}
 #endif
 	uint8_t* sst = malloc(stN + 4);
 	if (sst) put32(sst, scale), memcpy(sst + 4, st, stN);
@@ -915,7 +1037,11 @@ static bool write_file(const char* path, const uint8_t* b, size_t n) {
 }
 
 static void teardown(const char* why) {
-	if (G.linked) {
+	if (G.linked && G.gb) {
+		GBSIOSetDriver(&((struct GB*) G.a->core->board)->sio, gbBefore);
+		G.a->core->rtc.override = G.rtcOverride;
+		G.a->core->rtc.value = G.rtcValue;
+	} else if (G.linked) {
 		struct GBA* ga = (struct GBA*) G.a->core->board;
 		GBASIOSetDriver(&ga->sio, G.before);
 		if (G.before && G.before->setMode) G.before->setMode(G.before, ga->sio.mode);
@@ -931,7 +1057,8 @@ static void teardown(const char* why) {
 		snprintf(path, sizeof(path), "%s/other-player.sav", G.dir);
 		unlink(path);
 	}
-	if (G.linked) GBASIOLockstepCoordinatorDeinit(&G.coord);
+	if (G.linked && !G.gb) GBASIOLockstepCoordinatorDeinit(&G.coord);
+	if (G.linked && G.gb) mLockstepDeinit(&gbl.d);
 	if (G.snap || G.linked) fprintf(stderr, "gba link: the cable is out (%s)\n", why);
 	if (G.a) G.a->frameHook = NULL;
 	G.linked = G.snap = false;
@@ -943,17 +1070,23 @@ static void teardown(const char* why) {
 static bool plug(Emu* e, int local, uint8_t* rom, size_t romN, uint8_t* st, size_t stN, uint64_t rtcBase) {
 	mkdir(G.dir, 0755);
 	char romPath[1100], savePath[1100];
-	snprintf(romPath, sizeof(romPath), "%s/other-player.gba", G.dir);
+	snprintf(romPath, sizeof(romPath), "%s/other-player.%s", G.dir, emu_is_gb(e) ? "gb" : "gba");
 	snprintf(savePath, sizeof(savePath), "%s/other-player.sav", G.dir);
 	unlink(savePath);
 	if (!write_file(romPath, rom, romN)) return false;
 	if (!emu_open(&G.b, romPath, savePath, false)) return false;
 	G.bOpen = true;
 	if (G.b.platform != e->platform || !G.b.core->board) return false;
+	G.local = local; /* (gbc() and gba() look through G.core) */
+	G.core[local] = e;
+	G.core[1 - local] = &G.b;
 	if (stN < 4 || !emu_state_load_mem_through(&G.b, st + 4, stN - 4)) return false;
+	G.gb = emu_is_gb(e);
 #ifdef ARM_CYCLE_SCALE
-	((struct GBA*) G.b.core->board)->cpu->cycleScale = get32(st);
-	((struct GBA*) G.b.core->board)->cpu->cycleFrac = 0;
+	if (!G.gb) {
+		((struct GBA*) G.b.core->board)->cpu->cycleScale = get32(st);
+		((struct GBA*) G.b.core->board)->cpu->cycleFrac = 0;
+	}
 #endif
 	G.local = local;
 	G.core[local] = e;
@@ -965,6 +1098,29 @@ static bool plug(Emu* e, int local, uint8_t* rom, size_t romN, uint8_t* st, size
 	memset(G.myKeys, 0, sizeof(G.myKeys));
 	memset(G.myHashAt, 0xFF, sizeof(G.myHashAt));
 	G.begun = false;
+	if (G.gb) {
+		mLockstepInit(&gbl.d);
+		GBSIOLockstepInit(&gbl);
+		gbl.d.signal = gbl_signal;
+		gbl.d.wait = gbl_wait;
+		gbl.d.addCycles = gbl_add;
+		gbl.d.useCycles = gbl_use;
+		gbl.d.unusedCycles = gbl_unused;
+		gbl.d.unload = gbl_unload;
+		gbBefore = ((struct GB*) e->core->board)->sio.driver;
+		for (int p = 0; p < 2; ++p) { /* (player 1's first, on both devices) */
+			memset(&gbp[p], 0, sizeof(gbp[p]));
+			gbp[p].awake = 1;
+			GBSIOLockstepNodeCreate(&gbp[p].node);
+			GBSIOLockstepAttachNode(&gbl, &gbp[p].node);
+			GBSIOSetDriver(&gbc(p)->sio, &gbp[p].node.d);
+		}
+		G.started[0] = G.started[1] = false;
+		G.started[1 - local] = frame_begin(1 - local);
+		G.linked = true;
+		e->frameHook = hook;
+		return true;
+	}
 	GBASIOLockstepCoordinatorInit(&G.coord);
 	struct GBA* ga = (struct GBA*) e->core->board;
 	G.before = ga->sio.driver;
@@ -1011,7 +1167,7 @@ static bool hashes_differ(void) {
 }
 
 void glink_service(Emu* e) {
-	if (!e->core || emu_is_gb(e)) return;
+	if (!e->core) return;
 	pthread_mutex_lock(&N.lock);
 	bool session = N.session, gone = N.gone;
 	GlinkState st = N.state;

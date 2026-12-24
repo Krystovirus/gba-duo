@@ -118,12 +118,12 @@ msgstr ""
 msgid "%s is now Start + Select"
 msgstr ""
 
-#: src/glink.c:283
+#: src/glink.c:294
 #, c-format
 msgid "%s isn't in a GBA game"
 msgstr ""
 
-#: src/glink.c:1024 src/glink.c:1040
+#: src/glink.c:1180 src/glink.c:1196
 #, c-format
 msgid "%s left the link"
 msgstr ""
@@ -133,7 +133,7 @@ msgstr ""
 msgid "%s opens the menu: press another button"
 msgstr ""
 
-#: src/glink.c:616
+#: src/glink.c:631
 #, c-format
 msgid "%s said no, or left"
 msgstr ""
@@ -539,7 +539,7 @@ msgstr ""
 msgid "Blue"
 msgstr ""
 
-#: src/glink.c:369
+#: src/glink.c:384
 #, c-format
 msgid "Both devices need the same GBA Duo: this one has %s, the other %.24s"
 msgstr ""
@@ -917,11 +917,11 @@ msgstr ""
 msgid "Couldn't open the sign-in box."
 msgstr ""
 
-#: src/glink.c:505
+#: src/glink.c:520
 msgid "Couldn't reach it"
 msgstr ""
 
-#: src/glink.c:886
+#: src/glink.c:1006
 msgid "Couldn't read this game to send it"
 msgstr ""
 
@@ -2163,7 +2163,7 @@ msgstr ""
 msgid "No achievements for this ROM (MD5 %s)"
 msgstr ""
 
-#: src/dlink.c:134 src/glink.c:283
+#: src/dlink.c:134 src/glink.c:294
 #, c-format
 msgid "No answer from %s"
 msgstr ""
@@ -2431,6 +2431,10 @@ msgstr ""
 
 #: src/library.c:2255
 msgid "On: games start with your BIOS from now on. A state saved with the other BIOS may not load."
+msgstr ""
+
+#: src/glink.c:380
+msgid "One device is playing a GBA game, the other a Game Boy one: they can't link"
 msgstr ""
 
 #: src/config.c:709
@@ -3684,11 +3688,11 @@ msgstr ""
 msgid "The new colors count when the game starts again."
 msgstr ""
 
-#: src/glink.c:365
+#: src/glink.c:376
 msgid "The other device has another version of GBA Duo"
 msgstr ""
 
-#: src/glink.c:1074
+#: src/glink.c:1230
 msgid "The other player's game didn't start on this device"
 msgstr ""
 
@@ -3728,7 +3732,7 @@ msgstr ""
 msgid "the top face button"
 msgstr ""
 
-#: src/glink.c:1033
+#: src/glink.c:1189
 msgid "The two devices' games stopped matching: the cable came out"
 msgstr ""
 

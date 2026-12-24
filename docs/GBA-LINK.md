@@ -1,4 +1,4 @@
-# GBA link: two GBA Duos over Wi-Fi
+# GBA link: two GBA Duos over Wi-Fi (GBA, Game Boy and Game Boy Color games)
 
 The link cable between two GBAs, with the two players on two devices on the same
 network: multiplayer races and battles, trades, anything a game does over its
@@ -6,8 +6,9 @@ cable. `src/glink.c` (`glink.h`); the menu row is Controls > GBA link.
 
 ## For players
 
-1. Start a GBA game in GBA Duo on both devices (the same game, or two that link
-   with each other), on the same Wi-Fi.
+1. Start a game in GBA Duo on both devices (the same game, or two that link
+   with each other: Pokémon Red and Gold, Ruby and Sapphire), on the same Wi-Fi.
+   Both GBA games, or both Game Boy / Game Boy Color ones.
 2. On one device, pause, open Controls and step GBA link to the other device
    (it is found by itself: no address to type).
 3. On the other device, GBA link says that one asks to link: step to it to
@@ -30,6 +31,10 @@ battery save is never written anywhere but `<state_dir>/link/`, removed after).
 mGBA's own link cable (`GBASIOLockstepCoordinator`, src/gba/sio/lockstep.c)
 joins them on the game's thread, driven by `mLockstepUser` sleep / wake flags
 (`hook` in glink.c, called by `emu_frame` through `Emu.frameHook`).
+Game Boy and Game Boy Color games use mGBA's Game Boy cable (`GBSIOLockstep`,
+src/gb/sio/lockstep.c), the older kind that leaves to the frontend who sleeps and
+how many cycles the second Game Boy may run: glink.c does it as mGBA's own
+MultiplayerController does (`gbl_*`), per Game Boy.
 
 Only the buttons go over the network: each frame's, `DELAY` (4) frames before
 the frame they're for. The cartridge clock is fixed (player 1's start time plus
@@ -48,7 +53,10 @@ Two things make mGBA's cable run the same way on both devices:
   sends at the attach answered player 1's next wait, and from then on every
   transfer finished before player 2 had put its data in: Sonic Advance 3 sat at
   "Checking communication".)
-- **Player 2 says its mode again** after the attach: mGBA's cable only tells the
+- On the Game Boy cable, which lets the second Game Boy run on freely while no
+  byte is going across, the one behind in frames runs first (the second one when
+  they're level).
+- **Player 2 says its mode again** (GBA) after the attach: mGBA's cable only tells the
   other GBA a mode when it changes, and both games may already be in theirs
   (then player 1 never sees player 2 ready).
 
@@ -71,11 +79,18 @@ cable warnings (everything it logs) through.
 Checked this way (Dec 24, 2026): Metroid Fusion with different buttons on each
 side (memory the same at every check), and Sonic Advance 3's Multi-pak mode
 from its menu to a race (Communication successful, both players' characters,
-the race running on both).
+the race running on both); a small Game Boy ROM made for the test (one Game Boy
+sending 10, 11, 12..., the other answering with what it got plus one): every
+byte as it should be on both, the memory the same.
+
+`mGBA` is built for release (NDEBUG): glink.c defines NDEBUG before mGBA's
+headers, or the Game Boy cable's structures (debugging fields under
+`#ifndef NDEBUG`) come out another size than the library's.
 
 ## Known limits
 
-- GBA games only; Game Boy and Game Boy Color games have no GBA link yet.
+- A GBA game and a Game Boy game can't link with each other (neither could the
+  real ones, except through a GBA in Game Boy mode with the Game Boy's cable).
 - Two players. Four Swords and other four-player games link two of them.
 - A game whose second-screen profile writes into the game (the SNES layout's
   camera pan) doesn't while linked.

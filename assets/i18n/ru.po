@@ -4611,3 +4611,6 @@ msgstr "Игры на двух устройствах перестали сов�
 
 msgid "Waiting for %s..."
 msgstr "Ждём %s..."
+
+msgid "One device is playing a GBA game, the other a Game Boy one: they can't link"
+msgstr "На одном устройстве GBA-игра, на другом — Game Boy: их нельзя связать"

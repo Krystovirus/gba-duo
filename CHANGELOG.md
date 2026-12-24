@@ -7,7 +7,7 @@
 - Controls > Assign buttons: each GBA button in turn, "press the button for GBA A", as in Dolphin; START skips one, SELECT gives up.
 - On-screen buttons (Controls): the D-pad, A, B, L, R, Select and Start on the touch screen, by default while no controller is connected; several fingers at once.
 - Dolphin link (pause menu, Controls): a GBA game plugged into a GameCube game in Dolphin Duo on another device on the same Wi-Fi, as with a link cable. Dolphin Duo is found by itself: no address to type. Rewind is off while linked.
-- GBA link (pause menu, Controls): the link cable between two GBA Duos on the same Wi-Fi, for multiplayer, races and trades. The other device is found by itself; it accepts by picking this one back. Each device runs both games, so the cable keeps its real timing whatever the network does. Experimental: tried between two copies on one computer (Sonic Advance 3's Multi-pak race), not yet on two devices.
+- GBA link (pause menu, Controls): the link cable between two GBA Duos on the same Wi-Fi, for multiplayer, races and trades. The other device is found by itself; it accepts by picking this one back. Each device runs both games, so the cable keeps its real timing whatever the network does. Game Boy and Game Boy Color games link too (trading Pokémon between Red, Gold and Crystal). Experimental: tried between two copies on one computer (Sonic Advance 3's Multi-pak race, a Game Boy test), not yet on two devices.
 - The Russian translations of Metroid Fusion and Metroid: Zero Mission are recognised ("Romhack: Russian translation" instead of "Modified ROM"); their second screens work as in the English releases.
 
 ### Fixes

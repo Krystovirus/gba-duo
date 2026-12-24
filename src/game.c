@@ -7445,7 +7445,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	if (!emu_is_gb(&emu)) ROW(PG_CONTROLS, "@dolphin"), dlink_start(); /* (GBA Duo: the Dolphin link first, where it's seen; docs/DOLPHIN-LINK.md) */
 #endif
 #ifdef GLINK
-	if (!emu_is_gb(&emu)) { /* (GBA Duo: the cable to another GBA Duo; docs/GBA-LINK.md) */
+	{ /* (GBA Duo: the cable to another GBA Duo; docs/GBA-LINK.md) */
 		ROW(PG_CONTROLS, "@gbalink");
 		char title[64];
 		const char* b = strrchr(rom, '/');
