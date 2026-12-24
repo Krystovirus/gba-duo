@@ -5,7 +5,7 @@
 ### New
 - GBA Duo's own logo (GBA in Jost Bold Italic, DUO in Orbitron) in the game list, on the generated bezel and as the app's icon.
 - The Legend of Zelda: Oracle of Ages: the second screen shows the game's map once the opening is over.
-- Pokémon Crystal and Pokémon Gold: the second screen shows the POKéGEAR's map of Johto, with your place on it, once you have the map card.
+- Pokémon Crystal, Gold and Silver: the second screen shows the POKéGEAR's map of Johto, with your place on it, once you have the map card.
 
 ### Fixes
 - Donkey Kong Country (GBC): the second screen shows the game's logo, not a screen from its intro.

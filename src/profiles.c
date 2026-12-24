@@ -18527,13 +18527,13 @@ static const MapProfile profiles[] = {
 		.mem = { { GB_BANK(1, 0xCF64), 0xFF, 0x01, 1 } },
 		.room = { { GB_BANK(1, 0xDCB5), 0xFF, 0, 1 }, { GB_BANK(1, 0xDCB6), 0xFF, 0, 1 } },
 	},
-	/* GBA Duo: Pokemon Gold (docs/games/pokemon-gold.md). As Crystal's, at Gold's addresses: the
+	/* GBA Duo: Pokemon Gold and Silver (docs/games/pokemon-gold.md). As Crystal's, at their addresses (the same in both): the
 	 * POKeDEX flag (wStatusFlags) D571 bit 0, the card shown CE64, the map card bit 0 of
 	 * wPokegearFlags D67C (got from the Guide Gent), wMapGroup / wMapNumber DA00 / DA01. */
 	{
-		.codes = { "c8qx" },
-		.gbId = { 0x662e0809 },
-		.title = "Pokemon Gold",
+		.codes = { "c8qx", "civz" },
+		.gbId = { 0x662e0809, 0x1ca5ccdf },
+		.title = "Pokemon Gold / Silver",
 		.open = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
 		.openAltIf = { { 0xD571, 0x01, 0x01, 1 } },
 		.openAlt = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
