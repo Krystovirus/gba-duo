@@ -8,6 +8,8 @@
 - On-screen buttons (Controls): the D-pad, A, B, L, R, Select and Start on the touch screen, by default while no controller is connected; several fingers at once.
 - Dolphin link (pause menu, Controls): a GBA game plugged into a GameCube game in Dolphin Duo on another device on the same Wi-Fi, as with a link cable. Dolphin Duo is found by itself: no address to type. Rewind is off while linked.
 
+- The Russian translations of Metroid Fusion and Metroid: Zero Mission are recognised ("Romhack: Russian translation" instead of "Modified ROM"); their second screens work as in the English releases.
+
 ### Fixes
 - Wide view chosen for one game is kept for that game.
 - On a phone (one display) the game has the whole screen, held on its side by default, instead of the screen cut in two with the logo; the on-screen buttons show there until a controller's button is pressed.

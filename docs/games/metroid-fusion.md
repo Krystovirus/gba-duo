@@ -4,6 +4,7 @@
 |---|---|
 | Releases | `AMTE` USA · `AMTP` Europe (language menu first) · `AMTJ` Japan (RAM 0x34 higher) |
 | Dumps | `AMTE` cartridge `6c75479c` (tested), Virtual Console `162a46b8` · `AMTP` cartridge `974e46ab` (tested), Virtual Console `eee01b78` · `AMTJ` cartridge `817a7e9e` (tested), Virtual Console `6e06bed9` |
+| Mods | `AMTE` Russian translation `7b1626b3` (tested) |
 | Profile | `src/profiles.c`: the `AMTE` entry; variants `AMTP`, `AMTJ` |
 | Toggle | `views`, `ONPRESS`: the map (MF-1) and the Status (MF-7), in play; paused, the second screen already shows the page the game doesn't (MF-6) · GEN-14 |
 | Tests | `tests/regress/metroid-fusion.json` (`tools/regress.py metroid-fusion`) |
