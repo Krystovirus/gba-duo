@@ -18481,11 +18481,11 @@ static const MapProfile profiles[] = {
 	 * GBA frame, the Game Boy picture in its middle at its own size (GEN-5). Indoors, where SELECT
 	 * opens nothing, the last map stays. */
 	{
-		.codes = { "cgvk" },
-		.gbId = { 0x1da6c2f0 },
+		.codes = { "cgvk", "g7r3" },
+		.gbId = { 0x1da6c2f0, 0x7dc30aff }, /* (DX, and the Game Boy original: the same addresses) */
 		.title = "The Legend of Zelda: Link's Awakening DX",
 		.open = { { K_SELECT, 10 } },
-		.settleMax = 150, .openWithin = 60, .stableFrames = 4, .maxDiff = 120,
+		.settleMax = 150, .openWithin = 60, .stableFrames = 10, .maxDiff = 120,
 		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
 		/* the map fades in from white: wait for it to be drawn */
 		.bgColor = 0xFFFFFF, .tolerance = 24, .minForeground = 6000,
