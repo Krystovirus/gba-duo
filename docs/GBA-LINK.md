@@ -100,19 +100,25 @@ device; players 2-4 come in with no mode and then say theirs (one event each:
 mGBA's cable holds eight a player until they run). The GBA that runs next is the
 last one awake (player 1 when the others sleep).
 
-Checked with four instances (Dec 24, 2026): Sonic Advance 3's Multi-pak counts 4
-and 3 players and goes to character select with three, the memory the same on
-every device; but after that the game says Communication error on players 2-3.
-Running them in another order (`GBADS_GBALINK_ORDER=up`, `=rr`) changes nothing,
-and mGBA's own cable is known to be unsure with more than two (the mGBA
-Splitscreen fork, which runs four in one place, has spent months on it): three
-and four players are experimental.
+Checked (Dec 24, 2026) with `tools/linktest` (N GBAs on the cable in one process,
+the way glink.c runs them; `make tools`): Sonic Advance 3's Multi-pak with three
+and with four players, from the menu to a race (four: Sonic & Cream against Tails
+& Amy), no cable warnings; and over the network with four instances, the buttons
+played by frame (`GBADS_GBALINK_KEYS`), the roster held until all four were in
+(`GBADS_GBALINK_MIN=4`): every device's memory the same as linktest's run from the
+same start states and buttons at all 120 checks (`GBADS_GBALINK_DEBUG` writes
+them, `start-P<n>-e<epoch>.ss` and `keys-P<n>-e<epoch>.txt`, for linktest's
+`GLT_STATE<n>` / `GLT_KEYS<n>`). (An earlier "Communication error" on players 2
+and 3 was the test's: player 1's instance quit first, and the games saw the cable
+come out.)
+
+A Game Boy byte already on its way out when the cable goes in is sent again
+through the cable (or the game waits for it forever).
 
 ## Known limits
 
 - A GBA game and a Game Boy game can't link with each other (neither could the
   real ones, except through a GBA in Game Boy mode with the Game Boy's cable).
-- Three and four players: experimental (above).
 - Game Boy games: two players (mGBA has no Four Player Adapter).
 - A game whose second-screen profile writes into the game (the SNES layout's
   camera pan) doesn't while linked.

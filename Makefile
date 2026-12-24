@@ -99,7 +99,11 @@ $(OUT)/rzstd/%.o: $(RZSTD_DIR)/src/%.c $(shell find $(RZSTD_DIR)/include -name '
 	$(CC) $(OPTFLAGS) -std=gnu11 -I$(RZSTD_DIR)/include -c $< -o $@
 
 # development tools (host only; need libpng)
-tools: $(OUT)/harness $(OUT)/second-driver
+tools: $(OUT)/harness $(OUT)/second-driver $(OUT)/linktest
+
+$(OUT)/linktest: tools/linktest.c
+	@mkdir -p $(OUT)
+	$(CC) $(CFLAGS) -o $@ tools/linktest.c $(MGBA_BUILD)/libmgba.a $(ZLIB_A) -lpng -lpthread -lm
 
 $(OUT)/harness: tools/harness.c tools/png.c $(CORE_SRC) src/logo.c src/*.h $(RZSTD_OBJ)
 	@mkdir -p $(OUT)

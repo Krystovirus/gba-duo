@@ -148,6 +148,7 @@ static struct {
 	bool started[MAXP];    /* this frame's buttons given */
 	bool begun;            /* this device's frame under way (its buttons sent) */
 	uint16_t myKeys[RING];
+	uint16_t held;       /* buttons pressed since the last frame began */
 	uint64_t rtcBase;
 	int rtcOverride;
 	int64_t rtcValue;
@@ -481,6 +482,13 @@ static void accept_pend(void) {
 	snprintf(m->ip, sizeof(m->ip), "%s", N.pendIp);
 	N.pend = -1;
 	N.pendHelloed = false;
+	const char* min = getenv("GBADS_GBALINK_MIN"); /* (tests: the roster waits for that many players) */
+	int have = 1;
+	for (int p = 1; p < MAXP; ++p) have += N.mem[p].sock >= 0;
+	if (min && have < atoi(min)) {
+		N.host = true;
+		return;
+	}
 	host_roster();
 }
 
@@ -1046,7 +1054,7 @@ static void frame_end(int p) {
 		uint32_t h = mem_hash(p);
 		if (dbg) {
 			char path[1200];
-			snprintf(path, sizeof(path), "%s/P%d-%u.ram", G.dir, p + 1, f);
+			snprintf(path, sizeof(path), "%s/e%u-P%d-%u.ram", G.dir, G.epoch, p + 1, f);
 			FILE* df = fopen(path, "wb");
 			if (df && G.gb) fwrite(gbc(p)->memory.wram, 1, GB_SIZE_WORKING_RAM, df), fclose(df);
 			else if (df) fwrite(gba(p)->memory.wram, 1, GBA_SIZE_EWRAM, df), fwrite(gba(p)->memory.iwram, 1, GBA_SIZE_IWRAM, df), fclose(df);
@@ -1090,26 +1098,8 @@ static int next_core(void) {
 	/* The GBA's: the last player who is awake (each catches up with player 1 and goes to sleep),
 	 * player 1 when all the others are asleep. Each of player 1's waits is then answered by the
 	 * event it waits for, as if they ran side by side. */
-	static int order = -1; /* (testing: GBADS_GBALINK_ORDER=up runs player 2 before 3 and 4; =rr in turn) */
-	static int rr;
-	if (order < 0) {
-		const char* o = getenv("GBADS_GBALINK_ORDER");
-		order = o && !strcmp(o, "up") ? 1 : o && !strcmp(o, "rr") ? 2 : 0;
-	}
-	if (order == 2 && G.n > 2) {
-		for (int k = 1; k <= G.n; ++k) {
-			int p = (rr + k) % G.n;
-			if (!G.user[p].asleep) return rr = p;
-		}
-		return -1;
-	}
-	if (order == 1) {
-		for (int p = 1; p < G.n; ++p)
-			if (!G.user[p].asleep) return p;
-	} else {
-		for (int p = G.n - 1; p >= 1; --p)
-			if (!G.user[p].asleep) return p;
-	}
+	for (int p = G.n - 1; p >= 1; --p)
+		if (!G.user[p].asleep) return p;
 	return !G.user[0].asleep ? 0 : -1;
 }
 
@@ -1120,9 +1110,36 @@ static void hook(Emu* e, uint32_t keys) {
 	(void) e;
 	if (!G.linked) return; /* (starting: the games stand still until every device has every game) */
 	int L = G.local;
+	/* every button pressed while a frame waited counts for the next one: a short press can't fall
+	 * between two frames */
+	G.held |= (uint16_t) (keys & 0x3FF);
+	{ /* (tests: GBADS_GBALINK_KEYS=<file of "frame keys" lines> plays them instead, by this player's frames) */
+		static uint16_t* tk;
+		static uint32_t tkN;
+		static int tried;
+		const char* kp = getenv("GBADS_GBALINK_KEYS");
+		if (kp && !tried) {
+			tried = 1;
+			FILE* kf = fopen(kp, "r");
+			tk = calloc(1 << 18, 2);
+			unsigned fr, kv;
+			while (kf && tk && fscanf(kf, "%u %x", &fr, &kv) == 2)
+				if (fr < (1u << 18)) tk[fr] = (uint16_t) kv, tkN = fr + 1 > tkN ? fr + 1 : tkN;
+			if (kf) fclose(kf);
+		}
+		if (tk) G.held = G.frame[L] + DELAY < tkN ? tk[G.frame[L] + DELAY] : 0;
+	}
 	if (!G.begun) {
 		uint32_t f = G.frame[L] + DELAY;
+		keys = G.held;
+		G.held = 0;
 		G.myKeys[f % RING] = (uint16_t) (keys & 0x3FF);
+		if (getenv("GBADS_GBALINK_DEBUG")) { /* (the buttons each frame, for tools/linktest's GLT_KEYS) */
+			char path[1200];
+			snprintf(path, sizeof(path), "%s/keys-P%d-e%u.txt", G.dir, L + 1, G.epoch);
+			FILE* kf = fopen(path, "a");
+			if (kf) fprintf(kf, "%u %x\n", f, (unsigned) (keys & 0x3FF)), fclose(kf);
+		}
 		uint8_t m[11];
 		put32(m, G.epoch), m[4] = (uint8_t) L;
 		put32(m + 5, f), m[9] = (uint8_t) keys, m[10] = (uint8_t) ((keys >> 8) & 3);
@@ -1185,6 +1202,7 @@ static void sender_join(void) {
 	for (int k = 0; k < 2; ++k) free(G.out[k]), G.out[k] = NULL;
 }
 
+static bool write_file(const char* path, const uint8_t* b, size_t n);
 /* the games stand still from here until every device has every game: this device's goes over */
 static void snapshot(Emu* e) {
 	size_t romN = 0, stN = 0;
@@ -1207,6 +1225,12 @@ static void snapshot(Emu* e) {
 		((struct GBA*) e->core->board)->cpu->cycleFrac = 0;
 	}
 #endif
+	if (getenv("GBADS_GBALINK_DEBUG")) { /* (the state each player starts from, for tools/linktest) */
+		mkdir(G.dir, 0755);
+		char path[1200];
+		snprintf(path, sizeof(path), "%s/start-P%d-e%u.ss", G.dir, G.local + 1, G.epoch);
+		write_file(path, st, stN);
+	}
 	uint8_t* sst = malloc(stN + 4);
 	if (sst) put32(sst, scale), memcpy(sst + 4, st, stN);
 	free(st);
@@ -1298,6 +1322,7 @@ static bool plug(Emu* e, int local, int n, uint8_t* blob[MAXP][2], size_t blobN[
 	memset(G.myHashAt, 0xFF, sizeof(G.myHashAt));
 	memset(G.started, 0, sizeof(G.started));
 	G.begun = false;
+	G.held = 0;
 	if (G.gb) {
 		mLockstepInit(&gbl.d);
 		GBSIOLockstepInit(&gbl);
@@ -1314,6 +1339,12 @@ static bool plug(Emu* e, int local, int n, uint8_t* blob[MAXP][2], size_t blobN[
 			GBSIOLockstepNodeCreate(&gbp[p].node);
 			GBSIOLockstepAttachNode(&gbl, &gbp[p].node);
 			GBSIOSetDriver(&gbc(p)->sio, &gbp[p].node.d);
+		}
+		/* a byte already going out on the Game Boy's own clock when the cable went in goes
+		 * through the cable instead (or it would never arrive, and the game would wait for it) */
+		for (int p = 0; p < 2; ++p) {
+			uint8_t sc = gbc(p)->memory.io[GB_REG_SC];
+			if ((sc & 0x81) == 0x81) gbp[p].node.d.writeSC(&gbp[p].node.d, sc);
 		}
 	} else {
 		GBASIOLockstepCoordinatorInit(&G.coord);

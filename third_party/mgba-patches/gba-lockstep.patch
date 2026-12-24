@@ -1,0 +1,47 @@
+--- a/src/gba/sio/lockstep.c
++++ b/src/gba/sio/lockstep.c
+@@ -615,6 +615,9 @@
+ 				data = coordinator->normalData[player->playerId - 1];
+ 				mLOG(GBA_SIO, DEBUG, "NORMAL8 transfer finished: %02X", data);
+ 			}
++		} else if (player->dataReceived) {
++			// The clock's owner shifts in what the next GBA sent, as on hardware
++			data = coordinator->normalData[1];
+ 		}
+ 		player->dataReceived = false;
+ 		if (player->playerId == 0) {
+@@ -639,6 +642,9 @@
+ 				data = coordinator->normalData[player->playerId - 1];
+ 				mLOG(GBA_SIO, DEBUG, "NORMAL32 transfer finished: %08X", data);
+ 			}
++		} else if (player->dataReceived) {
++			// The clock's owner shifts in what the next GBA sent, as on hardware
++			data = coordinator->normalData[1];
+ 		}
+ 		player->dataReceived = false;
+ 		if (player->playerId == 0) {
+@@ -882,7 +888,23 @@
+ 			continue;
+ 		}
+ 		struct GBASIOLockstepPlayer* player = TableLookup(&coordinator->players, coordinator->attachedPlayers[i]);
+-		mASSERT_LOG(GBA_SIO, player->freeList, "No free events");
++		if (!player->freeList) {
++			// All eight of this player's events are queued (it has fallen far behind):
++			// the oldest goes, answered if it was waiting for an answer, rather than a
++			// write through a null pointer
++			struct GBASIOLockstepEvent* oldest = player->queue;
++			if (!oldest) {
++				mLOG(GBA_SIO, ERROR, "Lockstep: no event free for player %i", i);
++				continue;
++			}
++			mLOG(GBA_SIO, GAME_ERROR, "Lockstep: player %i's events overflowed, dropping one of type %X", i, oldest->type);
++			player->queue = oldest->next;
++			if (oldest->type == SIO_EV_HARD_SYNC || oldest->type == SIO_EV_TRANSFER_START) {
++				GBASIOLockstepCoordinatorAckPlayer(coordinator, player);
++			}
++			oldest->next = NULL;
++			player->freeList = oldest;
++		}
+ 		struct GBASIOLockstepEvent* newEvent = player->freeList;
+ 		player->freeList = newEvent->next;
+ 
