@@ -24,6 +24,9 @@
 #include <mgba-util/math.h>
 #include <mgba/core/log.h>
 #include "patch.h"
+#include "gbc_palettes.h"
+#include <mgba/internal/gb/overrides.h>
+#include <mgba-util/crc32.h>
 #include "trace.h"
 #include "profiles.h"
 #include <stdarg.h>
@@ -189,14 +192,14 @@ static struct {
 	size_t size;
 } patched;
 
-static struct { int colors; bool usePal; uint32_t rgb[4]; bool mono; bool border; } gbOpt = { 1, false, { 0 }, false, false };
+static struct { int colors; bool usePal; uint32_t rgb[12]; bool mono; bool border; } gbOpt = { 1, false, { 0 }, false, false };
 void emu_gb_border_wanted(bool on) {
 	gbOpt.border = on;
 }
 void emu_gb_colours(int colors, const uint32_t* rgb, bool mono) {
 	gbOpt.colors = colors;
 	gbOpt.usePal = rgb != NULL;
-	if (rgb) memcpy(gbOpt.rgb, rgb, sizeof(gbOpt.rgb));
+	if (rgb) memcpy(gbOpt.rgb, rgb, sizeof(gbOpt.rgb)); /* (12: the background's four, then each sprite palette's) */
 	gbOpt.mono = mono;
 }
 
@@ -645,9 +648,12 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 	e->gbKind = 0;
 	bool sgbHeader = false; /* the cartridge says it supports the Super Game Boy (0x146 = 3) */
 	char gbCode[5] = ""; /* a Game Boy game's code: the game list's (D12) */
+	uint8_t gbHead[0x50]; /* (GBA Duo: the header from 0x100, for the Game Boy Color's palette by title) */
+	bool gbHeadOk = false;
 	if (e->platform == mPLATFORM_GB) {
 		uint8_t h[EMU_HEADER_MAX];
 		if (emu_rom_header(romPath, h, sizeof(h))) {
+			if (sizeof(h) >= 0x150) memcpy(gbHead, h + 0x100, sizeof(gbHead)), gbHeadOk = true;
 			emu_rom_code(h, sizeof(h), gbCode);
 			e->gbKind = h[0x143] == 0xC0 ? 2 : h[0x143] == 0x80 ? 1 : 0;
 			sgbHeader = h[0x146] == 0x03 && h[0x143] != 0xC0;
@@ -685,11 +691,25 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 		mCoreConfigSetDefaultValue(&e->core->config, "cgb.hybridModel", gbOpt.mono ? "DMG" : "AGB"); /* (GB-7) */
 		mCoreConfigSetDefaultValue(&e->core->config, "cgb.sgbModel", asSgb && gbOpt.mono ? "SGB" : "AGB");
 		mCoreConfigSetDefaultIntValue(&e->core->config, "gb.colors", asSgb ? 0 : gbOpt.colors); /* (GB-6: 1 is GB_COLORS_CGB; none for a game running as an SGB: its own packets colour it, a table would override them) */
-		if (gbOpt.usePal) {
+		/* GBA Duo: Game's own for a game mGBA's table doesn't list (a translation, whose header
+		 * checksum changed, or a game by another publisher): the palette the Game Boy Color itself
+		 * picks by the game's title, or its default one, never shades of grey (GB-6) */
+		uint32_t own[12];
+		bool ownPal = false;
+		bool monoGame = e->gbKind == 0 || (e->gbKind == 1 && gbOpt.mono);
+		if (gbOpt.colors == 1 && !asSgb && monoGame && gbHeadOk) {
+			struct GBCartridgeOverride ov = { .headerCrc32 = doCrc32(gbHead, sizeof(gbHead)) };
+			if (!GBOverrideColorFind(&ov, GB_COLORS_CGB)) {
+				gbc_palette_for(gbHead, own);
+				ownPal = true;
+				mCoreConfigSetDefaultIntValue(&e->core->config, "gb.colors", 0);
+			}
+		}
+		if (gbOpt.usePal || ownPal) {
 			for (int i = 0; i < 12; ++i) {
 				char key[16];
 				snprintf(key, sizeof(key), "gb.pal[%d]", i);
-				mCoreConfigSetDefaultIntValue(&e->core->config, key, (int) gbOpt.rgb[i & 3]); /* background, then the two sprite palettes */
+				mCoreConfigSetDefaultIntValue(&e->core->config, key, (int) (ownPal ? own[i] : gbOpt.rgb[i])); /* background, then the two sprite palettes */
 			}
 		}
 		mCoreConfigSetDefaultIntValue(&e->core->config, "sgb.borders", e->gbBorder ? 1 : 0);

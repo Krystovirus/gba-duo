@@ -627,6 +627,10 @@ static const SettingChoice chGbSize[] = { { "gba", "GBA frame", 0 }, { "native",
 static const SettingChoice chGbScale[] = { { "integer", "Pixel Perfect", 0 }, { "fit", "Fit", 0 }, { "stretch", "Stretch", 0 } };
 static const SettingChoice chGbPalette[] = {
 	{ "own", "Game's own", 0 }, { "dmg", "DMG", 0 }, { "pocket", "Pocket", 0 }, { "light", "Light", 0 }, { "gray", "Grayscale", 0 }, { "sgb", "Super Game Boy", 0 },
+	/* GBA Duo: the Game Boy Color's start-up palettes (a direction, and A or B, held as it starts) */
+	{ "gbc0", "Color: Right", 0 }, { "gbc1", "Color: Left", 0 }, { "gbc2", "Color: Up", 0 }, { "gbc3", "Color: Down", 0 },
+	{ "gbc4", "Color: Right + A", 0 }, { "gbc5", "Color: Left + A", 0 }, { "gbc6", "Color: Up + A", 0 }, { "gbc7", "Color: Down + A", 0 },
+	{ "gbc8", "Color: Right + B", 0 }, { "gbc9", "Color: Left + B", 0 }, { "gbc10", "Color: Up + B", 0 }, { "gbc11", "Color: Down + B", 0 },
 };
 static const SettingChoice chGbBorder[] = { { "none", "None", 0 }, { "sgb", "Super Game Boy", 0 } };
 static const SettingChoice chGbDual[] = { { "colour", "In colour", 0 }, { "mono", "In monochrome", 0 } };

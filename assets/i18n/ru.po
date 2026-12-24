@@ -8,2831 +8,4431 @@ msgstr ""
 "X-GBADS-Script: latin\n"
 "X-GBADS-Status: machine\n"
 
+#: src/library.c:1469
 msgid " (patch)"
 msgstr " (патч)"
 
+#: src/library.c:3796
 msgid " Checking for a new version..."
 msgstr " Проверяю, есть ли новая версия..."
 
+#: src/library.c:3797
 msgid " It's the newest version."
 msgstr " Это самая новая версия."
 
+#: src/config.c:750
 msgid " ms"
 msgstr " мс"
 
+#: src/config.c:742
 msgid " s"
 msgstr " с"
 
+#: src/config.c:682
 msgid "\"Swipe up for quick menu\" at a game's start."
 msgstr "«Проведите вверх для быстрого меню» при запуске игры."
 
+#: src/mapper.c:114
+#, c-format
 msgid "%ca%d"
 msgstr "%ca%d"
 
+#: src/library.c:869
+#, c-format
 msgid "%d file checked"
 msgid_plural "%d files checked"
 msgstr[0] "Проверен %d файл"
 msgstr[1] "Проверено %d файла"
 msgstr[2] "Проверено %d файлов"
 
+#: src/library.c:870
+#, c-format
 msgid "%d game found"
 msgid_plural "%d games found"
 msgstr[0] "Найдена %d игра"
 msgstr[1] "Найдено %d игры"
 msgstr[2] "Найдено %d игр"
 
+#: src/library.c:4477 src/library.c:4525
+#, c-format
 msgid "%d game found."
 msgid_plural "%d games found."
 msgstr[0] "Найдена %d игра."
 msgstr[1] "Найдено %d игры."
 msgstr[2] "Найдено %d игр."
 
-msgid "%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log too: send it in to have it built into GBA DS for this device."
-msgid_plural "%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-ds.log too: send them in to have them built into GBA DS for this device."
-msgstr[0] "Задана %d клавиша, она сохранена в keys.txt рядом с сохранениями GBA DS. Она есть и в gba-ds.log: пришлите его, чтобы её встроили в GBA DS для этого устройства."
-msgstr[1] "Задано %d клавиши, они сохранены в keys.txt рядом с сохранениями GBA DS. Они есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого устройства."
-msgstr[2] "Задано %d клавиш, они сохранены в keys.txt рядом с сохранениями GBA DS. Они есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого устройства."
+#: src/mapper.c:455
+#, c-format
+msgid ""
+"%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log"
+" too: send it in to have it built into GBA DS for this device."
+msgid_plural ""
+"%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-"
+"ds.log too: send them in to have them built into GBA DS for this device."
+msgstr[0] ""
+"Задана %d клавиша, она сохранена в keys.txt рядом с сохранениями GBA DS. Она"
+" есть и в gba-ds.log: пришлите его, чтобы её встроили в GBA DS для этого "
+"устройства."
+msgstr[1] ""
+"Задано %d клавиши, они сохранены в keys.txt рядом с сохранениями GBA DS. Они"
+" есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого "
+"устройства."
+msgstr[2] ""
+"Задано %d клавиш, они сохранены в keys.txt рядом с сохранениями GBA DS. Они "
+"есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого "
+"устройства."
 
+#: src/mapper.c:271
+#, c-format
 msgid "%d of %d"
 msgstr "%d из %d"
 
-msgid "%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. The line for it is in gba-ds.log too: send it in to have it built into GBA DS for this device."
-msgstr "Задано %d из %d для %s, сохранено в controllers.txt рядом с сохранениями GBA DS. Строка для него есть и в gba-ds.log: пришлите его, чтобы её встроили в GBA DS для этого устройства."
+#: src/mapper.c:497
+#, c-format
+msgid ""
+"%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. "
+"The line for it is in gba-ds.log too: send it in to have it built into GBA "
+"DS for this device."
+msgstr ""
+"Задано %d из %d для %s, сохранено в controllers.txt рядом с сохранениями GBA"
+" DS. Строка для него есть и в gba-ds.log: пришлите его, чтобы её встроили в "
+"GBA DS для этого устройства."
 
+#: src/game.c:1172
+#, c-format
 msgid "%d on"
 msgstr "Включено: %d"
 
+#: src/folderpick.c:192
+#, c-format
 msgid "%d RetroArch state here"
 msgid_plural "%d RetroArch states here"
 msgstr[0] "Здесь %d сохранение RetroArch"
 msgstr[1] "Здесь %d сохранения RetroArch"
 msgstr[2] "Здесь %d сохранений RetroArch"
 
+#: src/game.c:5031 src/game.c:7286 src/game.c:7628 src/game.c:7635 ...
+#, c-format
 msgid "%s"
 msgstr "%s"
 
+#: src/library.c:3036
+#, c-format
 msgid "%s %s. Choose another if RetroArch keeps its states somewhere else."
-msgstr "%s %s. Выберите другую, если RetroArch хранит сохранения в другом месте."
+msgstr ""
+"%s %s. Выберите другую, если RetroArch хранит сохранения в другом месте."
 
+#: src/game.c:1453
+#, c-format
 msgid "%s (beside the ROM)"
 msgstr "%s (рядом с ROM)"
 
-msgid "%s as the hotkey button, with Start, B, R1, L1, X, Up, Down and A; L2 and R2 held"
-msgstr "%s — кнопка горячих клавиш, вместе со Start, B, R1, L1, X, вверх, вниз и A; L2 и R2 зажаты"
+#: src/hotkeys.c:193
+#, c-format
+msgid ""
+"%s as the hotkey button, with Start, B, R1, L1, X, Up, Down and A; L2 and R2"
+" held"
+msgstr ""
+"%s — кнопка горячих клавиш, вместе со Start, B, R1, L1, X, вверх, вниз и A; "
+"L2 и R2 зажаты"
 
+#: src/hotkeys.c:230 src/hotkeys.c:235
+#, c-format
 msgid "%s has no button now"
 msgstr "У %s теперь нет кнопки"
 
+#: src/hotkeys.c:229
+#, c-format
 msgid "%s is now Start + Select"
 msgstr "%s теперь Start + Select"
 
+#: src/hotkeys.c:240
+#, c-format
 msgid "%s opens the menu: press another button"
 msgstr "%s открывает меню: нажмите другую кнопку"
 
+#: src/library.c:3783
+#, c-format
 msgid "%s v%s. Restarting..."
 msgstr "%s v%s. Перезапуск..."
 
+#: src/hotkeys.c:254 src/hotkeys.c:264
+#, c-format
 msgid "%s was %s's: that has no button now"
 msgstr "%s была у %s: теперь у неё нет кнопки"
 
+#: src/library.c:871
+#, c-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
+#: src/hotkeys.c:184
+#, c-format
 msgid "%s, Select, Start, L3 or R3. Tap to keep it as it is"
 msgstr "%s, Select, Start, L3 или R3. Коснитесь, чтобы оставить как есть"
 
+#: src/ra.c:1318
+#, c-format
 msgid "%u of %u achievements unlocked"
 msgstr "Получено достижений: %u из %u"
 
+#: src/ra.c:1909
+#, c-format
 msgid "%u of %u unlocked · %u of %u points · casual"
 msgstr "Получено %u из %u · очков %u из %u · обычный режим"
 
+#: src/ra.c:1908
+#, c-format
 msgid "%u of %u unlocked · %u of %u points · hardcore"
 msgstr "Получено %u из %u · очков %u из %u · хардкор"
 
+#: src/game.c:873
 msgid ", RetroArch"
 msgstr ", RetroArch"
 
+#: src/game.c:1408
+#, c-format
 msgid ", widescreen %d:%d)"
 msgstr ", широкий экран %d:%d)"
 
+#: src/config.c:668
 msgid "1 minute"
 msgstr "1 минута"
 
+#: src/config.c:668
 msgid "10 s"
 msgstr "10 с"
 
+#: src/config.c:669
 msgid "128 ms"
 msgstr "128 мс"
 
+#: src/config.c:668
 msgid "15 s"
 msgstr "15 с"
 
+#: src/config.c:669
 msgid "192 ms"
 msgstr "192 мс"
 
+#: src/config.c:668
 msgid "2 minutes"
 msgstr "2 минуты"
 
+#: src/config.c:667
 msgid "2x"
 msgstr "2x"
 
+#: src/config.c:668
 msgid "30 s"
 msgstr "30 с"
 
+#: src/config.c:669
 msgid "32 ms"
 msgstr "32 мс"
 
+#: src/config.c:667
 msgid "3x"
 msgstr "3x"
 
+#: src/config.c:667
 msgid "4x"
 msgstr "4x"
 
+#: src/config.c:668
 msgid "5 minutes"
 msgstr "5 минут"
 
+#: src/config.c:667
 msgid "5x"
 msgstr "5x"
 
+#: src/config.c:669
 msgid "64 ms"
 msgstr "64 мс"
 
+#: src/config.c:669
 msgid "96 ms"
 msgstr "96 мс"
 
+#: src/config.c:720
 msgid "A (right) button"
 msgstr "Кнопка A (правая)"
 
+#: src/config.c:719
 msgid "A and B buttons"
 msgstr "Кнопки A и B"
 
-msgid "A controller that folds over the bottom of a phone held upright, such as the 8BitDo FlipPad: the screens move up above it. Automatic: while one is plugged in."
-msgstr "Контроллер, который надевается на низ телефона в вертикальном положении, например 8BitDo FlipPad: экраны сдвигаются выше него. Автоматически: пока он подключён."
+#: src/config.c:707
+msgid ""
+"A controller that folds over the bottom of a phone held upright, such as the"
+" 8BitDo FlipPad: the screens move up above it. Automatic: while one is "
+"plugged in."
+msgstr ""
+"Контроллер, который надевается на низ телефона в вертикальном положении, "
+"например 8BitDo FlipPad: экраны сдвигаются выше него. Автоматически: пока он"
+" подключён."
 
+#: src/game.c:1045 src/game.c:6901
 msgid "A few seconds"
 msgstr "Несколько секунд"
 
-msgid "A game's save already next to it, or in the other type, is copied over the first time you play it. .srm is the type RetroArch uses: choose its saves folder too to share each game's save with it."
-msgstr "Сохранение игры, которое уже лежит рядом с ней или в другом формате, копируется при первом запуске. .srm — формат RetroArch: выберите и его папку сохранений, чтобы делить с ним сохранение каждой игры."
+#: src/library.c:3505
+msgid ""
+"A game's save already next to it, or in the other type, is copied over the "
+"first time you play it. .srm is the type RetroArch uses: choose its saves "
+"folder too to share each game's save with it."
+msgstr ""
+"Сохранение игры, которое уже лежит рядом с ней или в другом формате, "
+"копируется при первом запуске. .srm — формат RetroArch: выберите и его папку"
+" сохранений, чтобы делить с ним сохранение каждой игры."
 
+#: src/library.c:3731
 msgid "A new version of GBA DS"
 msgstr "Новая версия GBA DS"
 
+#: src/config.c:695
 msgid "A pattern over every pixel, on both screens."
 msgstr "Узор поверх каждого пикселя на обоих экранах."
 
+#: src/library.c:1776
 msgid "A to Z"
 msgstr "От А до Я"
 
+#: src/library.c:4242
 msgid "A: OK"
 msgstr "A: ОК"
 
+#: src/game.c:3662
 msgid "A: the one lit above. Y: all games. X: undo this game's value"
-msgstr "A: подсвеченное выше. Y: для всех игр. X: отменить значение для этой игры"
+msgstr ""
+"A: подсвеченное выше. Y: для всех игр. X: отменить значение для этой игры"
 
+#: src/ra.c:1381
 msgid "ACHIEVEMENT UNLOCKED"
 msgstr "ДОСТИЖЕНИЕ ПОЛУЧЕНО"
 
+#: src/game.c:3789
 msgid "Achievements"
 msgstr "Достижения"
 
+#: src/ra.c:1681
 msgid "Achievements aren't available for Game Boy games yet"
 msgstr "Достижения для игр Game Boy пока недоступны"
 
+#: src/game.c:2116
 msgid "Add a note (optional): what happened, and what you expected to happen."
 msgstr "Добавьте заметку (необязательно): что произошло и чего вы ожидали."
 
-msgid "Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation. Pick it for one game (its Advanced Game Options > Emulator) or for all of them (the system's advanced settings). The other emulators keep working as before."
-msgstr "Добавляет GBA DS в эмуляторы для игр Game Boy Advance в EmulationStation. Выберите его для одной игры (Advanced Game Options > Emulator) или для всех (расширенные настройки системы). Остальные эмуляторы работают как раньше."
+#: src/library.c:3621
+msgid ""
+"Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation."
+" Pick it for one game (its Advanced Game Options > Emulator) or for all of "
+"them (the system's advanced settings). The other emulators keep working as "
+"before."
+msgstr ""
+"Добавляет GBA DS в эмуляторы для игр Game Boy Advance в EmulationStation. "
+"Выберите его для одной игры (Advanced Game Options > Emulator) или для всех "
+"(расширенные настройки системы). Остальные эмуляторы работают как раньше."
 
+#: src/game.c:6243
 msgid "Again for casual: the game restarts"
 msgstr "Ещё раз для обычного режима: игра перезапустится"
 
+#: src/game.c:6243
 msgid "Again for hardcore: restarts, no cheats, loads or fast forward"
 msgstr "Ещё раз для хардкора: перезапуск, без читов, загрузок и перемотки"
 
+#: src/library.c:1944
 msgid "All"
 msgstr "Все"
 
+#: src/ra.c:1316 src/ra.c:1389
+#, c-format
 msgid "All %u achievements unlocked"
 msgstr "Получены все достижения: %u"
 
+#: src/config.c:622 src/game.c:3592
 msgid "All games"
 msgstr "Все игры"
 
-msgid "Allowed: RAOfflineProxy can now set the server. Turn it off here at any time."
-msgstr "Разрешено: теперь RAOfflineProxy может задавать сервер. Выключить это можно здесь в любой момент."
+#: src/library.c:3106
+msgid ""
+"Allowed: RAOfflineProxy can now set the server. Turn it off here at any "
+"time."
+msgstr ""
+"Разрешено: теперь RAOfflineProxy может задавать сервер. Выключить это можно "
+"здесь в любой момент."
 
+#: src/game.c:6107
 msgid "Already the value for all games"
 msgstr "Это уже значение для всех игр"
 
+#: src/game.c:1913
 msgid "Always"
 msgstr "Всегда"
 
+#: src/game.c:3616
 msgid "Always on here"
 msgstr "Здесь всегда включено"
 
+#: src/game.c:3574
 msgid "Always on in this game: it needs it for full speed"
 msgstr "В этой игре всегда включено: без этого нет полной скорости"
 
-msgid "Always on, applied first (RetroArch's way: a patch named as the ROM). %s"
-msgstr "Всегда включён, применяется первым (как в RetroArch: патч с именем ROM). %s"
+#: src/game.c:1454
+#, c-format
+msgid ""
+"Always on, applied first (RetroArch's way: a patch named as the ROM). %s"
+msgstr ""
+"Всегда включён, применяется первым (как в RetroArch: патч с именем ROM). %s"
 
+#: src/game.c:881
 msgid "AM"
 msgstr "AM"
 
-msgid "An xdelta made with compression, which GBA DS can't read: patch the ROM with it beforehand, or make it again without (xdelta3 -S none)"
-msgstr "Сжатый xdelta, который GBA DS не читает: примените его к ROM заранее или сделайте заново без сжатия (xdelta3 -S none)"
+#: src/game.c:1366
+msgid ""
+"An xdelta made with compression, which GBA DS can't read: patch the ROM with"
+" it beforehand, or make it again without (xdelta3 -S none)"
+msgstr ""
+"Сжатый xdelta, который GBA DS не читает: примените его к ROM заранее или "
+"сделайте заново без сжатия (xdelta3 -S none)"
 
+#: src/update.c:607
 msgid "Android couldn't install the update."
 msgstr "Android не смог установить обновление."
 
+#: src/update.c:606
+#, c-format
 msgid "Android couldn't install the update: %s."
 msgstr "Android не смог установить обновление: %s."
 
-msgid "Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). Uninstall GBA DS, then install the new version from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are kept."
-msgstr "Android не установит v%s поверх этой копии GBA DS: она подписана другим ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с github.com/kyannon/gba-ds/releases. Ваши файлы в папке GBA DS сохранятся."
+#: src/update.c:594
+#, c-format
+msgid ""
+"Android won't install v%s over this copy of GBA DS: it was signed with "
+"another key (a test build?). Uninstall GBA DS, then install the new version "
+"from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are"
+" kept."
+msgstr ""
+"Android не установит v%s поверх этой копии GBA DS: она подписана другим "
+"ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с "
+"github.com/kyannon/gba-ds/releases. Ваши файлы в папке GBA DS сохранятся."
 
-msgid "Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-ds/releases (your files in the GBA DS folder are kept)."
-msgstr "Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или удалите GBA DS и установите v%s с github.com/kyannon/gba-ds/releases (ваши файлы в папке GBA DS сохранятся)."
+#: src/update.c:599
+#, c-format
+msgid ""
+"Android won't install v%s over this copy of GBA DS: this copy is a test "
+"build made after it, and Android doesn't go back to an earlier build. Keep "
+"this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-"
+"ds/releases (your files in the GBA DS folder are kept)."
+msgstr ""
+"Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая "
+"сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или "
+"удалите GBA DS и установите v%s с github.com/kyannon/gba-ds/releases (ваши "
+"файлы в папке GBA DS сохранятся)."
 
+#: src/android.c:490
 msgid "Android's installer couldn't be reached"
 msgstr "Не удалось открыть установщик Android"
 
+#: src/game.c:870
 msgid "Another emulator's"
 msgstr "Другого эмулятора"
 
+#: src/game.c:879
 msgid "Apr"
 msgstr "апр"
 
+#: src/game.c:754 src/game.c:760 src/game.c:3904
 msgid "Are You Sure?"
 msgstr "Вы уверены?"
 
-msgid "Are you sure? A: switch it %s now and carry on from here. Y: not yet (more changes first). B: call it off"
-msgstr "Вы уверены? A: %s сейчас и продолжить отсюда. Y: пока нет (сначала другие изменения). B: отмена"
+#: src/game.c:1824
+#, c-format
+msgid ""
+"Are you sure? A: switch it %s now and carry on from here. Y: not yet (more "
+"changes first). B: call it off"
+msgstr ""
+"Вы уверены? A: %s сейчас и продолжить отсюда. Y: пока нет (сначала другие "
+"изменения). B: отмена"
 
+#: src/game.c:1756
 msgid "Are you sure? A: use them now and carry on from here. B: call it off"
 msgstr "Вы уверены? A: применить сейчас и продолжить отсюда. B: отмена"
 
+#: src/library.c:3083
 msgid "Are you sure? Allow RAOfflineProxy"
 msgstr "Вы уверены? Разрешить RAOfflineProxy"
 
+#: src/library.c:3145 src/library.c:3609
 msgid "Are you sure? Delete them"
 msgstr "Вы уверены? Удалить их"
 
+#: src/library.c:3144 src/library.c:3608
 msgid "Are you sure? Reset settings"
 msgstr "Вы уверены? Сбросить настройки"
 
-msgid "Are you sure? Save your game first. A: download it, switch it on and restart. B: call it off"
-msgstr "Вы уверены? Сначала сохраните игру. A: скачать, включить и перезапустить. B: отмена"
+#: src/game.c:1766
+msgid ""
+"Are you sure? Save your game first. A: download it, switch it on and "
+"restart. B: call it off"
+msgstr ""
+"Вы уверены? Сначала сохраните игру. A: скачать, включить и перезапустить. B:"
+" отмена"
 
-msgid "Are you sure? Save your game first. A: restart %s it now. Y: not yet (more changes first). B: call it off"
-msgstr "Вы уверены? Сначала сохраните игру. A: перезапустить, %s сейчас. Y: пока нет (сначала другие изменения). B: отмена"
+#: src/game.c:1828
+#, c-format
+msgid ""
+"Are you sure? Save your game first. A: restart %s it now. Y: not yet (more "
+"changes first). B: call it off"
+msgstr ""
+"Вы уверены? Сначала сохраните игру. A: перезапустить, %s сейчас. Y: пока нет"
+" (сначала другие изменения). B: отмена"
 
+#: src/game.c:1756
 msgid "Are you sure? Save your game first. A: restart now. B: call it off"
-msgstr "Вы уверены? Сначала сохраните игру. A: перезапустить сейчас. B: отмена"
+msgstr ""
+"Вы уверены? Сначала сохраните игру. A: перезапустить сейчас. B: отмена"
 
-msgid "Are you sure? Touch it again to delete every game's own settings. Anything else cancels."
-msgstr "Вы уверены? Коснитесь ещё раз, чтобы удалить настройки всех игр. Любое другое действие отменит."
+#: src/library.c:2834
+msgid ""
+"Are you sure? Touch it again to delete every game's own settings. Anything "
+"else cancels."
+msgstr ""
+"Вы уверены? Коснитесь ещё раз, чтобы удалить настройки всех игр. Любое "
+"другое действие отменит."
 
-msgid "Are you sure? Touch it again to put every setting back to its default. Anything else cancels."
-msgstr "Вы уверены? Коснитесь ещё раз, чтобы вернуть все настройки по умолчанию. Любое другое действие отменит."
+#: src/library.c:2833
+msgid ""
+"Are you sure? Touch it again to put every setting back to its default. "
+"Anything else cancels."
+msgstr ""
+"Вы уверены? Коснитесь ещё раз, чтобы вернуть все настройки по умолчанию. "
+"Любое другое действие отменит."
 
+#: src/config.c:667
 msgid "As fast as it goes"
 msgstr "Как можно быстрее"
 
+#: src/config.c:637 src/config.c:639 src/config.c:640
 msgid "As GBA"
 msgstr "Как у GBA"
 
+#: src/game.c:1689 src/game.c:1849
 msgid "As the game started"
 msgstr "Как при запуске игры"
 
+#: src/game.c:879
 msgid "Aug"
 msgstr "авг"
 
+#: src/config.c:680
 msgid "Auto-load"
 msgstr "Автозагрузка"
 
+#: src/game.c:3884
 msgid "Auto-Load: Off"
 msgstr "Автозагрузка: выкл"
 
+#: src/game.c:3884
 msgid "Auto-Load: On"
 msgstr "Автозагрузка: вкл"
 
+#: src/config.c:758
 msgid "Auto-rotate"
 msgstr "Автоповорот"
 
+#: src/config.c:651 src/config.c:656 src/config.c:672 src/library.c:2990 ...
 msgid "Automatic"
 msgstr "Автоматически"
 
+#: src/library.c:3735
 msgid "Automatic checks: Off"
 msgstr "Автопроверка: выкл"
 
+#: src/library.c:3735
 msgid "Automatic checks: On"
 msgstr "Автопроверка: вкл"
 
-msgid "Automatic follows the system. Text that isn't translated yet stays in English."
-msgstr "«Автоматически» — как в системе. Ещё не переведённый текст остаётся на английском."
+#: src/config.c:676 src/library.c:3155 src/library.c:3617 src/library.c:4091
+msgid ""
+"Automatic follows the system. Text that isn't translated yet stays in "
+"English."
+msgstr ""
+"«Автоматически» — как в системе. Ещё не переведённый текст остаётся на "
+"английском."
 
+#: src/config.c:721
 msgid "B (bottom) button"
 msgstr "Кнопка B (нижняя)"
 
+#: src/game.c:1110 src/game.c:1884 src/game.c:3266 src/game.c:3357 ...
 msgid "Back"
 msgstr "Назад"
 
+#: src/ra.c:1448
 msgid "Back online"
 msgstr "Снова в сети"
 
+#: src/hotkeys.c:407
+#, c-format
 msgid "Back to %s and the buttons it started with"
 msgstr "Назад к %s и кнопкам, с которыми он запускался"
 
+#: src/esinteg.c:339
 msgid "BananaOS's systems list has no Game Boy Advance entry."
 msgstr "В списке систем BananaOS нет Game Boy Advance."
 
-msgid "Behind the logo when it's all the second screen shows. Black blends into OLED screens."
-msgstr "Фон за логотипом, когда второй экран показывает только его. Чёрный сливается с OLED-экранами."
+#: src/config.c:755
+msgid ""
+"Behind the logo when it's all the second screen shows. Black blends into "
+"OLED screens."
+msgstr ""
+"Фон за логотипом, когда второй экран показывает только его. Чёрный сливается"
+" с OLED-экранами."
 
+#: src/config.c:710
 msgid "Bezel logo"
 msgstr "Логотип рамки"
 
+#: src/config.c:616
 msgid "Black"
 msgstr "Чёрный"
 
+#: src/config.c:619
 msgid "Blue"
 msgstr "Синий"
 
+#: src/config.c:659
 msgid "Both screens"
 msgstr "Оба экрана"
 
+#: src/config.c:655
 msgid "Both, automatic"
 msgstr "Оба, автоматически"
 
+#: src/config.c:659
 msgid "Bottom screen"
 msgstr "Нижний экран"
 
+#: src/config.c:716
 msgid "Bottom screen brightness"
 msgstr "Яркость нижнего экрана"
 
+#: src/game.c:2109
 msgid "Bug Report"
 msgstr "Сообщить об ошибке"
 
+#: src/game.c:5033
 msgid "Bug report saved in bug-reports"
 msgstr "Отчёт об ошибке сохранён в bug-reports"
 
+#: src/game.c:5031
 msgid "Bug report saved in bug-reports."
 msgstr "Отчёт об ошибке сохранён в bug-reports."
 
+#: src/game.c:7284
 msgid "Bug reports aren't available in hardcore mode."
 msgstr "Отчёты об ошибках недоступны в хардкоре."
 
+#: src/game.c:640
 msgid "Buttons"
 msgstr "Кнопки"
 
+#: src/mapper.c:264
 msgid "Buttons mapped"
 msgstr "Кнопки назначены"
 
+#: src/game.c:870
 msgid "Can't be read"
 msgstr "Не читается"
 
+#: src/game.c:1368
 msgid "Can't be read: not a patch, or damaged"
 msgstr "Не читается: не патч или повреждён"
 
+#: src/esinteg.c:171
 msgid "Can't find the GBA DS folder."
 msgstr "Не найдена папка GBA DS."
 
+#: src/paths.c:724
+#, c-format
 msgid "Can't reach GBA DS's folder, using %s for now: %s"
 msgstr "Нет доступа к папке GBA DS, пока используется %s: %s"
 
+#: src/game.c:2734
 msgid "Can't rewind further"
 msgstr "Дальше перемотать нельзя"
 
+#: src/library.c:2073
 msgid "Can't save files here: no states, logos or screenshots"
 msgstr "Здесь нельзя сохранять файлы: без сохранений, логотипов и скриншотов"
 
+#: src/paths.c:754
+#, c-format
 msgid "Can't save in the chosen folder, files not moved: %s"
 msgstr "Не удаётся сохранять в выбранную папку, файлы не перенесены: %s"
 
+#: src/folderpick.c:204 src/game.c:3346 src/mapper.c:288
 msgid "Cancel"
 msgstr "Отмена"
 
+#: src/config.c:653
 msgid "Center"
 msgstr "По центру"
 
+#: src/config.c:654
 msgid "Centered"
 msgstr "По центру"
 
-msgid "Changes some of the same bytes as %s, and goes over it there: they may not work together"
-msgstr "Меняет некоторые из тех же байтов, что и %s, и перекрывает его там: они могут не работать вместе"
+#: src/game.c:1550
+#, c-format
+msgid ""
+"Changes some of the same bytes as %s, and goes over it there: they may not "
+"work together"
+msgstr ""
+"Меняет некоторые из тех же байтов, что и %s, и перекрывает его там: они "
+"могут не работать вместе"
 
+#: src/game.c:1112
 msgid "Cheats"
 msgstr "Читы"
 
+#: src/library.c:3735
 msgid "Check now"
 msgstr "Проверить сейчас"
 
+#: src/ra.c:1269 src/ra.c:1272
 msgid "Check ra_username and ra_password in gba-ds.cfg"
 msgstr "Проверьте ra_username и ra_password в gba-ds.cfg"
 
+#: src/ra.c:1272
 msgid "Check the account in EmulationStation's RetroAchievements settings"
 msgstr "Проверьте аккаунт в настройках RetroAchievements в EmulationStation"
 
+#: src/library.c:4037 src/library.c:4038
 msgid "Choose"
 msgstr "Выбрать"
 
+#: src/library.c:3485
 msgid "Choose a folder in Android's file picker..."
 msgstr "Выберите папку в файловом менеджере Android..."
 
+#: src/library.c:3471
 msgid "Choose Game Boy Color ROM folder"
 msgstr "Выбрать папку с ROM Game Boy Color"
 
+#: src/library.c:3470
 msgid "Choose Game Boy ROM folder"
 msgstr "Выбрать папку с ROM Game Boy"
 
+#: src/library.c:3468
 msgid "Choose GBA DS folder"
 msgstr "Выбрать папку GBA DS"
 
+#: src/game.c:3579
 msgid "Choose how to show both screens first"
 msgstr "Сначала выберите, как показывать оба экрана"
 
+#: src/game.c:6245
+#, c-format
 msgid "Choose it again to close %s: %s"
 msgstr "Выберите ещё раз, чтобы закрыть %s: %s"
 
+#: src/game.c:6244
 msgid "Choose it again to restart: unsaved progress is lost"
-msgstr "Выберите ещё раз, чтобы перезапустить: несохранённый прогресс пропадёт"
+msgstr ""
+"Выберите ещё раз, чтобы перезапустить: несохранённый прогресс пропадёт"
 
+#: src/library.c:3467
 msgid "Choose ROM folder"
 msgstr "Выбрать папку с ROM"
 
+#: src/library.c:3467
 msgid "Choose save folder"
 msgstr "Выбрать папку сохранений"
 
+#: src/library.c:4026
 msgid "Choose the language for GBA DS's menus."
 msgstr "Выберите язык меню GBA DS."
 
+#: src/paths.c:751
+#, c-format
 msgid "Chosen folder is inside GBA DS's own, files not moved: %s"
 msgstr "Выбранная папка внутри папки GBA DS, файлы не перенесены: %s"
 
+#: src/paths.c:748
+#, c-format
 msgid "Chosen folder not found, files not moved: %s"
 msgstr "Выбранная папка не найдена, файлы не перенесены: %s"
 
+#: src/library.c:3037
 msgid "Chosen here:"
 msgstr "Выбрано здесь:"
 
+#: src/hotkeys.c:22
 msgid "Close emulator"
 msgstr "Закрыть эмулятор"
 
+#: src/game.c:640 src/game.c:755
 msgid "Close Game"
 msgstr "Закрыть игру"
 
+#: src/hotkeys.c:22
 msgid "Close game"
 msgstr "Закрыть игру"
 
+#: src/game.c:640 src/game.c:755
 msgid "Close GBA DS"
 msgstr "Закрыть GBA DS"
 
+#: src/config.c:654
 msgid "Closest to gap"
 msgstr "Ближе к зазору"
 
+#: src/config.c:679
 msgid "Closing a game saves where you are."
 msgstr "При закрытии игры текущее место сохраняется."
 
+#: src/config.c:714
 msgid "Color"
 msgstr "Цвет"
 
+#: src/game.c:3339
 msgid "color"
 msgstr "цвет"
 
+#: src/config.c:697
 msgid "Color correction"
 msgstr "Коррекция цвета"
 
+#: src/game.c:3881
 msgid "Color Correction: Off"
 msgstr "Коррекция цвета: выкл"
 
+#: src/game.c:3881
 msgid "Color Correction: On"
 msgstr "Коррекция цвета: вкл"
 
+#: src/config.c:697
 msgid "Colors as a Game Boy Advance's screen showed them."
 msgstr "Цвета, как их показывал экран Game Boy Advance."
 
-msgid "Colors of a Game Boy game: as set for GBA games, none, or as a Game Boy Color or a Game Boy Advance screen showed them."
-msgstr "Цвета игры Game Boy: как для игр GBA, без коррекции или как их показывал экран Game Boy Color или Game Boy Advance."
+#: src/config.c:690
+msgid ""
+"Colors of a Game Boy game: as set for GBA games, none, or as a Game Boy "
+"Color or a Game Boy Advance screen showed them."
+msgstr ""
+"Цвета игры Game Boy: как для игр GBA, без коррекции или как их показывал "
+"экран Game Boy Color или Game Boy Advance."
 
-msgid "Confirm the update to v%s in Android's installer. Android closes GBA DS while it installs; open it again afterwards. If Android asks first, allow GBA DS to install apps."
-msgstr "Подтвердите обновление до v%s в установщике Android. Android закроет GBA DS на время установки; потом откройте снова. Если Android спросит, разрешите GBA DS устанавливать приложения."
+#: src/library.c:3774
+#, c-format
+msgid ""
+"Confirm the update to v%s in Android's installer. Android closes GBA DS "
+"while it installs; open it again afterwards. If Android asks first, allow "
+"GBA DS to install apps."
+msgstr ""
+"Подтвердите обновление до v%s в установщике Android. Android закроет GBA DS "
+"на время установки; потом откройте снова. Если Android спросит, разрешите "
+"GBA DS устанавливать приложения."
 
+#: src/config.c:757
 msgid "Contextual toggle"
 msgstr "Контекстное переключение"
 
+#: src/library.c:4044 src/library.c:4045 src/library.c:4069
 msgid "Continue"
 msgstr "Продолжить"
 
+#: src/config.c:707
 msgid "Controller over the screen"
 msgstr "Контроллер поверх экрана"
 
+#: src/game.c:4058
 msgid "Controls"
 msgstr "Управление"
 
+#: src/esinteg.c:422
+#, c-format
 msgid "Couldn't change %s."
 msgstr "Не удалось изменить %s."
 
-msgid "Couldn't change the files in %s/custom_systems: allow GBA DS All files access in Android's settings."
-msgstr "Не удалось изменить файлы в %s/custom_systems: разрешите GBA DS доступ ко всем файлам в настройках Android."
+#: src/esde.c:439
+#, c-format
+msgid ""
+"Couldn't change the files in %s/custom_systems: allow GBA DS All files "
+"access in Android's settings."
+msgstr ""
+"Не удалось изменить файлы в %s/custom_systems: разрешите GBA DS доступ ко "
+"всем файлам в настройках Android."
 
+#: src/update.c:365
 msgid "Couldn't check for updates."
 msgstr "Не удалось проверить обновления."
 
+#: src/update.c:284 src/update.c:323
+#, c-format
 msgid "Couldn't check for updates: %s."
 msgstr "Не удалось проверить обновления: %s."
 
+#: src/ra.c:1241
 msgid "Couldn't connect"
 msgstr "Не удалось подключиться"
 
+#: src/update.c:530
+#, c-format
 msgid "Couldn't download the update: %s."
 msgstr "Не удалось скачать обновление: %s."
 
+#: src/chtdl.c:306
+#, c-format
 msgid "Couldn't download them (the server said %d)"
 msgstr "Не удалось скачать (сервер ответил %d)"
 
+#: src/chtdl.c:304
+#, c-format
 msgid "Couldn't download them: %s"
 msgstr "Не удалось скачать: %s"
 
+#: src/esinteg.c:331
 msgid "Couldn't find GBA DS's folder."
 msgstr "Не найдена папка GBA DS."
 
+#: src/chtdl.c:279
 msgid "Couldn't get the list of libretro's cheats: is the Wi-Fi on?"
 msgstr "Не удалось получить список читов libretro: включён ли Wi-Fi?"
 
+#: src/update.c:564
+#, c-format
 msgid "Couldn't install the update: %s."
 msgstr "Не удалось установить обновление: %s."
 
+#: src/library.c:3107 src/library.c:3313 src/library.c:3324
 msgid "Couldn't keep that choice."
 msgstr "Не удалось сохранить выбор."
 
+#: src/ra.c:1334
 msgid "Couldn't load the achievements"
 msgstr "Не удалось загрузить достижения"
 
+#: src/game.c:6857
 msgid "Couldn't load the game"
 msgstr "Не удалось загрузить игру"
 
+#: src/paths.c:767
+#, c-format
 msgid "Couldn't move GBA DS's files, they stay in %s"
 msgstr "Не удалось перенести файлы GBA DS, они остаются в %s"
 
+#: src/library.c:3540 src/library.c:3565
 msgid "Couldn't open the file picker."
 msgstr "Не удалось открыть выбор файлов."
 
+#: src/library.c:3268
 msgid "Couldn't open the sign-in box."
 msgstr "Не удалось открыть окно входа."
 
+#: src/esinteg.c:275
 msgid "Couldn't remove the setting file."
 msgstr "Не удалось удалить файл настроек."
 
+#: src/mapper.c:264
 msgid "Couldn't save"
 msgstr "Не удалось сохранить"
 
+#: src/game.c:4955 src/game.c:4975 src/game.c:5010
 msgid "Couldn't save the bug report."
 msgstr "Не удалось сохранить отчёт об ошибке."
 
+#: src/chtdl.c:307
 msgid "Couldn't save them in the cheats folder"
 msgstr "Не удалось сохранить их в папку читов"
 
+#: src/library.c:3199
+#, c-format
 msgid "Couldn't sign in as %s%s%s. Sign in to try again."
 msgstr "Не удалось войти как %s%s%s. Войдите, чтобы попробовать снова."
 
+#: src/update.c:556
+#, c-format
 msgid "Couldn't start installing the update: %s."
 msgstr "Не удалось начать установку обновления: %s."
 
+#: src/update.c:680
 msgid "Couldn't start the download."
 msgstr "Не удалось начать загрузку."
 
+#: src/esinteg.c:377
+#, c-format
 msgid "Couldn't write %s."
 msgstr "Не удалось записать %s."
 
+#: src/esinteg.c:259
+#, c-format
 msgid "Couldn't write to %s."
 msgstr "Не удалось записать в %s."
 
+#: src/config.c:658
 msgid "Custom"
 msgstr "Свой"
 
+#: src/config.c:681
 msgid "Custom logos"
 msgstr "Свои логотипы"
 
+#: src/game.c:3899
 msgid "Custom Logos: Do Not Use"
 msgstr "Свои логотипы: не использовать"
 
+#: src/game.c:3899
 msgid "Custom Logos: Full Detail"
 msgstr "Свои логотипы: полная детализация"
 
+#: src/game.c:3899
 msgid "Custom Logos: Pixelated"
 msgstr "Свои логотипы: пиксельные"
 
+#: src/game.c:3338
 msgid "D-pad"
 msgstr "D-pad"
 
+#: src/config.c:727
 msgid "D-pad down"
 msgstr "D-pad вниз"
 
+#: src/config.c:728
 msgid "D-pad left"
 msgstr "D-pad влево"
 
+#: src/config.c:729
 msgid "D-pad right"
 msgstr "D-pad вправо"
 
+#: src/config.c:726
 msgid "D-pad up"
 msgstr "D-pad вверх"
 
+#: src/config.c:617
 msgid "Dark"
 msgstr "Тёмная"
 
+#: src/config.c:616
 msgid "Dark grey"
 msgstr "Тёмно-серый"
 
-msgid "Darkens the bottom screen, in this app only: the device's own brightness is left alone (and this can't go above it)."
-msgstr "Затемняет нижний экран только в этом приложении: яркость самого устройства не меняется (и выше неё это не поднимется)."
+#: src/config.c:716
+msgid ""
+"Darkens the bottom screen, in this app only: the device's own brightness is "
+"left alone (and this can't go above it)."
+msgstr ""
+"Затемняет нижний экран только в этом приложении: яркость самого устройства "
+"не меняется (и выше неё это не поднимется)."
 
-msgid "Darkens the top screen, in this app only: the device's own brightness is left alone (and this can't go above it)."
-msgstr "Затемняет верхний экран только в этом приложении: яркость самого устройства не меняется (и выше неё это не поднимется)."
+#: src/config.c:715
+msgid ""
+"Darkens the top screen, in this app only: the device's own brightness is "
+"left alone (and this can't go above it)."
+msgstr ""
+"Затемняет верхний экран только в этом приложении: яркость самого устройства "
+"не меняется (и выше неё это не поднимется)."
 
+#: src/game.c:879
 msgid "Dec"
 msgstr "дек"
 
+#: src/game.c:2047 src/game.c:3200
 msgid "Del"
 msgstr "Стереть"
 
+#: src/library.c:3145 src/library.c:3609
 msgid "Delete per-game settings"
 msgstr "Удалить настройки игр"
 
+#: src/library.c:2844
+#, c-format
 msgid "Deleted the settings of %d games."
 msgstr "Удалены настройки игр: %d."
 
+#: src/library.c:2844
 msgid "Deleted the settings of 1 game."
 msgstr "Удалены настройки 1 игры."
 
+#: src/game.c:6165
 msgid "Discard changes"
 msgstr "Отменить изменения"
 
+#: src/game.c:723 src/library.c:2501
 msgid "Display"
 msgstr "Экран"
 
+#: src/config.c:629
 msgid "DMG"
 msgstr "DMG"
 
+#: src/game.c:2049 src/game.c:3200 src/hotkeys.c:147
 msgid "Done"
 msgstr "Готово"
 
+#: src/game.c:2049
 msgid "Done (No Note)"
 msgstr "Готово (без заметки)"
 
+#: src/game.c:1056
+#, c-format
 msgid "Done: %d cheats for this game"
 msgstr "Готово: читов для этой игры — %d"
 
+#: src/config.c:640
 msgid "Dot matrix"
 msgstr "Точечная матрица"
 
+#: src/hotkeys.c:21 src/mapper.c:30
 msgid "Down"
 msgstr "Вниз"
 
+#: src/game.c:1125
 msgid "Download cheats from libretro"
 msgstr "Скачать читы из libretro"
 
+#: src/game.c:1785
 msgid "Downloaded, but it doesn't fit this ROM: it's left off"
 msgstr "Скачан, но не подходит к этому ROM: он выключен"
 
+#: src/game.c:1790
+#, c-format
 msgid "Downloaded. Up to %d patches can be on at once: switch one off first"
-msgstr "Скачан. Одновременно можно включить не больше %d патчей: сначала выключите один"
+msgstr ""
+"Скачан. Одновременно можно включить не больше %d патчей: сначала выключите "
+"один"
 
+#: src/library.c:3779 src/library.c:3781
 msgid "Downloading"
 msgstr "Загрузка"
 
+#: src/game.c:1045
 msgid "Downloading cheats from libretro..."
 msgstr "Загружаю читы из libretro..."
 
+#: src/game.c:1774
 msgid "Downloading the widescreen patch..."
 msgstr "Загружаю патч широкого экрана..."
 
+#: src/config.c:694
 msgid "Dual-mode games"
 msgstr "Двухрежимные игры"
 
-msgid "Earn achievements in casual mode with your retroachievements.org account. GBA DS keeps a sign-in token, not your password."
-msgstr "Получайте достижения в обычном режиме с аккаунтом retroachievements.org. GBA DS хранит токен входа, а не пароль."
+#: src/library.c:3205
+msgid ""
+"Earn achievements in casual mode with your retroachievements.org account. "
+"GBA DS keeps a sign-in token, not your password."
+msgstr ""
+"Получайте достижения в обычном режиме с аккаунтом retroachievements.org. GBA"
+" DS хранит токен входа, а не пароль."
 
+#: src/config.c:625
 msgid "Edge stretch"
 msgstr "Растяжение краёв"
 
+#: src/config.c:672
 msgid "English"
 msgstr "English"
 
+#: src/library.c:3341
 msgid "Enter both your username and your password."
 msgstr "Введите и имя пользователя, и пароль."
 
+#: src/library.c:3191
 msgid "Enter your account in the sign-in box..."
 msgstr "Введите данные аккаунта в окне входа..."
 
+#: src/config.c:657
 msgid "Equal"
 msgstr "Поровну"
 
+#: src/esde.c:426
 msgid "ES-DE's folder wasn't found."
 msgstr "Папка ES-DE не найдена."
 
+#: src/config.c:673
 msgid "Every 0.5 s"
 msgstr "Каждые 0,5 с"
 
+#: src/config.c:673
 msgid "Every 1.5 s"
 msgstr "Каждые 1,5 с"
 
+#: src/config.c:673
 msgid "Every 3 s"
 msgstr "Каждые 3 с"
 
+#: src/mapper.c:468
 msgid "Every button was skipped, so nothing changed."
 msgstr "Все кнопки пропущены, ничего не изменилось."
 
+#: src/config.c:673
 msgid "Every second"
 msgstr "Каждую секунду"
 
+#: src/library.c:3576
 msgid "Every tab shows the games' file names."
 msgstr "Во всех вкладках показываются имена файлов игр."
 
+#: src/game.c:1913 src/game.c:1915
 msgid "Fails"
 msgstr "Не подходит"
 
+#: src/config.c:666
 msgid "Fast (20 a second)"
 msgstr "Быстро (20 в секунду)"
 
+#: src/config.c:744 src/config.c:746
 msgid "Fast forward"
 msgstr "Перемотка вперёд"
 
+#: src/hotkeys.c:24
 msgid "Fast forward (hold)"
 msgstr "Перемотка вперёд (удерживать)"
 
+#: src/game.c:7623
 msgid "Fast forward is off in the settings."
 msgstr "Перемотка вперёд выключена в настройках."
 
+#: src/game.c:7622
 msgid "Fast forward isn't available in hardcore mode."
 msgstr "Перемотка вперёд недоступна в хардкоре."
 
+#: src/hotkeys.c:23
 msgid "Fast forward on/off"
 msgstr "Перемотка вперёд вкл/выкл"
 
+#: src/game.c:3892
+#, c-format
 msgid "Fast Forward: %dx"
 msgstr "Перемотка: %dx"
 
+#: src/game.c:3891
 msgid "Fast Forward: Max"
 msgstr "Перемотка: макс."
 
+#: src/game.c:3893
 msgid "Fast Forward: Off"
 msgstr "Перемотка: выкл"
 
+#: src/game.c:3893
 msgid "Fast Forward: Off in hardcore"
 msgstr "Перемотка: выкл в хардкоре"
 
+#: src/game.c:2739
 msgid "Fast forwarding..."
 msgstr "Перемотка вперёд..."
 
+#: src/config.c:752
 msgid "Faster CPU"
 msgstr "Быстрее процессор"
 
+#: src/game.c:879
 msgid "Feb"
 msgstr "фев"
 
+#: src/library.c:3873
 msgid "First run only. B: back"
 msgstr "Только при первом запуске. B: назад"
 
+#: src/config.c:627
 msgid "Fit"
 msgstr "Вписать"
 
+#: src/library.c:3464
 msgid "Folders"
 msgstr "Папки"
 
+#: src/library.c:2630
 msgid "Folders, accounts, updates"
 msgstr "Папки, аккаунты, обновления"
 
+#: src/library.c:3176
 msgid "Follows how you hold the phone, and Android's own rotation lock."
-msgstr "Следует за тем, как вы держите телефон, и за блокировкой поворота Android."
+msgstr ""
+"Следует за тем, как вы держите телефон, и за блокировкой поворота Android."
 
-msgid "For a game that ran slowly on a GBA: its CPU runs faster, so it runs as smoothly as it was made to."
-msgstr "Для игры, которая тормозила на GBA: её процессор работает быстрее, и она идёт так плавно, как задумывалось."
+#: src/config.c:752
+msgid ""
+"For a game that ran slowly on a GBA: its CPU runs faster, so it runs as "
+"smoothly as it was made to."
+msgstr ""
+"Для игры, которая тормозила на GBA: её процессор работает быстрее, и она "
+"идёт так плавно, как задумывалось."
 
+#: src/config.c:688
 msgid "For the Game Boy screen: how its picture fills the screen."
 msgstr "Для экрана Game Boy: как его картинка заполняет экран."
 
+#: src/config.c:735
 msgid "Frame buffer"
 msgstr "Буфер кадра"
 
+#: src/game.c:3886
 msgid "Frame Buffer: Always on here"
 msgstr "Буфер кадра: здесь всегда включён"
 
+#: src/game.c:3886
 msgid "Frame Buffer: Off"
 msgstr "Буфер кадра: выкл"
 
+#: src/game.c:3886
 msgid "Frame Buffer: On"
 msgstr "Буфер кадра: вкл"
 
+#: src/config.c:711
 msgid "Frames a second above the game, all the time."
 msgstr "Кадры в секунду над игрой, всё время."
 
+#: src/library.c:3447
+#, c-format
 msgid "from %s/gamelist.xml"
 msgstr "из %s/gamelist.xml"
 
+#: src/library.c:3037
 msgid "From RetroArch's settings:"
 msgstr "Из настроек RetroArch:"
 
+#: src/config.c:624
 msgid "Full detail"
 msgstr "Полная детализация"
 
+#: src/config.c:625
 msgid "Full Width"
 msgstr "Во всю ширину"
 
+#: src/game.c:3637 src/game.c:3640 src/game.c:3648
 msgid "Game"
 msgstr "Игра"
 
+#: src/config.c:650
 msgid "Game below"
 msgstr "Игра снизу"
 
+#: src/config.c:637
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
+#: src/config.c:693
 msgid "Game Boy border"
 msgstr "Рамка Game Boy"
 
+#: src/config.c:637
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
+#: src/config.c:690
 msgid "Game Boy color correction"
 msgstr "Коррекция цвета Game Boy"
 
+#: src/library.c:3472
 msgid "Game Boy folders next to the GBA one"
 msgstr "Папки Game Boy рядом с папкой GBA"
 
-msgid "Game Boy games are read from %s, Game Boy Color games from %s. Names: GBA %s; GB %s; GBC %s. Switch tabs with L2 / R2 or by touching them."
-msgstr "Игры Game Boy берутся из %s, игры Game Boy Color — из %s. Названия: GBA — %s; GB — %s; GBC — %s. Вкладки переключаются L2 / R2 или касанием."
+#: src/library.c:3451
+#, c-format
+msgid ""
+"Game Boy games are read from %s, Game Boy Color games from %s. Names: GBA "
+"%s; GB %s; GBC %s. Switch tabs with L2 / R2 or by touching them."
+msgstr ""
+"Игры Game Boy берутся из %s, игры Game Boy Color — из %s. Названия: GBA — "
+"%s; GB — %s; GBC — %s. Вкладки переключаются L2 / R2 или касанием."
 
-msgid "Game Boy games are read from the gb and gbc folders next to the GBA one."
+#: src/library.c:3570
+msgid ""
+"Game Boy games are read from the gb and gbc folders next to the GBA one."
 msgstr "Игры Game Boy берутся из папок gb и gbc рядом с папкой GBA."
 
+#: src/config.c:687
 msgid "Game Boy games: in a GBA's frame, or the Game Boy's own screen."
 msgstr "Игры Game Boy: в рамке GBA или на собственном экране Game Boy."
 
+#: src/config.c:691
 msgid "Game Boy ghosting"
 msgstr "Шлейф Game Boy"
 
+#: src/config.c:689
 msgid "Game Boy palette"
 msgstr "Палитра Game Boy"
 
+#: src/config.c:732
 msgid "Game Boy Player"
 msgstr "Game Boy Player"
 
+#: src/game.c:6163
 msgid "Game Boy Player counts when the game starts again."
 msgstr "Game Boy Player применится при следующем запуске игры."
 
+#: src/config.c:688
 msgid "Game Boy scale"
 msgstr "Масштаб Game Boy"
 
+#: src/config.c:626
 msgid "Game Boy screen"
 msgstr "Экран Game Boy"
 
+#: src/config.c:692
 msgid "Game Boy shader"
 msgstr "Шейдер Game Boy"
 
+#: src/config.c:687
 msgid "Game Boy size"
 msgstr "Размер Game Boy"
 
+#: src/library.c:3469
 msgid "Game Boy tabs: folders and names"
 msgstr "Вкладки Game Boy: папки и названия"
 
+#: src/ra.c:1390
 msgid "GAME COMPLETED"
 msgstr "ИГРА ПРОЙДЕНА"
 
+#: src/config.c:678
 msgid "Game names"
 msgstr "Названия игр"
 
+#: src/config.c:650
 msgid "Game on top"
 msgstr "Игра сверху"
 
+#: src/config.c:655
 msgid "Game only"
 msgstr "Только игра"
 
+#: src/game.c:6325
 msgid "Game restarted"
 msgstr "Игра перезапущена"
 
+#: src/config.c:685
 msgid "Game screen scale"
 msgstr "Масштаб экрана игры"
 
+#: src/config.c:629
 msgid "Game's own"
 msgstr "Свой у игры"
 
+#: src/library.c:2500
 msgid "Games"
 msgstr "Игры"
 
+#: src/library.c:3118
+#, c-format
 msgid "Games are read from %s (subfolders too). Saves (%s) are kept in %s."
 msgstr "Игры берутся из %s (и из подпапок). Сохранения (%s) хранятся в %s."
 
-msgid "Games are read from %s (subfolders too). Saves (%s) are kept next to the games."
-msgstr "Игры берутся из %s (и из подпапок). Сохранения (%s) хранятся рядом с играми."
+#: src/library.c:3119
+#, c-format
+msgid ""
+"Games are read from %s (subfolders too). Saves (%s) are kept next to the "
+"games."
+msgstr ""
+"Игры берутся из %s (и из подпапок). Сохранения (%s) хранятся рядом с играми."
 
-msgid "Games made for both a Game Boy and a Game Boy Color: in colour, or as on a Game Boy. Counts from the next start."
-msgstr "Игры для Game Boy и Game Boy Color одновременно: в цвете или как на Game Boy. Применится при следующем запуске."
+#: src/config.c:694
+msgid ""
+"Games made for both a Game Boy and a Game Boy Color: in colour, or as on a "
+"Game Boy. Counts from the next start."
+msgstr ""
+"Игры для Game Boy и Game Boy Color одновременно: в цвете или как на Game "
+"Boy. Применится при следующем запуске."
 
-msgid "Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it has second-screen support for them. Restart BananaOS after switching this."
-msgstr "Игры, выбранные в собственном списке Game Boy Advance в BananaOS, запускаются в GBA DS, если для них есть поддержка второго экрана. После переключения перезапустите BananaOS."
+#: src/library.c:3619
+msgid ""
+"Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it"
+" has second-screen support for them. Restart BananaOS after switching this."
+msgstr ""
+"Игры, выбранные в собственном списке Game Boy Advance в BananaOS, "
+"запускаются в GBA DS, если для них есть поддержка второго экрана. После "
+"переключения перезапустите BananaOS."
 
-msgid "Games run as on a Game Boy Player, so the ones made for it rumble: Mario & Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. Mario & Luigi and Super Mario Advance 4 also use their darker Game Boy Player colors. Counts from the next start of the game."
-msgstr "Игры идут как на Game Boy Player, поэтому сделанные для него вибрируют: Mario & Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. Mario & Luigi и Super Mario Advance 4 ещё и используют свои более тёмные цвета Game Boy Player. Применится при следующем запуске игры."
+#: src/config.c:732
+msgid ""
+"Games run as on a Game Boy Player, so the ones made for it rumble: Mario & "
+"Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. Mario & "
+"Luigi and Super Mario Advance 4 also use their darker Game Boy Player "
+"colors. Counts from the next start of the game."
+msgstr ""
+"Игры идут как на Game Boy Player, поэтому сделанные для него вибрируют: "
+"Mario & Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. "
+"Mario & Luigi и Super Mario Advance 4 ещё и используют свои более тёмные "
+"цвета Game Boy Player. Применится при следующем запуске игры."
 
+#: src/config.c:677
 msgid "Games shown"
 msgstr "Показывать игры"
 
-msgid "Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA DS's data folder."
-msgstr "Игры запускаются с BIOS GBA из gba_bios.bin в папке bios внутри папки данных GBA DS."
+#: src/library.c:2277
+msgid ""
+"Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA "
+"DS's data folder."
+msgstr ""
+"Игры запускаются с BIOS GBA из gba_bios.bin в папке bios внутри папки данных"
+" GBA DS."
 
+#: src/config.c:677
 msgid "Games without second-screen support play on one screen."
 msgstr "Игры без поддержки второго экрана идут на одном экране."
 
-msgid "GammaOS shows its Control Center on the second screen unless Dual-Stack Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA DS again to use both screens."
-msgstr "GammaOS показывает свой Control Center на втором экране, если для GBA DS не включён Dual-Stack Display. Включите его для GBA DS в GammaOS и запустите GBA DS снова, чтобы использовать оба экрана."
+#: src/library.c:4240
+msgid ""
+"GammaOS shows its Control Center on the second screen unless Dual-Stack "
+"Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA "
+"DS again to use both screens."
+msgstr ""
+"GammaOS показывает свой Control Center на втором экране, если для GBA DS не "
+"включён Dual-Stack Display. Включите его для GBA DS в GammaOS и запустите "
+"GBA DS снова, чтобы использовать оба экрана."
 
+#: src/library.c:3464
 msgid "GB and GBC tabs"
 msgstr "Вкладки GB и GBC"
 
+#: src/library.c:3474
 msgid "GB names: choose gamelist.xml folder"
 msgstr "Названия GB: папка с gamelist.xml"
 
+#: src/paths.c:434
 msgid "GBA"
 msgstr "GBA"
 
+#: src/config.c:662
 msgid "GBA A"
 msgstr "GBA A"
 
+#: src/config.c:719
 msgid "GBA A on the right button, or on the bottom one."
 msgstr "GBA A на правой кнопке или на нижней."
 
+#: src/config.c:662
 msgid "GBA B"
 msgstr "GBA B"
 
+#: src/library.c:2268
 msgid "GBA BIOS: Built-in"
 msgstr "BIOS GBA: встроенный"
 
+#: src/library.c:2268
 msgid "GBA BIOS: Your Own"
 msgstr "BIOS GBA: свой"
 
+#: src/config.c:663
 msgid "GBA Down"
 msgstr "GBA вниз"
 
-msgid "GBA DS can't save files there: allow it All files access in Android's settings, or choose another folder."
-msgstr "GBA DS не может сохранять туда файлы: разрешите ему доступ ко всем файлам в настройках Android или выберите другую папку."
+#: src/library.c:2981 src/library.c:3322 src/library.c:3382
+msgid ""
+"GBA DS can't save files there: allow it All files access in Android's "
+"settings, or choose another folder."
+msgstr ""
+"GBA DS не может сохранять туда файлы: разрешите ему доступ ко всем файлам в "
+"настройках Android или выберите другую папку."
 
+#: src/folderpick.c:319
 msgid "GBA DS can't save in this folder: choose another"
 msgstr "GBA DS не может сохранять в эту папку: выберите другую"
 
-msgid "GBA DS can't see your \"GBA DS\" folder: allow it All files access in Android's settings, or put cheat files in %s"
-msgstr "GBA DS не видит вашу папку «GBA DS»: разрешите ему доступ ко всем файлам в настройках Android или положите файлы читов в %s"
+#: src/game.c:1007
+#, c-format
+msgid ""
+"GBA DS can't see your \"GBA DS\" folder: allow it All files access in "
+"Android's settings, or put cheat files in %s"
+msgstr ""
+"GBA DS не видит вашу папку «GBA DS»: разрешите ему доступ ко всем файлам в "
+"настройках Android или положите файлы читов в %s"
 
-msgid "GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save States to a folder on your storage (not in Android/data), then choose it here."
-msgstr "GBA DS не может использовать эту папку. В RetroArch укажите Settings > Directory > Save States папку на вашем хранилище (не в Android/data), затем выберите её здесь."
+#: src/library.c:3002
+msgid ""
+"GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save "
+"States to a folder on your storage (not in Android/data), then choose it "
+"here."
+msgstr ""
+"GBA DS не может использовать эту папку. В RetroArch укажите Settings > "
+"Directory > Save States папку на вашем хранилище (не в Android/data), затем "
+"выберите её здесь."
 
+#: src/library.c:3606
 msgid "GBA DS in BananaOS's GBA list: Off"
 msgstr "GBA DS в списке GBA BananaOS: выкл"
 
+#: src/library.c:3606
 msgid "GBA DS in BananaOS's GBA list: On"
 msgstr "GBA DS в списке GBA BananaOS: вкл"
 
+#: src/library.c:3607
 msgid "GBA DS in EmulationStation: Off"
 msgstr "GBA DS в EmulationStation: выкл"
 
+#: src/library.c:3607
 msgid "GBA DS in EmulationStation: On"
 msgstr "GBA DS в EmulationStation: вкл"
 
+#: src/library.c:3137
 msgid "GBA DS in ES-DE: Off"
 msgstr "GBA DS в ES-DE: выкл"
 
+#: src/library.c:3137
 msgid "GBA DS in ES-DE: On"
 msgstr "GBA DS в ES-DE: вкл"
 
-msgid "GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and open it again to see it."
-msgstr "Теперь GBA DS — эмулятор ES-DE для игр Game Boy Advance. Закройте ES-DE и откройте снова, чтобы это увидеть."
+#: src/esde.c:441
+msgid ""
+"GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and "
+"open it again to see it."
+msgstr ""
+"Теперь GBA DS — эмулятор ES-DE для игр Game Boy Advance. Закройте ES-DE и "
+"откройте снова, чтобы это увидеть."
 
-msgid "GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see it."
-msgstr "GBA DS убран из списка эмуляторов ES-DE. Закройте ES-DE и откройте снова, чтобы это увидеть."
+#: src/esde.c:443
+msgid ""
+"GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see "
+"it."
+msgstr ""
+"GBA DS убран из списка эмуляторов ES-DE. Закройте ES-DE и откройте снова, "
+"чтобы это увидеть."
 
+#: src/game.c:3035
 msgid "GBA DS Logo: Hide"
 msgstr "Логотип GBA DS: скрыть"
 
+#: src/game.c:3035
 msgid "GBA DS Logo: Show"
 msgstr "Логотип GBA DS: показать"
 
+#: src/library.c:2664
 msgid "GBA DS Settings"
 msgstr "Настройки GBA DS"
 
-msgid "GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and install it: Android asks you to confirm. Your games, saves, states and settings are kept."
-msgstr "Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f МБ) и установить: Android попросит подтвердить. Ваши игры, сохранения, состояния и настройки сохранятся."
+#: src/library.c:3748
+#, c-format
+msgid ""
+"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"install it: Android asks you to confirm. Your games, saves, states and "
+"settings are kept."
+msgstr ""
+"Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f "
+"МБ) и установить: Android попросит подтвердить. Ваши игры, сохранения, "
+"состояния и настройки сохранятся."
 
-msgid "GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and restart into it; your games, saves, states and settings are kept."
-msgstr "Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f МБ) и перезапуститься в нём; ваши игры, сохранения, состояния и настройки сохранятся."
+#: src/library.c:3752
+#, c-format
+msgid ""
+"GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and "
+"restart into it; your games, saves, states and settings are kept."
+msgstr ""
+"Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f "
+"МБ) и перезапуститься в нём; ваши игры, сохранения, состояния и настройки "
+"сохранятся."
 
-msgid "GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch is on at a time"
-msgstr "Патч широкого экрана GBA DS: игра в %d:%d (%d x %d). Одновременно включён только один такой патч"
+#: src/game.c:1381
+#, c-format
+msgid ""
+"GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch "
+"is on at a time"
+msgstr ""
+"Патч широкого экрана GBA DS: игра в %d:%d (%d x %d). Одновременно включён "
+"только один такой патч"
 
+#: src/config.c:708
 msgid "GBA DS's bezel, or your own PNGs, round the picture."
 msgstr "Рамка GBA DS или ваши PNG вокруг картинки."
 
+#: src/library.c:3317
 msgid "GBA DS's files are kept there already."
 msgstr "Файлы GBA DS уже хранятся там."
 
-msgid "GBA DS's files go to %s the next time it starts: close GBA DS and open it again."
-msgstr "Файлы GBA DS переедут в %s при следующем запуске: закройте GBA DS и откройте снова."
+#: src/library.c:3327
+#, c-format
+msgid ""
+"GBA DS's files go to %s the next time it starts: close GBA DS and open it "
+"again."
+msgstr ""
+"Файлы GBA DS переедут в %s при следующем запуске: закройте GBA DS и откройте"
+" снова."
 
-msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to %s at the next start."
-msgstr "Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s и при следующем запуске переедут в %s."
+#: src/library.c:3499
+#, c-format
+msgid ""
+"GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to"
+" %s at the next start."
+msgstr ""
+"Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s и "
+"при следующем запуске переедут в %s."
 
+#: src/library.c:3501
+#, c-format
 msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s."
-msgstr "Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s."
+msgstr ""
+"Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s."
 
-msgid "GBA DS's widescreen patch for this game, at the shape of the game's screen (%d:%d). A: download it, switch it on and restart"
-msgstr "Патч широкого экрана GBA DS для этой игры под форму экрана игры (%d:%d). A: скачать, включить и перезапустить"
+#: src/game.c:1492
+#, c-format
+msgid ""
+"GBA DS's widescreen patch for this game, at the shape of the game's screen "
+"(%d:%d). A: download it, switch it on and restart"
+msgstr ""
+"Патч широкого экрана GBA DS для этой игры под форму экрана игры (%d:%d). A: "
+"скачать, включить и перезапустить"
 
-msgid "GBA DS's widescreen patch for this game, at the shape of the other screen (%d:%d). A: download it, switch it on and restart"
-msgstr "Патч широкого экрана GBA DS для этой игры под форму другого экрана (%d:%d). A: скачать, включить и перезапустить"
+#: src/game.c:1493
+#, c-format
+msgid ""
+"GBA DS's widescreen patch for this game, at the shape of the other screen "
+"(%d:%d). A: download it, switch it on and restart"
+msgstr ""
+"Патч широкого экрана GBA DS для этой игры под форму другого экрана (%d:%d). "
+"A: скачать, включить и перезапустить"
 
+#: src/config.c:626
 msgid "GBA frame"
 msgstr "Рамка GBA"
 
+#: src/config.c:662
 msgid "GBA L"
 msgstr "GBA L"
 
+#: src/config.c:663
 msgid "GBA Left"
 msgstr "GBA влево"
 
+#: src/library.c:3473
 msgid "GBA names: choose gamelist.xml folder"
 msgstr "Названия GBA: папка с gamelist.xml"
 
+#: src/config.c:662
 msgid "GBA R"
 msgstr "GBA R"
 
+#: src/config.c:663
 msgid "GBA Right"
 msgstr "GBA вправо"
 
+#: src/config.c:663
 msgid "GBA Up"
 msgstr "GBA вверх"
 
-msgid "gba_bios.bin can't be used now, so games run with the built-in BIOS. Put it back in the bios folder."
-msgstr "gba_bios.bin сейчас нельзя использовать, поэтому игры идут со встроенным BIOS. Верните его в папку bios."
+#: src/library.c:2275
+msgid ""
+"gba_bios.bin can't be used now, so games run with the built-in BIOS. Put it "
+"back in the bios folder."
+msgstr ""
+"gba_bios.bin сейчас нельзя использовать, поэтому игры идут со встроенным "
+"BIOS. Верните его в папку bios."
 
+#: src/library.c:3475
 msgid "GBC names: choose gamelist.xml folder"
 msgstr "Названия GBC: папка с gamelist.xml"
 
+#: src/config.c:658
 msgid "Generated"
 msgstr "Встроенный"
 
+#: src/game.c:1912
 msgid "Get"
 msgstr "Получить"
 
-msgid "Gets this game's cheats from libretro-database again, replacing the ones downloaded before (CC BY-SA 4.0)"
-msgstr "Снова загружает читы этой игры из libretro-database, заменяя скачанные раньше (CC BY-SA 4.0)"
+#: src/game.c:1163
+msgid ""
+"Gets this game's cheats from libretro-database again, replacing the ones "
+"downloaded before (CC BY-SA 4.0)"
+msgstr ""
+"Снова загружает читы этой игры из libretro-database, заменяя скачанные "
+"раньше (CC BY-SA 4.0)"
 
-msgid "Gets this game's cheats from libretro-database, the cheats RetroArch uses (CC BY-SA 4.0)"
-msgstr "Загружает читы этой игры из libretro-database — те, что использует RetroArch (CC BY-SA 4.0)"
+#: src/game.c:1164
+msgid ""
+"Gets this game's cheats from libretro-database, the cheats RetroArch uses "
+"(CC BY-SA 4.0)"
+msgstr ""
+"Загружает читы этой игры из libretro-database — те, что использует RetroArch"
+" (CC BY-SA 4.0)"
 
+#: src/config.c:629
 msgid "Grayscale"
 msgstr "Оттенки серого"
 
+#: src/config.c:619
 msgid "Green"
 msgstr "Зелёный"
 
+#: src/game.c:6332
 msgid "Hardcore is off while a RetroAchievements proxy app is used"
-msgstr "Хардкор выключен, пока используется приложение-прокси RetroAchievements"
+msgstr ""
+"Хардкор выключен, пока используется приложение-прокси RetroAchievements"
 
+#: src/game.c:6345
 msgid "Hardcore needs this game's achievements"
 msgstr "Для хардкора нужны достижения этой игры"
 
+#: src/game.c:3888
 msgid "Hardcore: Off"
 msgstr "Хардкор: выкл"
 
+#: src/game.c:3888
 msgid "Hardcore: On"
 msgstr "Хардкор: вкл"
 
-msgid "Heavy: not yet tried on this device's graphics chip, so it may not run at full speed."
-msgstr "Тяжёлый: ещё не проверен на видеочипе этого устройства, может не идти на полной скорости."
+#: src/ui.c:2010
+msgid ""
+"Heavy: not yet tried on this device's graphics chip, so it may not run at "
+"full speed."
+msgstr ""
+"Тяжёлый: ещё не проверен на видеочипе этого устройства, может не идти на "
+"полной скорости."
 
-msgid "Held on its own or with the hotkey button. The game doesn't get this button"
-msgstr "Удерживается отдельно или с кнопкой горячих клавиш. Игра эту кнопку не получает"
+#: src/hotkeys.c:189
+msgid ""
+"Held on its own or with the hotkey button. The game doesn't get this button"
+msgstr ""
+"Удерживается отдельно или с кнопкой горячих клавиш. Игра эту кнопку не "
+"получает"
 
+#: src/library.c:3176
 msgid "Held on its side: the two screens side by side. Either way round."
 msgstr "Боком: два экрана рядом. Любой стороной."
 
+#: src/library.c:3176
 msgid "Held upright: the two screens one above the other. Either way up."
 msgstr "Вертикально: два экрана один над другим. Любой стороной вверх."
 
+#: src/game.c:3339
 msgid "hex"
 msgstr "hex"
 
+#: src/game.c:3359
 msgid "Hex Color"
 msgstr "Цвет в hex"
 
+#: src/config.c:740
 msgid "Hold L2 to go back in time."
 msgstr "Удерживайте L2, чтобы отмотать время назад."
 
+#: src/config.c:746
 msgid "Hold R2 to play faster."
 msgstr "Удерживайте R2, чтобы играть быстрее."
 
+#: src/config.c:744
 msgid "Hold ZR to play faster."
 msgstr "Удерживайте ZR, чтобы играть быстрее."
 
+#: src/mapper.c:43
 msgid "Home"
 msgstr "Home"
 
+#: src/config.c:615
 msgid "HOME key only"
 msgstr "Только клавиша HOME"
 
+#: src/hotkeys.c:112
 msgid "Hotkey button"
 msgstr "Кнопка горячих клавиш"
 
+#: src/hotkeys.c:139 src/library.c:2721
 msgid "Hotkeys"
 msgstr "Горячие клавиши"
 
+#: src/config.c:696
 msgid "How dark the grid, scanlines and soft cells are."
 msgstr "Насколько темны сетка, строки развёртки и мягкие ячейки."
 
+#: src/config.c:742
 msgid "How far back it goes."
 msgstr "Как далеко назад."
 
+#: src/config.c:730
 msgid "How fast Turbo A and Turbo B press."
 msgstr "Как быстро нажимают Turbo A и Turbo B."
 
+#: src/config.c:731
 msgid "How hard the device's motor runs in games that rumble. Off at 0%."
 msgstr "Сила мотора вибрации в играх, которые вибрируют. 0% — выкл."
 
+#: src/config.c:685
 msgid "How the game's picture fills its screen."
 msgstr "Как картинка игры заполняет свой экран."
 
-msgid "How the game's pixels are enlarged: sharp, blurry, or redrawn with rounded edges by an upscaling filter. An upscaling filter turns every shader off."
-msgstr "Как увеличиваются пиксели игры: чётко, размыто или перерисовываются со скруглёнными краями фильтром масштабирования. Фильтр масштабирования отключает все шейдеры."
+#: src/config.c:699
+msgid ""
+"How the game's pixels are enlarged: sharp, blurry, or redrawn with rounded "
+"edges by an upscaling filter. An upscaling filter turns every shader off."
+msgstr ""
+"Как увеличиваются пиксели игры: чётко, размыто или перерисовываются со "
+"скруглёнными краями фильтром масштабирования. Фильтр масштабирования "
+"отключает все шейдеры."
 
+#: src/config.c:686
 msgid "How the map or logo fills its screen."
 msgstr "Как карта или логотип заполняют свой экран."
 
+#: src/config.c:647
 msgid "hq2x"
 msgstr "hq2x"
 
+#: src/game.c:3339
 msgid "hue"
 msgstr "оттенок"
 
+#: src/hotkeys.c:140
 msgid "In a game, hold the hotkey button and press another"
 msgstr "В игре удерживайте кнопку горячих клавиш и нажмите другую"
 
+#: src/config.c:636
 msgid "In colour"
 msgstr "В цвете"
 
+#: src/config.c:636
 msgid "In monochrome"
 msgstr "Монохромно"
 
+#: src/game.c:1445
+#, c-format
 msgid "In patches/%s"
 msgstr "В patches/%s"
 
+#: src/config.c:718
 msgid "In-game pause menu"
 msgstr "Меню паузы в игре"
 
+#: src/ui.c:3859
 msgid "Initializing game..."
 msgstr "Запускаю игру..."
 
+#: src/game.c:3036 src/game.c:3309
 msgid "Inner Bezel Color"
 msgstr "Цвет внутренней рамки"
 
+#: src/library.c:3781
 msgid "Installed"
 msgstr "Установлено"
 
+#: src/library.c:3779 src/library.c:3781
 msgid "Installing"
 msgstr "Установка"
 
+#: src/library.c:2093
 msgid "Its folder can be chosen in Settings > Folders."
 msgstr "Её папку можно выбрать в «Настройки > Папки»."
 
+#: src/game.c:879
 msgid "Jan"
 msgstr "янв"
 
+#: src/game.c:879
 msgid "Jul"
 msgstr "июл"
 
+#: src/game.c:879
 msgid "Jun"
 msgstr "июн"
 
+#: src/game.c:3896
 msgid "Keep device aspect ratios"
 msgstr "Сохранять пропорции устройств"
 
+#: src/config.c:652
 msgid "Keep device shapes"
 msgstr "Сохранять формы устройств"
 
+#: src/library.c:3467
 msgid "Keep saves next to the games"
 msgstr "Хранить сохранения рядом с играми"
 
+#: src/hotkeys.c:183
+#, c-format
 msgid "Kept as it was in %d s if nothing is pressed"
 msgstr "Останется как было через %d с, если ничего не нажать"
 
+#: src/hotkeys.c:195
 msgid "Kept for every game"
 msgstr "Сохранено для всех игр"
 
+#: src/game.c:1333
+#, c-format
 msgid "Known %s patch, tested: %s"
 msgstr "Известный патч %s, проверен: %s"
 
+#: src/game.c:1334
+#, c-format
 msgid "Known %s patch, untested: %s. The second screen may not work with it"
-msgstr "Известный патч %s, не проверен: %s. Второй экран может с ним не работать"
+msgstr ""
+"Известный патч %s, не проверен: %s. Второй экран может с ним не работать"
 
-msgid "Known %s patch: %s, made for %s. This ROM is another version: it may break the game"
-msgstr "Известный патч %s: %s, сделан для %s. Этот ROM — другая версия: игра может сломаться"
+#: src/game.c:1371
+#, c-format
+msgid ""
+"Known %s patch: %s, made for %s. This ROM is another version: it may break "
+"the game"
+msgstr ""
+"Известный патч %s: %s, сделан для %s. Этот ROM — другая версия: игра может "
+"сломаться"
 
+#: src/game.c:1360
+#, c-format
 msgid "Known %s patch: %s, made for %s: it can't be switched on for this ROM"
-msgstr "Известный патч %s: %s, сделан для %s: для этого ROM его нельзя включить"
+msgstr ""
+"Известный патч %s: %s, сделан для %s: для этого ROM его нельзя включить"
 
+#: src/game.c:1322
+#, c-format
 msgid "Known romhack: %s, untested"
 msgstr "Известный ромхак: %s, не проверен"
 
+#: src/config.c:724
 msgid "L button"
 msgstr "Кнопка L"
 
+#: src/config.c:676 src/library.c:2226 src/library.c:3984 src/library.c:4061
 msgid "Language"
 msgstr "Язык"
 
+#: src/library.c:3804
+#, c-format
 msgid "Last checked %s."
 msgstr "Последняя проверка: %s."
 
+#: src/library.c:3737
 msgid "Later"
 msgstr "Позже"
 
+#: src/config.c:701
 msgid "Layout"
 msgstr "Раскладка"
 
+#: src/config.c:698
 msgid "LCD ghosting"
 msgstr "Шлейф ЖК"
 
+#: src/game.c:3882
 msgid "LCD Ghosting: Off"
 msgstr "Шлейф ЖК: выкл"
 
+#: src/game.c:3882
 msgid "LCD Ghosting: On"
 msgstr "Шлейф ЖК: вкл"
 
+#: src/config.c:640 src/config.c:642
 msgid "LCD Grid"
 msgstr "Сетка ЖК"
 
+#: src/ra.c:1411
 msgid "LEADERBOARD ATTEMPT FAILED"
 msgstr "ПОПЫТКА В ТАБЛИЦЕ РЕКОРДОВ НЕ УДАЛАСЬ"
 
+#: src/ra.c:1408
 msgid "LEADERBOARD ATTEMPT STARTED"
 msgstr "ПОПЫТКА В ТАБЛИЦЕ РЕКОРДОВ НАЧАТА"
 
+#: src/ra.c:1426
 msgid "LEADERBOARD RANK"
 msgstr "МЕСТО В ТАБЛИЦЕ РЕКОРДОВ"
 
+#: src/ra.c:1417
 msgid "LEADERBOARD SUBMITTED"
 msgstr "РЕЗУЛЬТАТ ОТПРАВЛЕН"
 
+#: src/config.c:653 src/hotkeys.c:21 src/mapper.c:31
 msgid "Left"
 msgstr "Влево"
 
-msgid "Left out where it is: it's made for the unchanged ROM, so it has to be first (only one such patch can be on). Move it up with X"
-msgstr "Пропущен в этом месте: он сделан для неизменённого ROM, поэтому должен быть первым (такой патч может быть включён только один). Поднимите его кнопкой X"
+#: src/game.c:1560
+msgid ""
+"Left out where it is: it's made for the unchanged ROM, so it has to be first"
+" (only one such patch can be on). Move it up with X"
+msgstr ""
+"Пропущен в этом месте: он сделан для неизменённого ROM, поэтому должен быть "
+"первым (такой патч может быть включён только один). Поднимите его кнопкой X"
 
+#: src/config.c:717
 msgid "Left stick as D-pad"
 msgstr "Левый стик как D-pad"
 
+#: src/mapper.c:47
 msgid "Left stick: left"
 msgstr "Левый стик: влево"
 
+#: src/mapper.c:46
 msgid "Left stick: up"
 msgstr "Левый стик: вверх"
 
+#: src/config.c:670
 msgid "Let the System Decide"
 msgstr "Пусть решит система"
 
-msgid "Lets RAOfflineProxy handle RetroAchievements offline. It gets your sign-in, and while allowed so could another app: only if you trust your apps."
-msgstr "Позволяет RAOfflineProxy работать с RetroAchievements офлайн. Он получает ваши данные входа, и пока это разрешено, их может получить и другое приложение: только если вы доверяете своим приложениям."
+#: src/library.c:3092
+msgid ""
+"Lets RAOfflineProxy handle RetroAchievements offline. It gets your sign-in, "
+"and while allowed so could another app: only if you trust your apps."
+msgstr ""
+"Позволяет RAOfflineProxy работать с RetroAchievements офлайн. Он получает "
+"ваши данные входа, и пока это разрешено, их может получить и другое "
+"приложение: только если вы доверяете своим приложениям."
 
+#: src/game.c:1058
 msgid "libretro has no cheats for this game"
 msgstr "В libretro нет читов для этой игры"
 
-msgid "libretro's files have changed since GBA DS's list was made: try again in a few days"
-msgstr "Файлы libretro изменились после того, как составлен список GBA DS: попробуйте через несколько дней"
+#: src/chtdl.c:305
+msgid ""
+"libretro's files have changed since GBA DS's list was made: try again in a "
+"few days"
+msgstr ""
+"Файлы libretro изменились после того, как составлен список GBA DS: "
+"попробуйте через несколько дней"
 
+#: src/config.c:617 src/config.c:629 src/config.c:639
 msgid "Light"
 msgstr "Светлая"
 
+#: src/config.c:713
 msgid "Light/dark mode"
 msgstr "Светлая/тёмная тема"
 
+#: src/config.c:660
 msgid "Like a GBA"
 msgstr "Как у GBA"
 
+#: src/game.c:6306
 msgid "Load failed"
 msgstr "Загрузка не удалась"
 
+#: src/game.c:4370
 msgid "Load failed."
 msgstr "Загрузка не удалась."
 
+#: src/game.c:640 src/game.c:754 src/game.c:760
 msgid "Load State"
 msgstr "Загрузить состояние"
 
+#: src/game.c:808 src/game.c:3909
+#, c-format
 msgid "Load State %d"
 msgstr "Загрузить состояние %d"
 
+#: src/game.c:6901
 msgid "Loading achievements..."
 msgstr "Загружаю достижения..."
 
+#: src/library.c:867
 msgid "Loading games..."
 msgstr "Загружаю игры..."
 
+#: src/ra.c:1692 src/ra.c:1896
 msgid "Loading the achievements..."
 msgstr "Загружаю достижения..."
 
+#: src/library.c:2155
 msgid "Loading thumbnail..."
 msgstr "Загружаю миниатюру..."
 
+#: src/config.c:755
 msgid "Logo background"
 msgstr "Фон логотипа"
 
+#: src/config.c:805
 msgid "machine translated"
 msgstr "машинный перевод"
 
-msgid "Made for another version of the game: it can't be switched on for this ROM"
+#: src/game.c:1363
+msgid ""
+"Made for another version of the game: it can't be switched on for this ROM"
 msgstr "Сделан для другой версии игры: для этого ROM его нельзя включить"
 
-msgid "Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it doesn't support, choose another in ES-DE (the game's metadata > Alternative emulator)."
-msgstr "Делает GBA DS эмулятором для игр Game Boy Advance в ES-DE. Для игры без его поддержки выберите другой в ES-DE (метаданные игры > Alternative emulator)."
+#: src/library.c:3164
+msgid ""
+"Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it"
+" doesn't support, choose another in ES-DE (the game's metadata > Alternative"
+" emulator)."
+msgstr ""
+"Делает GBA DS эмулятором для игр Game Boy Advance в ES-DE. Для игры без его "
+"поддержки выберите другой в ES-DE (метаданные игры > Alternative emulator)."
 
+#: src/game.c:723
 msgid "Map"
 msgstr "Карта"
 
+#: src/mapper.c:260
 msgid "Map Buttons"
 msgstr "Назначить кнопки"
 
+#: src/library.c:2721
 msgid "Map buttons"
 msgstr "Назначить кнопки"
 
+#: src/config.c:756
 msgid "Map refresh"
 msgstr "Обновление карты"
 
+#: src/game.c:879
 msgid "Mar"
 msgstr "мар"
 
+#: src/config.c:652
 msgid "Match aspect ratios"
 msgstr "Подогнать пропорции"
 
+#: src/config.c:734
 msgid "Match display rate"
 msgstr "Под частоту экрана"
 
+#: src/game.c:3895
 msgid "Match Display Rate: Off"
 msgstr "Под частоту экрана: выкл"
 
+#: src/game.c:3895
 msgid "Match Display Rate: Off for now"
 msgstr "Под частоту экрана: пока выкл"
 
+#: src/game.c:3895
 msgid "Match Display Rate: On"
 msgstr "Под частоту экрана: вкл"
 
+#: src/game.c:3897
 msgid "Match screen aspect ratios"
 msgstr "Подогнать пропорции экранов"
 
+#: src/game.c:3897
 msgid "Match screen sizes and aspect ratios"
 msgstr "Подогнать размеры и пропорции экранов"
 
+#: src/config.c:652
 msgid "Match sizes and shapes"
 msgstr "Подогнать размеры и формы"
 
+#: src/config.c:751
 msgid "Max: full speed, a warmer device and a shorter battery."
 msgstr "Макс.: полная скорость, устройство теплее, батарея садится быстрее."
 
+#: src/game.c:879
 msgid "May"
 msgstr "май"
 
+#: src/config.c:657
 msgid "Medium"
 msgstr "Средне"
 
+#: src/config.c:666
 msgid "Medium (15 a second)"
 msgstr "Средне (15 в секунду)"
 
+#: src/config.c:647
 msgid "MMPX"
 msgstr "MMPX"
 
+#: src/library.c:1478
 msgid "Modified ROM: not a known dump"
 msgstr "Изменённый ROM: неизвестный дамп"
 
+#: src/library.c:1485
 msgid "Modified ROM: the second screen may not work"
 msgstr "Изменённый ROM: второй экран может не работать"
 
+#: src/game.c:1912
 msgid "Move"
 msgstr "Переместить"
 
-msgid "Moving it: Up / Down or tap where it goes, then A (or tap it again). The one lower in the list is applied later"
-msgstr "Перемещение: вверх / вниз или коснитесь места, затем A (или коснитесь его ещё раз). Тот, что ниже в списке, применяется позже"
+#: src/game.c:1699
+msgid ""
+"Moving it: Up / Down or tap where it goes, then A (or tap it again). The one"
+" lower in the list is applied later"
+msgstr ""
+"Перемещение: вверх / вниз или коснитесь места, затем A (или коснитесь его "
+"ещё раз). Тот, что ниже в списке, применяется позже"
 
+#: src/config.c:698
 msgid "Moving things leave a short trail, as on a GBA."
 msgstr "Движущиеся объекты оставляют короткий шлейф, как на GBA."
 
-msgid "Moving things leave a trail on a Game Boy game: as set for GBA games, none, a light one, only for flicker, or a long one."
-msgstr "Шлейф за движущимися объектами в играх Game Boy: как для GBA, без шлейфа, лёгкий, только от мерцания или длинный."
+#: src/config.c:691
+msgid ""
+"Moving things leave a trail on a Game Boy game: as set for GBA games, none, "
+"a light one, only for flicker, or a long one."
+msgstr ""
+"Шлейф за движущимися объектами в играх Game Boy: как для GBA, без шлейфа, "
+"лёгкий, только от мерцания или длинный."
 
+#: src/config.c:748
 msgid "Mute while fast forwarding"
 msgstr "Без звука при перемотке"
 
+#: src/library.c:3476
 msgid "Names from the files for every tab"
 msgstr "Имена файлов во всех вкладках"
 
+#: src/ui.c:2009
 msgid "Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp."
-msgstr "Нужен OpenGL ES, а GBA DS здесь рисует без него: показано как «Чётко»."
+msgstr ""
+"Нужен OpenGL ES, а GBA DS здесь рисует без него: показано как «Чётко»."
 
+#: src/game.c:3324
 msgid "New"
 msgstr "Новый"
 
+#: src/ra.c:1331
+#, c-format
 msgid "No achievements for this ROM (MD5 %s)"
 msgstr "Нет достижений для этого ROM (MD5 %s)"
 
+#: src/game.c:6264
 msgid "No cheats found (see Cheats in the wiki)"
 msgstr "Читы не найдены (см. «Cheats» в вики)"
 
+#: src/esinteg.c:177
 msgid "No es_systems.cfg found."
 msgstr "es_systems.cfg не найден."
 
+#: src/library.c:3351
 msgid "No folder chosen."
 msgstr "Папка не выбрана."
 
+#: src/folderpick.c:177
 msgid "No folders in this one"
 msgstr "Здесь нет папок"
 
+#: src/library.c:2090
 msgid "No Game Boy Color games in"
 msgstr "Нет игр Game Boy Color в"
 
+#: src/library.c:2090
 msgid "No Game Boy games in"
 msgstr "Нет игр Game Boy в"
 
+#: src/library.c:2844
 msgid "No game has settings of its own."
 msgstr "Ни у одной игры нет своих настроек."
 
+#: src/library.c:1532 src/library.c:1613
 msgid "No games found"
 msgstr "Игры не найдены"
 
+#: src/game.c:1509
 msgid "No patches here yet"
 msgstr "Здесь пока нет патчей"
 
+#: src/game.c:7275 src/game.c:7608
 msgid "No quick state saved yet."
 msgstr "Быстрое сохранение пока не сделано."
 
+#: src/folderpick.c:193
 msgid "No RetroArch states here"
 msgstr "Здесь нет сохранений RetroArch"
 
+#: src/library.c:1556
 msgid "No save state yet"
 msgstr "Состояния ещё нет"
 
+#: src/library.c:1677
 msgid "no save state yet!"
 msgstr "состояния ещё нет!"
 
+#: src/config.c:748
 msgid "No sound while the game is fast-forwarded."
 msgstr "Без звука, пока игра перематывается."
 
+#: src/library.c:2095
 msgid "No supported games in"
 msgstr "Нет поддерживаемых игр в"
 
+#: src/config.c:635 src/hotkeys.c:159
 msgid "None"
 msgstr "Нет"
 
+#: src/game.c:3618 src/game.c:3619 src/game.c:3620
 msgid "Not available"
 msgstr "Недоступно"
 
+#: src/game.c:3567
 msgid "Not available in this game: it does not support the Super Game Boy"
 msgstr "Недоступно в этой игре: она не поддерживает Super Game Boy"
 
-msgid "Not available in this game: it is made for a Game Boy or for a Game Boy Color, not both"
-msgstr "Недоступно в этой игре: она сделана для Game Boy или для Game Boy Color, а не для обоих"
+#: src/game.c:3566
+msgid ""
+"Not available in this game: it is made for a Game Boy or for a Game Boy "
+"Color, not both"
+msgstr ""
+"Недоступно в этой игре: она сделана для Game Boy или для Game Boy Color, а "
+"не для обоих"
 
-msgid "Not available in this game: it is made for the Game Boy Color, with colors of its own"
-msgstr "Недоступно в этой игре: она сделана для Game Boy Color, со своими цветами"
+#: src/game.c:3570
+msgid ""
+"Not available in this game: it is made for the Game Boy Color, with colors "
+"of its own"
+msgstr ""
+"Недоступно в этой игре: она сделана для Game Boy Color, со своими цветами"
 
+#: src/game.c:3565
 msgid "Not available in this game: its second screen has nothing to turn"
 msgstr "Недоступно в этой игре: на её втором экране нечего переключать"
 
-msgid "Not available in this game: only games tested with a faster CPU have it"
-msgstr "Недоступно в этой игре: есть только у игр, проверенных с быстрым процессором"
+#: src/game.c:3563
+msgid ""
+"Not available in this game: only games tested with a faster CPU have it"
+msgstr ""
+"Недоступно в этой игре: есть только у игр, проверенных с быстрым процессором"
 
-msgid "Not available in this game: only the pinball games have a table to show on both screens"
+#: src/game.c:3562
+msgid ""
+"Not available in this game: only the pinball games have a table to show on "
+"both screens"
 msgstr "Недоступно в этой игре: стол на обоих экранах есть только у пинбола"
 
-msgid "Not available while this game plays in color: choose In monochrome under Dual-mode games"
-msgstr "Недоступно, пока игра идёт в цвете: выберите «Монохромно» в «Двухрежимных играх»"
+#: src/game.c:3568 src/game.c:3571
+msgid ""
+"Not available while this game plays in color: choose In monochrome under "
+"Dual-mode games"
+msgstr ""
+"Недоступно, пока игра идёт в цвете: выберите «Монохромно» в «Двухрежимных "
+"играх»"
 
-msgid "Not available with the Super Game Boy border: the colors are the Super Game Boy's"
+#: src/game.c:3569
+msgid ""
+"Not available with the Super Game Boy border: the colors are the Super Game "
+"Boy's"
 msgstr "Недоступно с рамкой Super Game Boy: цвета берутся от Super Game Boy"
 
+#: src/game.c:4324 src/game.c:6263 src/game.c:6285 src/game.c:6312 ...
 msgid "Not in hardcore mode (Achievements)"
 msgstr "Не в хардкоре (Достижения)"
 
+#: src/game.c:1464
 msgid "Not in the folder any more: it's left out"
 msgstr "Его больше нет в папке: он пропущен"
 
+#: src/config.c:738
 msgid "Not on the 3DS: there's no memory for it."
 msgstr "Не на 3DS: для этого нет памяти."
 
-msgid "Not resumed: RetroArch's automatic state is from another of its GBA cores. To share states, set RetroArch's GBA core to mGBA."
-msgstr "Не продолжено: автосохранение RetroArch от другого его ядра GBA. Чтобы делить состояния, выберите в RetroArch ядро mGBA."
+#: src/game.c:7050
+msgid ""
+"Not resumed: RetroArch's automatic state is from another of its GBA cores. "
+"To share states, set RetroArch's GBA core to mGBA."
+msgstr ""
+"Не продолжено: автосохранение RetroArch от другого его ядра GBA. Чтобы "
+"делить состояния, выберите в RetroArch ядро mGBA."
 
-msgid "Not resumed: the automatic state was saved with a GBA BIOS (RetroArch's core had one). To use your own, see Settings > System > GBA BIOS."
-msgstr "Не продолжено: автосохранение сделано с BIOS GBA (он был у ядра RetroArch). Чтобы использовать свой, см. «Настройки > Система > BIOS GBA»."
+#: src/game.c:7052
+msgid ""
+"Not resumed: the automatic state was saved with a GBA BIOS (RetroArch's core"
+" had one). To use your own, see Settings > System > GBA BIOS."
+msgstr ""
+"Не продолжено: автосохранение сделано с BIOS GBA (он был у ядра RetroArch). "
+"Чтобы использовать свой, см. «Настройки > Система > BIOS GBA»."
 
-msgid "Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is set to use yours. Switch it off in Settings > System > GBA BIOS."
-msgstr "Не продолжено: автосохранение сделано без BIOS GBA, а GBA DS настроен на ваш. Выключите его в «Настройки > Система > BIOS GBA»."
+#: src/game.c:7054
+msgid ""
+"Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is"
+" set to use yours. Switch it off in Settings > System > GBA BIOS."
+msgstr ""
+"Не продолжено: автосохранение сделано без BIOS GBA, а GBA DS настроен на "
+"ваш. Выключите его в «Настройки > Система > BIOS GBA»."
 
+#: src/config.c:624
 msgid "Not used"
 msgstr "Не используется"
 
-msgid "NOTE: Unsupported games will play in RetroArch, but without BananaOS's own second screen (its game panel and companions)."
-msgstr "ВНИМАНИЕ: неподдерживаемые игры запустятся в RetroArch, но без второго экрана BananaOS (его игровой панели и спутников)."
+#: src/library.c:3635
+msgid ""
+"NOTE: Unsupported games will play in RetroArch, but without BananaOS's own "
+"second screen (its game panel and companions)."
+msgstr ""
+"ВНИМАНИЕ: неподдерживаемые игры запустятся в RetroArch, но без второго "
+"экрана BananaOS (его игровой панели и спутников)."
 
+#: src/config.c:664
 msgid "Nothing"
 msgstr "Ничего"
 
+#: src/mapper.c:264
 msgid "Nothing mapped"
 msgstr "Ничего не назначено"
 
+#: src/game.c:6287
+#, c-format
 msgid "Nothing saved in slot %d yet"
 msgstr "В слоте %d пока ничего не сохранено"
 
+#: src/game.c:4798
 msgid "Nothing to report yet."
 msgstr "Пока не о чем сообщить."
 
+#: src/game.c:879
 msgid "Nov"
 msgstr "ноя"
 
+#: src/game.c:3323
 msgid "Now"
 msgstr "Сейчас"
 
+#: src/game.c:879
 msgid "Oct"
 msgstr "окт"
 
+#: src/config.c:621 src/config.c:637 src/config.c:638 src/config.c:639 ...
 msgid "Off"
 msgstr "Выкл"
 
+#: src/config.c:13 src/config.c:624 src/config.c:642 src/config.c:658 ...
 msgid "off"
 msgstr "выкл"
 
+#: src/ra.c:1681
 msgid "Off for Game Boy games"
 msgstr "Выкл для игр Game Boy"
 
-msgid "Off for slower devices: the table on one screen. Close and restart GBA DS to apply."
-msgstr "Выкл для слабых устройств: стол на одном экране. Закройте и перезапустите GBA DS, чтобы применить."
+#: src/config.c:760
+msgid ""
+"Off for slower devices: the table on one screen. Close and restart GBA DS to"
+" apply."
+msgstr ""
+"Выкл для слабых устройств: стол на одном экране. Закройте и перезапустите "
+"GBA DS, чтобы применить."
 
+#: src/ra.c:1736
 msgid "Off while a patch is on"
 msgstr "Выкл, пока включён патч"
 
+#: src/game.c:3573 src/library.c:2750
 msgid "Off while an upscaling filter is on"
 msgstr "Выкл, пока включён фильтр масштабирования"
 
+#: src/esinteg.c:389
 msgid "Off."
 msgstr "Выкл."
 
+#: src/esinteg.c:422
 msgid "Off. Restart BananaOS (Settings > System) for its menu to use it."
-msgstr "Выкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
+msgstr ""
+"Выкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
 
+#: src/esinteg.c:275
 msgid "Off. Restart EmulationStation to apply."
 msgstr "Выкл. Перезапустите EmulationStation, чтобы применить."
 
+#: src/config.c:754
 msgid "Off: every game plays like an ordinary GBA game."
 msgstr "Выкл: каждая игра идёт как обычная игра GBA."
 
+#: src/library.c:2247
 msgid "Off: games start with GBA DS's built-in BIOS again."
 msgstr "Выкл: игры снова запускаются со встроенным BIOS GBA DS."
 
+#: src/library.c:3098
 msgid "Off: RAOfflineProxy can't set the server."
 msgstr "Выкл: RAOfflineProxy не может задавать сервер."
 
+#: src/config.c:717
 msgid "Off: the left stick does nothing in games."
 msgstr "Выкл: левый стик в играх ничего не делает."
 
+#: src/ra.c:1445
 msgid "Offline"
 msgstr "Офлайн"
 
+#: src/game.c:3348
 msgid "OK"
 msgstr "ОК"
 
+#: src/config.c:648
 msgid "OmniScale"
 msgstr "OmniScale"
 
+#: src/config.c:621 src/config.c:656 src/game.c:1144
 msgid "On"
 msgstr "Вкл"
 
+#: src/game.c:1825
 msgid "on"
 msgstr "вкл"
 
+#: src/esinteg.c:429
 msgid "On."
 msgstr "Вкл."
 
+#: src/esinteg.c:381
 msgid "On. Restart BananaOS (Settings > System) for its menu to use it."
-msgstr "Вкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
+msgstr ""
+"Вкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
 
+#: src/esinteg.c:264
 msgid "On. Restart EmulationStation to see it."
 msgstr "Вкл. Перезапустите EmulationStation, чтобы это увидеть."
 
-msgid "On: games start with your BIOS from now on. A state saved with the other BIOS may not load."
-msgstr "Вкл: теперь игры запускаются с вашим BIOS. Состояние, сохранённое с другим BIOS, может не загрузиться."
+#: src/library.c:2255
+msgid ""
+"On: games start with your BIOS from now on. A state saved with the other "
+"BIOS may not load."
+msgstr ""
+"Вкл: теперь игры запускаются с вашим BIOS. Состояние, сохранённое с другим "
+"BIOS, может не загрузиться."
 
+#: src/config.c:705
 msgid "One display"
 msgstr "Один дисплей"
 
+#: src/config.c:651
 msgid "One screen"
 msgstr "Один экран"
 
-msgid "One screen: GBA DS uses only one screen, as on a device that has one. Counts from the next start of GBA DS."
-msgstr "Один экран: GBA DS использует только один экран, как на устройстве с одним. Применится при следующем запуске GBA DS."
+#: src/config.c:701
+msgid ""
+"One screen: GBA DS uses only one screen, as on a device that has one. Counts"
+" from the next start of GBA DS."
+msgstr ""
+"Один экран: GBA DS использует только один экран, как на устройстве с одним. "
+"Применится при следующем запуске GBA DS."
 
+#: src/game.c:3577 src/game.c:3578
 msgid "Only for a single display: this device has two"
 msgstr "Только для одного дисплея: у этого устройства их два"
 
+#: src/library.c:2100
 msgid "Only games with a map screen are listed."
 msgstr "Показаны только игры с экраном карты."
 
+#: src/game.c:3576
 msgid "Only one screen: nothing to move"
 msgstr "Экран только один: нечего перемещать"
 
+#: src/game.c:1695
 msgid "Only patches that are on have an order, and this is the only one"
 msgstr "Порядок есть только у включённых патчей, а этот — единственный"
 
+#: src/ui.c:3859
 msgid "Only the first time for each game"
 msgstr "Только в первый раз для каждой игры"
 
+#: src/config.c:703
 msgid "Only when your two screens differ in shape. Experimental."
 msgstr "Только когда ваши два экрана разной формы. Экспериментально."
 
+#: src/hotkeys.c:22
 msgid "Open quick menu"
 msgstr "Открыть быстрое меню"
 
+#: src/game.c:3608
 msgid "Opens the bezel's own page, for whichever the game or all games have"
 msgstr "Открывает страницу рамки — для этой игры или для всех"
 
+#: src/config.c:619
 msgid "Orange"
 msgstr "Оранжевый"
 
+#: src/game.c:3037 src/game.c:3309
 msgid "Outer Bezel Color"
 msgstr "Цвет внешней рамки"
 
+#: src/game.c:3606
 msgid "Overlay colors and logo"
 msgstr "Цвета оверлеев и логотип"
 
+#: src/config.c:708 src/game.c:3268
 msgid "Overlays"
 msgstr "Оверлеи"
 
+#: src/config.c:709
 msgid "Overlays on"
 msgstr "Оверлеи на"
 
+#: src/game.c:3901
 msgid "Overlays: Custom"
 msgstr "Оверлеи: свои"
 
+#: src/game.c:3031
 msgid "Overlays: Custom (in /overlays)"
 msgstr "Оверлеи: свои (в /overlays)"
 
+#: src/game.c:3031 src/game.c:3901
 msgid "Overlays: Generated"
 msgstr "Оверлеи: встроенные"
 
+#: src/game.c:3031 src/game.c:3901
 msgid "Overlays: Off"
 msgstr "Оверлеи: выкл"
 
+#: src/library.c:1475
+#, c-format
 msgid "Patch not applied: %s can't be read"
 msgstr "Патч не применён: %s не читается"
 
+#: src/library.c:1473
+#, c-format
 msgid "Patch not applied: %s is for another ROM"
 msgstr "Патч не применён: %s для другого ROM"
 
+#: src/library.c:1478
 msgid "Patched ROM: not a known dump"
 msgstr "ROM с патчем: неизвестный дамп"
 
+#: src/library.c:1471
 msgid "Patched, but a patch was left out: see Patches in the game's menu"
 msgstr "С патчами, но один патч пропущен: см. «Патчи» в меню игры"
 
+#: src/library.c:1484
 msgid "Patched: the second screen may not work"
 msgstr "С патчами: второй экран может не работать"
 
+#: src/game.c:1886
 msgid "Patches"
 msgstr "Патчи"
 
+#: src/game.c:7042
 msgid "Patches changed"
 msgstr "Патчи изменены"
 
+#: src/game.c:1437
 msgid "Patches changed since the game started"
 msgstr "Патчи изменены после запуска игры"
 
+#: src/game.c:7042
 msgid "Patches changed: carrying on from where you were"
 msgstr "Патчи изменены: продолжаем с того же места"
 
+#: src/config.c:696
 msgid "Pattern strength"
 msgstr "Сила узора"
 
+#: src/game.c:2185 src/game.c:2189
 msgid "Paused"
 msgstr "Пауза"
 
+#: src/config.c:751
 msgid "Performance"
 msgstr "Производительность"
 
+#: src/config.c:704
 msgid "Pictures in the middle of their screens, or close together."
 msgstr "Картинки посередине своих экранов или ближе друг к другу."
 
+#: src/config.c:760
 msgid "Pinball two-screen view"
 msgstr "Пинбол на двух экранах"
 
+#: src/config.c:619
 msgid "Pink"
 msgstr "Розовый"
 
+#: src/game.c:7303
 msgid "Pinned: the bar stays up."
 msgstr "Закреплено: панель не скрывается."
 
+#: src/config.c:625 src/config.c:627
 msgid "Pixel Perfect"
 msgstr "Пиксель в пиксель"
 
+#: src/config.c:624
 msgid "Pixelated"
 msgstr "Пиксельные"
 
+#: src/library.c:2502
 msgid "Placement, overlays"
 msgstr "Расположение, оверлеи"
 
+#: src/config.c:623
 msgid "Plain"
 msgstr "Обычный"
 
+#: src/library.c:1520 src/library.c:1521 src/library.c:1599 src/library.c:1600
 msgid "Play"
 msgstr "Играть"
 
+#: src/ra.c:1241
 msgid "Playing without achievements this time"
 msgstr "На этот раз без достижений"
 
+#: src/game.c:881
 msgid "PM"
 msgstr "PM"
 
+#: src/config.c:629
 msgid "Pocket"
 msgstr "Pocket"
 
+#: src/ra.c:982 src/ra.c:1978
 msgid "point"
 msgstr "очко"
 
+#: src/ra.c:982 src/ra.c:1978
 msgid "points"
 msgstr "очков"
 
+#: src/library.c:3869
 msgid "Preparing the game..."
 msgstr "Готовлю игру..."
 
+#: src/game.c:3339
 msgid "presets"
 msgstr "пресеты"
 
+#: src/mapper.c:274
+#, c-format
 msgid "Press %s"
 msgstr "Нажмите %s"
 
+#: src/hotkeys.c:157
 msgid "Press a button"
 msgstr "Нажмите кнопку"
 
+#: src/mapper.c:267
 msgid "Press A or tap to close"
 msgstr "Нажмите A или коснитесь, чтобы закрыть"
 
+#: src/mapper.c:267
 msgid "Press A to close"
 msgstr "Нажмите A, чтобы закрыть"
 
+#: src/mapper.c:293
 msgid "Press Back to finish, keeping the keys set so far"
 msgstr "Нажмите «Назад», чтобы закончить, оставив заданные клавиши"
 
+#: src/hotkeys.c:191
 msgid "Press once to start, again to stop"
 msgstr "Нажмите один раз для запуска, ещё раз — для остановки"
 
+#: src/mapper.c:44
 msgid "press the left stick in"
 msgstr "нажмите на левый стик"
 
+#: src/mapper.c:45
 msgid "press the right stick in"
 msgstr "нажмите на правый стик"
 
+#: src/config.c:619
 msgid "Purple"
 msgstr "Фиолетовый"
 
+#: src/mapper.c:47
 msgid "push the left stick left"
 msgstr "отклоните левый стик влево"
 
+#: src/mapper.c:46
 msgid "push the left stick up"
 msgstr "отклоните левый стик вверх"
 
+#: src/mapper.c:391
 msgid "Push the stick: buttons don't count for this one."
 msgstr "Отклоните стик: кнопки здесь не считаются."
 
+#: src/mapper.c:380
 msgid "Push the stick: keys don't count for this one."
 msgstr "Отклоните стик: клавиши здесь не считаются."
 
+#: src/game.c:1508
+#, c-format
 msgid "Put .ips, .ups, .bps or .xdelta files in %s"
 msgstr "Положите файлы .ips, .ups, .bps или .xdelta в %s"
 
+#: src/config.c:682
 msgid "Quick bar hint"
 msgstr "Подсказка панели"
 
+#: src/hotkeys.c:22
 msgid "Quick load state"
 msgstr "Быстрая загрузка"
 
+#: src/hotkeys.c:22
 msgid "Quick save state"
 msgstr "Быстрое сохранение"
 
+#: src/library.c:1525 src/library.c:1604
 msgid "Quit"
 msgstr "Выход"
 
+#: src/config.c:725
 msgid "R button"
 msgstr "Кнопка R"
 
+#: src/config.c:750
 msgid "Raise it if the sound crackles."
 msgstr "Увеличьте, если звук трещит."
 
+#: src/ra.c:1424
+#, c-format
 msgid "Rank %u of %u · your score %s · best %s"
 msgstr "Место %u из %u · ваш результат %s · лучший %s"
 
-msgid "RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn it off."
-msgstr "Теперь RAOfflineProxy может попросить GBA DS использовать его. Пока не просил. Выберите, чтобы выключить."
+#: src/library.c:3090
+msgid ""
+"RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn "
+"it off."
+msgstr ""
+"Теперь RAOfflineProxy может попросить GBA DS использовать его. Пока не "
+"просил. Выберите, чтобы выключить."
 
-msgid "RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop using it."
-msgstr "RAOfflineProxy получает запросы GBA DS к RetroAchievements (%s). Выберите, чтобы перестать его использовать."
+#: src/library.c:3088
+#, c-format
+msgid ""
+"RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop"
+" using it."
+msgstr ""
+"RAOfflineProxy получает запросы GBA DS к RetroAchievements (%s). Выберите, "
+"чтобы перестать его использовать."
 
+#: src/library.c:3082
 msgid "RAOfflineProxy: Allowed"
 msgstr "RAOfflineProxy: разрешён"
 
+#: src/library.c:3081
 msgid "RAOfflineProxy: In Use"
 msgstr "RAOfflineProxy: используется"
 
+#: src/library.c:3083
 msgid "RAOfflineProxy: Off"
 msgstr "RAOfflineProxy: выкл"
 
+#: src/library.c:1776
 msgid "Recently played"
 msgstr "Недавние"
 
+#: src/config.c:619
 msgid "Red"
 msgstr "Красный"
 
+#: src/game.c:1125
 msgid "Refresh cheats from libretro"
 msgstr "Обновить читы из libretro"
 
+#: src/hotkeys.c:147
 msgid "Reset"
 msgstr "Сброс"
 
+#: src/game.c:3038
 msgid "Reset Bezels"
 msgstr "Сбросить рамки"
 
+#: src/library.c:3144 src/library.c:3608
 msgid "Reset settings to defaults"
 msgstr "Сбросить настройки по умолчанию"
 
+#: src/game.c:1890
 msgid "Restart"
 msgstr "Перезапуск"
 
-msgid "Restart from the top row to play with it (or it's used from the next start)"
-msgstr "Перезапустите из верхней строки, чтобы играть с ним (или он применится при следующем запуске)"
+#: src/game.c:1849
+msgid ""
+"Restart from the top row to play with it (or it's used from the next start)"
+msgstr ""
+"Перезапустите из верхней строки, чтобы играть с ним (или он применится при "
+"следующем запуске)"
 
+#: src/game.c:1689
 msgid "Restart from the top row to play with this order"
 msgstr "Перезапустите из верхней строки, чтобы играть с этим порядком"
 
+#: src/game.c:639 src/game.c:754 src/game.c:760
 msgid "Restart Game"
 msgstr "Перезапустить игру"
 
+#: src/game.c:6165
 msgid "Restart now"
 msgstr "Перезапустить сейчас"
 
+#: src/game.c:3649 src/game.c:6162
 msgid "Restart required"
 msgstr "Нужен перезапуск"
 
+#: src/game.c:6164
 msgid "Restarting starts it from the top."
 msgstr "Перезапуск начинает её сначала."
 
+#: src/game.c:639 src/game.c:754 src/game.c:760
 msgid "Resume"
 msgstr "Продолжить"
 
-msgid "Resumed in casual mode (hardcore resumes from the menu). Tap or HOME for the menu"
-msgstr "Продолжено в обычном режиме (хардкор продолжается из меню). Коснитесь или HOME для меню"
+#: src/game.c:7047
+msgid ""
+"Resumed in casual mode (hardcore resumes from the menu). Tap or HOME for the"
+" menu"
+msgstr ""
+"Продолжено в обычном режиме (хардкор продолжается из меню). Коснитесь или "
+"HOME для меню"
 
+#: src/game.c:7047
 msgid "Resumed. Tap or HOME for the menu"
 msgstr "Продолжено. Коснитесь или HOME для меню"
 
+#: src/ra.c:1584
 msgid "RetroAchievements couldn't start"
 msgstr "Не удалось запустить RetroAchievements"
 
+#: src/ra.c:1736
 msgid "RetroAchievements doesn't allow patched games"
 msgstr "RetroAchievements не допускает игры с патчами"
 
+#: src/ra.c:1896
 msgid "RetroAchievements is off"
 msgstr "RetroAchievements выключены"
 
+#: src/ra.c:1320
 msgid "RETROACHIEVEMENTS · CASUAL"
 msgstr "RETROACHIEVEMENTS · ОБЫЧНЫЙ"
 
+#: src/ra.c:1320
 msgid "RETROACHIEVEMENTS · HARDCORE"
 msgstr "RETROACHIEVEMENTS · ХАРДКОР"
 
+#: src/library.c:3129
 msgid "RetroAchievements: Off"
 msgstr "RetroAchievements: выкл"
 
+#: src/library.c:3130
 msgid "RetroAchievements: Sign In"
 msgstr "RetroAchievements: войти"
 
+#: src/library.c:3127
 msgid "RetroAchievements: Sign Out"
 msgstr "RetroAchievements: выйти"
 
+#: src/library.c:3128
 msgid "RetroAchievements: Signing In..."
 msgstr "RetroAchievements: вход..."
 
-msgid "RetroArch's settings weren't found here: choose the folder where it keeps its save states."
-msgstr "Настройки RetroArch здесь не найдены: выберите папку, где он хранит состояния."
+#: src/library.c:3033
+msgid ""
+"RetroArch's settings weren't found here: choose the folder where it keeps "
+"its save states."
+msgstr ""
+"Настройки RetroArch здесь не найдены: выберите папку, где он хранит "
+"состояния."
 
-msgid "RetroArch's settings weren't found, so slots 0-9 and the automatic state are GBA DS's own again."
-msgstr "Настройки RetroArch не найдены, поэтому слоты 0-9 и автосохранение снова собственные у GBA DS."
+#: src/library.c:3016
+msgid ""
+"RetroArch's settings weren't found, so slots 0-9 and the automatic state are"
+" GBA DS's own again."
+msgstr ""
+"Настройки RetroArch не найдены, поэтому слоты 0-9 и автосохранение снова "
+"собственные у GBA DS."
 
+#: src/library.c:2990
 msgid "RetroArch's State Folder"
 msgstr "Папка состояний RetroArch"
 
+#: src/library.c:3013
+#, c-format
 msgid "RetroArch's state folder is found from its settings again: %s."
 msgstr "Папка состояний RetroArch снова берётся из его настроек: %s."
 
-msgid "RetroArch's states weren't found. In RetroArch, set Settings > Directory > Save States to a folder on your storage (not in Android/data), then choose it here."
-msgstr "Состояния RetroArch не найдены. В RetroArch укажите Settings > Directory > Save States папку на вашем хранилище (не в Android/data), затем выберите её здесь."
+#: src/library.c:3030
+msgid ""
+"RetroArch's states weren't found. In RetroArch, set Settings > Directory > "
+"Save States to a folder on your storage (not in Android/data), then choose "
+"it here."
+msgstr ""
+"Состояния RetroArch не найдены. В RetroArch укажите Settings > Directory > "
+"Save States папку на вашем хранилище (не в Android/data), затем выберите её "
+"здесь."
 
+#: src/config.c:738 src/config.c:740
 msgid "Rewind"
 msgstr "Перемотка назад"
 
+#: src/hotkeys.c:24
 msgid "Rewind (hold)"
 msgstr "Перемотка назад (удерживать)"
 
+#: src/game.c:7618
 msgid "Rewind is off in the settings."
 msgstr "Перемотка назад выключена в настройках."
 
+#: src/game.c:7617
 msgid "Rewind isn't available in hardcore mode."
 msgstr "Перемотка назад недоступна в хардкоре."
 
+#: src/config.c:742
 msgid "Rewind length"
 msgstr "Длина перемотки"
 
+#: src/hotkeys.c:23
 msgid "Rewind on/off"
 msgstr "Перемотка назад вкл/выкл"
 
+#: src/library.c:2504
 msgid "Rewind, fast forward"
 msgstr "Перемотка назад и вперёд"
 
+#: src/config.c:749
 msgid "Rewind/Fast Forward on-screen indicators"
 msgstr "Значки перемотки на экране"
 
+#: src/game.c:3887
 msgid "Rewind: Off"
 msgstr "Перемотка назад: выкл"
 
+#: src/game.c:3887
 msgid "Rewind: Off in hardcore"
 msgstr "Перемотка назад: выкл в хардкоре"
 
+#: src/game.c:3887
 msgid "Rewind: On"
 msgstr "Перемотка назад: вкл"
 
+#: src/game.c:2714 src/game.c:2734
 msgid "Rewinding..."
 msgstr "Перематываю назад..."
 
+#: src/config.c:653 src/hotkeys.c:21 src/mapper.c:32
 msgid "Right"
 msgstr "Вправо"
 
+#: src/library.c:1481
+#, c-format
 msgid "Romhack: %s%s"
 msgstr "Ромхак: %s%s"
 
+#: src/library.c:1482
+#, c-format
 msgid "Romhack: %s%s, untested"
 msgstr "Ромхак: %s%s, не проверен"
 
+#: src/library.c:3143
 msgid "Rotation: Auto"
 msgstr "Поворот: авто"
 
+#: src/library.c:3143
 msgid "Rotation: Landscape"
 msgstr "Поворот: альбомный"
 
+#: src/library.c:3143
 msgid "Rotation: Portrait"
 msgstr "Поворот: портретный"
 
+#: src/config.c:731
 msgid "Rumble strength"
 msgstr "Сила вибрации"
 
+#: src/config.c:734
 msgid "Run at the display's rate: no small regular stutter."
 msgstr "Идти с частотой экрана: без мелких регулярных подёргиваний."
 
+#: src/game.c:6118
 msgid "Same as all games again"
 msgstr "Снова как для всех игр"
 
+#: src/game.c:6280
 msgid "Save failed"
 msgstr "Сохранение не удалось"
 
+#: src/game.c:7271 src/game.c:7605
 msgid "Save failed."
 msgstr "Сохранение не удалось."
 
+#: src/library.c:3467
 msgid "Save files: .sav"
 msgstr "Файлы сохранений: .sav"
 
+#: src/library.c:3467
 msgid "Save files: .srm (RetroArch's)"
 msgstr "Файлы сохранений: .srm (RetroArch)"
 
+#: src/config.c:679
 msgid "Save on quit"
 msgstr "Сохранять при выходе"
 
+#: src/game.c:3883
 msgid "Save on Quit: Off"
 msgstr "Сохранять при выходе: выкл"
 
+#: src/game.c:3883
 msgid "Save on Quit: On"
 msgstr "Сохранять при выходе: вкл"
 
+#: src/game.c:639 src/game.c:754 src/game.c:760
 msgid "Save State"
 msgstr "Сохранить состояние"
 
+#: src/game.c:808 src/game.c:3909
+#, c-format
 msgid "Save State %d"
 msgstr "Сохранить состояние %d"
 
+#: src/library.c:1556
 msgid "Save state: picks up where you left off"
 msgstr "Состояние: продолжает с того места, где вы остановились"
 
+#: src/library.c:3139 src/library.c:3610
 msgid "Save States: GBA DS's Own"
 msgstr "Состояния: собственные GBA DS"
 
+#: src/library.c:3139 src/library.c:3610
 msgid "Save States: Shared with RetroArch"
 msgstr "Состояния: общие с RetroArch"
 
+#: src/game.c:6297
 msgid "Saved by another emulator: can't load it"
 msgstr "Сохранено другим эмулятором: загрузить нельзя"
 
+#: src/game.c:6043
 msgid "Saved for all games"
 msgstr "Сохранено для всех игр"
 
+#: src/game.c:6043
 msgid "Saved for this game"
 msgstr "Сохранено для этой игры"
 
+#: src/game.c:1748
 msgid "Saved for when a patch is on"
 msgstr "Сохранено для режима с патчем"
 
+#: src/game.c:6302
 msgid "Saved with a GBA BIOS: see Settings > System"
 msgstr "Сохранено с BIOS GBA: см. «Настройки > Система»"
 
+#: src/game.c:4368
 msgid "Saved with a GBA BIOS: see Settings > System > GBA BIOS."
 msgstr "Сохранено с BIOS GBA: см. «Настройки > Система > BIOS GBA»."
 
+#: src/game.c:6304
 msgid "Saved without a GBA BIOS: see Settings > System"
 msgstr "Сохранено без BIOS GBA: см. «Настройки > Система»"
 
+#: src/game.c:4369
 msgid "Saved without a GBA BIOS: switch yours off in Settings > System."
 msgstr "Сохранено без BIOS GBA: выключите свой в «Настройки > Система»."
 
+#: src/library.c:3545
 msgid "Saves will be kept next to the games."
 msgstr "Сохранения будут храниться рядом с играми."
 
+#: src/library.c:3387
 msgid "Saves will be kept there."
 msgstr "Сохранения будут храниться там."
 
+#: src/library.c:2501
 msgid "Scale, shader, theme, color"
 msgstr "Масштаб, шейдер, тема, цвет"
 
+#: src/config.c:646
 msgid "Scale2x"
 msgstr "Scale2x"
 
+#: src/config.c:646
 msgid "Scale4x"
 msgstr "Scale4x"
 
+#: src/game.c:3508
 msgid "Scale: Edge stretch"
 msgstr "Масштаб: растяжение краёв"
 
+#: src/game.c:3505
 msgid "Scale: Full Width"
 msgstr "Масштаб: во всю ширину"
 
+#: src/game.c:3508
 msgid "Scale: Pixel Perfect"
 msgstr "Масштаб: пиксель в пиксель"
 
+#: src/game.c:3507
 msgid "Scale: Stretch"
 msgstr "Масштаб: растянуть"
 
+#: src/game.c:3506
 msgid "Scale: Zoom"
 msgstr "Масштаб: увеличить"
 
+#: src/config.c:699
 msgid "Scaling filter"
 msgstr "Фильтр масштабирования"
 
+#: src/config.c:640 src/config.c:642
 msgid "Scanlines"
 msgstr "Строки развёртки"
 
+#: src/ra.c:1416
+#, c-format
 msgid "Score: %s"
 msgstr "Счёт: %s"
 
+#: src/config.c:704
 msgid "Screen placement"
 msgstr "Расположение экранов"
 
+#: src/game.c:3898
 msgid "Screen Placement: Centered"
 msgstr "Расположение: по центру"
 
+#: src/game.c:3898
 msgid "Screen Placement: Closest to Gap"
 msgstr "Расположение: ближе к зазору"
 
+#: src/config.c:703
 msgid "Screen shapes"
 msgstr "Формы экранов"
 
+#: src/config.c:702
 msgid "Screens"
 msgstr "Экраны"
 
+#: src/game.c:6377
 msgid "Screenshot failed"
 msgstr "Скриншот не удался"
 
+#: src/game.c:6377
 msgid "Screenshot saved"
 msgstr "Скриншот сохранён"
 
+#: src/config.c:754
 msgid "Second screen"
 msgstr "Второй экран"
 
+#: src/config.c:686
 msgid "Second screen scale"
 msgstr "Масштаб второго экрана"
 
+#: src/config.c:706
 msgid "Second screen size"
 msgstr "Размер второго экрана"
 
+#: src/config.c:664
 msgid "Select"
 msgstr "Select"
 
-msgid "Select or Start still reach the game when tapped on their own, L3 still opens the quick menu"
-msgstr "Select или Start всё равно доходят до игры при отдельном нажатии, L3 всё равно открывает быстрое меню"
+#: src/hotkeys.c:187
+msgid ""
+"Select or Start still reach the game when tapped on their own, L3 still "
+"opens the quick menu"
+msgstr ""
+"Select или Start всё равно доходят до игры при отдельном нажатии, L3 всё "
+"равно открывает быстрое меню"
 
+#: src/game.c:879
 msgid "Sep"
 msgstr "сен"
 
+#: src/game.c:1439
 msgid "Separate battery save"
 msgstr "Отдельное сохранение игры"
 
+#: src/game.c:1441
 msgid "Separate save states"
 msgstr "Отдельные состояния"
 
+#: src/mapper.c:461 src/mapper.c:501
+#, c-format
 msgid "Set for now, but %s couldn't be written."
 msgstr "Задано пока, но %s не удалось записать."
 
+#: src/config.c:670
 msgid "Set to Max"
 msgstr "Поставить максимум"
 
+#: src/library.c:2751
 msgid "Sets the shortcuts: the hotkey button held with another."
 msgstr "Задаёт сочетания: кнопка горячих клавиш вместе с другой."
 
+#: src/library.c:2751
 msgid "Sets which of this device's buttons does what."
 msgstr "Задаёт, какая кнопка устройства что делает."
 
+#: src/library.c:2192
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/library.c:2840
 msgid "Settings are back to their defaults."
 msgstr "Настройки сброшены по умолчанию."
 
+#: src/config.c:695
 msgid "Shader"
 msgstr "Шейдер"
 
+#: src/game.c:2918
 msgid "Shader: LCD Grid"
 msgstr "Шейдер: сетка ЖК"
 
+#: src/game.c:2918 src/game.c:7635
 msgid "Shader: Off"
 msgstr "Шейдер: выкл"
 
+#: src/game.c:7628
 msgid "Shader: Off (scaling filter)"
 msgstr "Шейдер: выкл (фильтр масштабирования)"
 
+#: src/game.c:7635
 msgid "Shader: On"
 msgstr "Шейдер: вкл"
 
+#: src/game.c:2918
 msgid "Shader: Scanlines"
 msgstr "Шейдер: строки развёртки"
 
+#: src/game.c:2918
 msgid "Shader: Soft Cells"
 msgstr "Шейдер: мягкие ячейки"
 
+#: src/game.c:2919
 msgid "Shader: Subpixels"
 msgstr "Шейдер: субпиксели"
 
+#: src/game.c:2919
 msgid "Shader: Subpixels (Light)"
 msgstr "Шейдер: субпиксели (слабо)"
 
+#: src/game.c:2919
 msgid "Shader: Subpixels (Strong)"
 msgstr "Шейдер: субпиксели (сильно)"
 
+#: src/config.c:646
 msgid "Sharp"
 msgstr "Чётко"
 
+#: src/config.c:756
 msgid "Shorter can make the sound crackle on a slow device."
 msgstr "Меньше — и звук может трещать на медленном устройстве."
 
+#: src/config.c:711
 msgid "Show FPS"
 msgstr "Показывать FPS"
 
+#: src/game.c:3885
 msgid "Show FPS: Off"
 msgstr "Показывать FPS: выкл"
 
+#: src/game.c:3885
 msgid "Show FPS: On"
 msgstr "Показывать FPS: вкл"
 
+#: src/library.c:2285
 msgid "Show ROM Path: Off"
 msgstr "Путь к ROM: скрыть"
 
+#: src/library.c:2285
 msgid "Show ROM Path: On (Font size: 1x)"
 msgstr "Путь к ROM: показать (шрифт 1x)"
 
+#: src/library.c:2286
 msgid "Show ROM Path: On (Font size: 2x)"
 msgstr "Путь к ROM: показать (шрифт 2x)"
 
+#: src/library.c:2286
 msgid "Show ROM Path: On (Font size: 3x)"
 msgstr "Путь к ROM: показать (шрифт 3x)"
 
+#: src/library.c:2287
 msgid "Show ROM Path: On (Font size: 4x)"
 msgstr "Путь к ROM: показать (шрифт 4x)"
 
-msgid "Shows the game's folder and file name at the bottom of the other screen, on the game list (under Play and Quit) and in the pause menu."
-msgstr "Показывает папку и имя файла игры внизу другого экрана — в списке игр (под «Играть» и «Выход») и в меню паузы."
+#: src/library.c:2290
+msgid ""
+"Shows the game's folder and file name at the bottom of the other screen, on "
+"the game list (under Play and Quit) and in the pause menu."
+msgstr ""
+"Показывает папку и имя файла игры внизу другого экрана — в списке игр (под "
+"«Играть» и «Выход») и в меню паузы."
 
+#: src/config.c:655
 msgid "Side by side"
 msgstr "Рядом"
 
+#: src/ra.c:1269
 msgid "Sign in again in the game list's Settings"
 msgstr "Войдите снова в настройках списка игр"
 
+#: src/ra.c:1269 src/ra.c:1272
 msgid "Sign-in failed"
 msgstr "Вход не удался"
 
+#: src/library.c:3193
+#, c-format
 msgid "Signed in as %s. Achievements are earned in casual mode."
 msgstr "Вы вошли как %s. Достижения начисляются в обычном режиме."
 
+#: src/library.c:3265
 msgid "Signed out of RetroAchievements."
 msgstr "Выход из RetroAchievements выполнен."
 
+#: src/library.c:3195
+#, c-format
 msgid "Signing in as %s..."
 msgstr "Вход как %s..."
 
+#: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
 msgid "Single screen only"
 msgstr "Только один экран"
 
+#: src/library.c:1549 src/library.c:1663
 msgid "Single screen only: plays normally"
 msgstr "Только один экран: играется как обычно"
 
+#: src/game.c:2107
 msgid "Skip"
 msgstr "Пропустить"
 
+#: src/library.c:3737
 msgid "Skip this version"
 msgstr "Пропустить эту версию"
 
+#: src/mapper.c:296
+#, c-format
 msgid "Skipped in %d s if nothing is pressed"
 msgstr "Будет пропущено через %d с, если ничего не нажать"
 
+#: src/game.c:6290
+#, c-format
 msgid "Slot %d loaded"
 msgstr "Слот %d загружен"
 
+#: src/game.c:870
+#, c-format
 msgid "Slot %d: %s"
 msgstr "Слот %d: %s"
 
+#: src/game.c:880
+#, c-format
 msgid "Slot %d: %s %d, %d%s"
 msgstr "Слот %d: %s %d, %d%s"
 
+#: src/game.c:881
+#, c-format
 msgid "Slot %d: %s %d, %d:%02d %s%s"
 msgstr "Слот %d: %s %d, %d:%02d %s%s"
 
+#: src/game.c:862
+#, c-format
 msgid "Slot %d: Empty"
 msgstr "Слот %d: пусто"
 
-msgid "Slots 0-9 and the automatic state are GBA DS's own again. The states saved in RetroArch's folder stay there."
-msgstr "Слоты 0-9 и автосохранение снова собственные у GBA DS. Состояния в папке RetroArch остаются там."
+#: src/library.c:3052
+msgid ""
+"Slots 0-9 and the automatic state are GBA DS's own again. The states saved "
+"in RetroArch's folder stay there."
+msgstr ""
+"Слоты 0-9 и автосохранение снова собственные у GBA DS. Состояния в папке "
+"RetroArch остаются там."
 
-msgid "Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states stay in its folder, for when this is switched back."
-msgstr "Слоты 0-9 и автосохранение теперь у RetroArch. Собственные состояния GBA DS остаются в его папке на случай, если это выключить."
+#: src/library.c:3052
+msgid ""
+"Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states "
+"stay in its folder, for when this is switched back."
+msgstr ""
+"Слоты 0-9 и автосохранение теперь у RetroArch. Собственные состояния GBA DS "
+"остаются в его папке на случай, если это выключить."
 
-msgid "Slots 0-9 and the automatic state are now shared with RetroArch, in %s."
+#: src/library.c:3009
+#, c-format
+msgid ""
+"Slots 0-9 and the automatic state are now shared with RetroArch, in %s."
 msgstr "Слоты 0-9 и автосохранение теперь общие с RetroArch, в %s."
 
-msgid "Slots 0-9 and the resume point are GBA DS's own. Shared, they're RetroArch's: %s."
-msgstr "Слоты 0-9 и точка продолжения — собственные у GBA DS. Общие — это RetroArch: %s."
+#: src/library.c:2964
+#, c-format
+msgid ""
+"Slots 0-9 and the resume point are GBA DS's own. Shared, they're "
+"RetroArch's: %s."
+msgstr ""
+"Слоты 0-9 и точка продолжения — собственные у GBA DS. Общие — это RetroArch:"
+" %s."
 
-msgid "Slots 0-9 and the resume point are GBA DS's own. To share them, choose RetroArch's state folder."
-msgstr "Слоты 0-9 и точка продолжения — собственные у GBA DS. Чтобы делить их, выберите папку состояний RetroArch."
+#: src/library.c:2962
+msgid ""
+"Slots 0-9 and the resume point are GBA DS's own. To share them, choose "
+"RetroArch's state folder."
+msgstr ""
+"Слоты 0-9 и точка продолжения — собственные у GBA DS. Чтобы делить их, "
+"выберите папку состояний RetroArch."
 
-msgid "Slots 0-9 and the resume point are RetroArch's (its GBA core set to mGBA): %s."
-msgstr "Слоты 0-9 и точка продолжения — у RetroArch (его ядро GBA — mGBA): %s."
+#: src/library.c:2966
+#, c-format
+msgid ""
+"Slots 0-9 and the resume point are RetroArch's (its GBA core set to mGBA): "
+"%s."
+msgstr ""
+"Слоты 0-9 и точка продолжения — у RetroArch (его ядро GBA — mGBA): %s."
 
+#: src/config.c:666
 msgid "Slow (10 a second)"
 msgstr "Медленно (10 в секунду)"
 
+#: src/config.c:657
 msgid "Small"
 msgstr "Маленький"
 
+#: src/config.c:639
 msgid "Smart"
 msgstr "Умный"
 
+#: src/config.c:646
 msgid "Smooth"
 msgstr "Плавно"
 
+#: src/config.c:735
 msgid "Smoother, one frame more input delay."
 msgstr "Плавнее, на один кадр больше задержка ввода."
 
+#: src/config.c:640 src/config.c:642
 msgid "Soft Cells"
 msgstr "Мягкие ячейки"
 
+#: src/paths.c:800
+#, c-format
 msgid "Some files couldn't be moved, they're still in %s"
 msgstr "Некоторые файлы перенести не удалось, они всё ещё в %s"
 
+#: src/config.c:750
 msgid "Sound delay"
 msgstr "Задержка звука"
 
+#: src/game.c:6597
+#, c-format
 msgid "Sound delay raised to %d ms: the sound kept breaking up"
 msgstr "Задержка звука увеличена до %d мс: звук прерывался"
 
+#: src/game.c:2048
 msgid "Space"
 msgstr "Пробел"
 
+#: src/game.c:723
 msgid "Speed"
 msgstr "Скорость"
 
+#: src/library.c:2504
 msgid "Speed and sound"
 msgstr "Скорость и звук"
 
+#: src/config.c:655
 msgid "Stacked"
 msgstr "Друг над другом"
 
+#: src/config.c:663
 msgid "Start"
 msgstr "Start"
 
+#: src/config.c:680
 msgid "Starting a game picks up where you closed it."
 msgstr "Запуск игры продолжает с того места, где вы её закрыли."
 
+#: src/game.c:7044
 msgid "Starting over: the colors were changed since the game was last played"
 msgstr "Начинаем заново: цвета изменились с последней игры"
 
+#: src/game.c:7276 src/game.c:7609
 msgid "State loaded."
 msgstr "Состояние загружено."
 
+#: src/game.c:6276
+#, c-format
 msgid "State saved to slot %d"
 msgstr "Состояние сохранено в слот %d"
 
+#: src/game.c:7271 src/game.c:7605
 msgid "State saved."
 msgstr "Состояние сохранено."
 
+#: src/library.c:2503
 msgid "Stick, buttons, hotkeys"
 msgstr "Стик, кнопки, горячие клавиши"
 
+#: src/library.c:2259
 msgid "Still off: gba_bios.bin isn't a GBA BIOS (it should be 16 KB)."
 msgstr "Всё ещё выкл: gba_bios.bin — не BIOS GBA (должен быть 16 КБ)."
 
+#: src/library.c:2261
 msgid "Still off: gba_bios.bin isn't a GBA BIOS."
 msgstr "Всё ещё выкл: gba_bios.bin — не BIOS GBA."
 
-msgid "Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, named gba_bios.bin."
-msgstr "Всё ещё выкл: положите свой BIOS GBA в папку bios внутри папки данных GBA DS под именем gba_bios.bin."
+#: src/library.c:2258
+msgid ""
+"Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, "
+"named gba_bios.bin."
+msgstr ""
+"Всё ещё выкл: положите свой BIOS GBA в папку bios внутри папки данных GBA DS"
+" под именем gba_bios.bin."
 
+#: src/library.c:2260
 msgid "Still off: that is a known broken BIOS dump."
 msgstr "Всё ещё выкл: это известный повреждённый дамп BIOS."
 
-msgid "Stopped: RetroAchievements goes to retroachievements.org from the next game."
-msgstr "Остановлено: RetroAchievements идёт на retroachievements.org со следующей игры."
+#: src/library.c:3098
+msgid ""
+"Stopped: RetroAchievements goes to retroachievements.org from the next game."
+msgstr ""
+"Остановлено: RetroAchievements идёт на retroachievements.org со следующей "
+"игры."
 
+#: src/config.c:625 src/config.c:627
 msgid "Stretch"
 msgstr "Растянуть"
 
+#: src/config.c:639
 msgid "Strong"
 msgstr "Сильно"
 
+#: src/game.c:641 src/game.c:755 src/game.c:761
 msgid "Submit a Bug Report"
 msgstr "Отправить отчёт об ошибке"
 
+#: src/config.c:643
 msgid "Subpixels"
 msgstr "Субпиксели"
 
+#: src/config.c:643
 msgid "Subpixels (Light)"
 msgstr "Субпиксели (слабо)"
 
+#: src/config.c:643
 msgid "Subpixels (Strong)"
 msgstr "Субпиксели (сильно)"
 
+#: src/game.c:4170
 msgid "Sun"
 msgstr "Солнце"
 
+#: src/config.c:629 src/config.c:635
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
+#: src/library.c:1944
 msgid "Supported"
 msgstr "Поддержка"
 
+#: src/config.c:622
 msgid "Supported games only"
 msgstr "Только поддерживаемые игры"
 
+#: src/game.c:1912
 msgid "Sure?"
 msgstr "Уверены?"
 
+#: src/game.c:639
 msgid "Swap Screens"
 msgstr "Поменять экраны"
 
+#: src/hotkeys.c:22
 msgid "Swap screens"
 msgstr "Поменять экраны"
 
+#: src/config.c:660
 msgid "Swapped"
 msgstr "Поменяны"
 
+#: src/game.c:2678
 msgid "Swipe up for quick menu"
 msgstr "Проведите вверх для быстрого меню"
 
+#: src/library.c:3202
 msgid "Switched off in gba-ds.cfg (retroachievements = 0)."
 msgstr "Выключено в gba-ds.cfg (retroachievements = 0)."
 
+#: src/library.c:2440
 msgid "System"
 msgstr "Система"
 
+#: src/library.c:4073
+#, c-format
 msgid "System: %s"
 msgstr "Система: %s"
 
+#: src/config.c:678
 msgid "Tags in a ROM's file name, like (USA) or (En,Fr,De)."
 msgstr "Метки в имени файла ROM, например (USA) или (En,Fr,De)."
 
+#: src/game.c:640 src/game.c:755 src/game.c:761
 msgid "Take Screenshot"
 msgstr "Сделать скриншот"
 
+#: src/game.c:6035
 msgid "Takes effect after you close and restart GBA DS"
 msgstr "Применится после того, как вы закроете и снова запустите GBA DS"
 
+#: src/library.c:2101
 msgid "Tap \"Supported\" to see every game."
 msgstr "Коснитесь «Поддержка», чтобы увидеть все игры."
 
+#: src/game.c:7290
 msgid "Tap again to close GBA DS."
 msgstr "Коснитесь ещё раз, чтобы закрыть GBA DS."
 
+#: src/config.c:615
 msgid "Tap screen or HOME key"
 msgstr "Коснитесь экрана или нажмите HOME"
 
+#: src/game.c:7057
 msgid "Tap the screen or press HOME for the menu"
 msgstr "Коснитесь экрана или нажмите HOME для меню"
 
+#: src/mapper.c:283
 msgid "Tap the touchscreen to skip a button this device doesn't have"
-msgstr "Коснитесь сенсорного экрана, чтобы пропустить кнопку, которой нет на этом устройстве"
+msgstr ""
+"Коснитесь сенсорного экрана, чтобы пропустить кнопку, которой нет на этом "
+"устройстве"
 
+#: src/hotkeys.c:185
 msgid "Tap to set none"
 msgstr "Коснитесь, чтобы не задавать"
 
+#: src/mapper.c:283
 msgid "Tap to skip a button this device doesn't have"
 msgstr "Коснитесь, чтобы пропустить кнопку, которой нет на этом устройстве"
 
+#: src/config.c:619
 msgid "Teal"
 msgstr "Бирюзовый"
 
+#: src/game.c:1321
+#, c-format
 msgid "Tested romhack: %s"
 msgstr "Проверенный ромхак: %s"
 
+#: src/library.c:2995
 msgid "That folder's path is too long."
 msgstr "Путь к этой папке слишком длинный."
 
+#: src/mapper.c:399
+#, c-format
 msgid "That one is already %s. Press another, or tap to skip."
 msgstr "Это уже %s. Нажмите другую или коснитесь, чтобы пропустить."
 
-msgid "That's a keyboard key, and this is setting a controller's buttons. Tap to skip."
-msgstr "Это клавиша клавиатуры, а здесь задаются кнопки контроллера. Коснитесь, чтобы пропустить."
+#: src/mapper.c:376
+msgid ""
+"That's a keyboard key, and this is setting a controller's buttons. Tap to "
+"skip."
+msgstr ""
+"Это клавиша клавиатуры, а здесь задаются кнопки контроллера. Коснитесь, "
+"чтобы пропустить."
 
+#: src/library.c:3319
 msgid "That's inside GBA DS's own folder: choose one outside it."
 msgstr "Это внутри собственной папки GBA DS: выберите папку вне её."
 
+#: src/hotkeys.c:244
 msgid "That's the hotkey button: press another"
 msgstr "Это кнопка горячих клавиш: нажмите другую"
 
-msgid "The border a Super Game Boy showed around a game that supports it: none, or the game's own. Counts from the next start of the game."
-msgstr "Рамка, которую Super Game Boy показывал вокруг поддерживающей его игры: без неё или своя у игры. Применится при следующем запуске игры."
+#: src/config.c:693
+msgid ""
+"The border a Super Game Boy showed around a game that supports it: none, or "
+"the game's own. Counts from the next start of the game."
+msgstr ""
+"Рамка, которую Super Game Boy показывал вокруг поддерживающей его игры: без "
+"неё или своя у игры. Применится при следующем запуске игры."
 
+#: src/mapper.c:34
 msgid "the bottom face button"
 msgstr "нижняя лицевая кнопка"
 
+#: src/mapper.c:43
 msgid "the button that opens GBA DS's menu (Home, Menu or Function)"
 msgstr "кнопка, открывающая меню GBA DS (Home, Menu или Function)"
 
+#: src/update.c:543
 msgid "The download didn't match its checksum. Try again."
 msgstr "Загруженный файл не совпал по контрольной сумме. Попробуйте ещё раз."
 
+#: src/update.c:536
 msgid "The download was incomplete. Try again."
 msgstr "Загрузка не завершилась. Попробуйте ещё раз."
 
+#: src/library.c:3448
 msgid "the file names"
 msgstr "имена файлов"
 
+#: src/game.c:6245
 msgid "the game"
 msgstr "игра"
 
+#: src/library.c:3453
 msgid "the gb folder next to the GBA one"
 msgstr "папки gb рядом с папкой GBA"
 
+#: src/config.c:710
 msgid "The GBA DS logo in the generated bezel."
 msgstr "Логотип GBA DS на встроенной рамке."
 
+#: src/library.c:3454
 msgid "the gbc folder next to the GBA one"
 msgstr "папки gbc рядом с папкой GBA"
 
+#: src/hotkeys.c:213
+#, c-format
 msgid "The hotkey button can be %s, Select, Start, L3 or R3"
 msgstr "Кнопкой горячих клавиш может быть %s, Select, Start, L3 или R3"
 
+#: src/mapper.c:36
 msgid "the left face button"
 msgstr "левая лицевая кнопка"
 
+#: src/mapper.c:37
 msgid "the left shoulder button"
 msgstr "левая плечевая кнопка"
 
+#: src/library.c:2505
 msgid "The map and the logo"
 msgstr "Карта и логотип"
 
+#: src/config.c:713
 msgid "The menus' buttons: dark grey, or light grey like the web player's."
 msgstr "Кнопки меню: тёмно-серые или светло-серые, как в веб-плеере."
 
-msgid "The menus' color for what's selected, with a dark and a light version of each."
+#: src/config.c:714
+msgid ""
+"The menus' color for what's selected, with a dark and a light version of "
+"each."
 msgstr "Цвет выделения в меню, у каждого есть тёмный и светлый вариант."
 
+#: src/game.c:6163
 msgid "The new colors count when the game starts again."
 msgstr "Новые цвета применятся при следующем запуске игры."
 
+#: src/game.c:1548
 msgid "the patch beside the ROM"
 msgstr "патч рядом с ROM"
 
-msgid "The patches aren't as the game started: restart it to play with them (or they're used from the next start)"
-msgstr "Патчи не те, с которыми запущена игра: перезапустите её, чтобы играть с ними (или они применятся при следующем запуске)"
+#: src/game.c:1437
+msgid ""
+"The patches aren't as the game started: restart it to play with them (or "
+"they're used from the next start)"
+msgstr ""
+"Патчи не те, с которыми запущена игра: перезапустите её, чтобы играть с ними"
+" (или они применятся при следующем запуске)"
 
-msgid "The pattern over a Game Boy game: as set for GBA games, none, a grid, scanlines, soft cells, or a Game Boy's dot matrix with its shadows."
-msgstr "Узор поверх игры Game Boy: как для GBA, без узора, сетка, строки развёртки, мягкие ячейки или точечная матрица Game Boy с тенями."
+#: src/config.c:692
+msgid ""
+"The pattern over a Game Boy game: as set for GBA games, none, a grid, "
+"scanlines, soft cells, or a Game Boy's dot matrix with its shadows."
+msgstr ""
+"Узор поверх игры Game Boy: как для GBA, без узора, сетка, строки развёртки, "
+"мягкие ячейки или точечная матрица Game Boy с тенями."
 
+#: src/mapper.c:33
 msgid "the right face button"
 msgstr "правая лицевая кнопка"
 
+#: src/mapper.c:38
 msgid "the right shoulder button"
 msgstr "правая плечевая кнопка"
 
+#: src/mapper.c:39
 msgid "the second left shoulder button"
 msgstr "вторая левая плечевая кнопка"
 
+#: src/mapper.c:40
 msgid "the second right shoulder button"
 msgstr "вторая правая плечевая кнопка"
 
-msgid "The shades of a monochrome Game Boy game. Counts from the next start of the game."
-msgstr "Оттенки монохромной игры Game Boy. Применится при следующем запуске игры."
+#: src/config.c:689
+msgid ""
+"The shades of a monochrome Game Boy game. Counts from the next start of the "
+"game."
+msgstr ""
+"Оттенки монохромной игры Game Boy. Применится при следующем запуске игры."
 
+#: src/mapper.c:35
 msgid "the top face button"
 msgstr "верхняя лицевая кнопка"
 
+#: src/update.c:604
 msgid "There isn't enough storage free to install the update."
 msgstr "Недостаточно свободного места для установки обновления."
 
+#: src/library.c:3371
 msgid "There's no gamelist.xml in that folder."
 msgstr "В этой папке нет gamelist.xml."
 
+#: src/folderpick.c:73
 msgid "This folder can't be opened"
 msgstr "Эту папку нельзя открыть"
 
+#: src/game.c:3592
 msgid "This game"
 msgstr "Эта игра"
 
-msgid "This game has its own value. X, or going on past the last choice: same as all games"
-msgstr "У этой игры своё значение. X или дальше последнего варианта: как для всех игр"
+#: src/game.c:3658
+msgid ""
+"This game has its own value. X, or going on past the last choice: same as "
+"all games"
+msgstr ""
+"У этой игры своё значение. X или дальше последнего варианта: как для всех "
+"игр"
 
+#: src/ra.c:1314 src/ra.c:1905
 msgid "This game has no achievements yet"
 msgstr "У этой игры пока нет достижений"
 
+#: src/library.c:3795
+#, c-format
 msgid "This is GBA DS v%s."
 msgstr "Это GBA DS v%s."
 
+#: src/library.c:2370
+#, c-format
 msgid "This is v%s. Look for a new version, and download and install it."
 msgstr "Это v%s. Найти новую версию, скачать и установить."
 
+#: src/game.c:6299
 msgid "This state can't be read"
 msgstr "Это состояние не читается"
 
+#: src/game.c:4311
+#, c-format
 msgid "This state was saved %s: it may not work"
 msgstr "Это состояние сохранено %s: может не работать"
 
-msgid "Timed pages keep turning by themselves. Off: a page stays until you press."
-msgstr "Страницы по таймеру листаются сами. Выкл: страница остаётся, пока не нажмёте."
+#: src/config.c:758
+msgid ""
+"Timed pages keep turning by themselves. Off: a page stays until you press."
+msgstr ""
+"Страницы по таймеру листаются сами. Выкл: страница остаётся, пока не "
+"нажмёте."
 
+#: src/game.c:1570
+#, c-format
 msgid "Together: %s"
 msgstr "Вместе: %s"
 
+#: src/config.c:759
 msgid "Toggle button"
 msgstr "Кнопка переключения"
 
+#: src/hotkeys.c:23
 msgid "Toggle selected shader"
 msgstr "Переключить выбранный шейдер"
 
-msgid "Too heavy for this device's graphics chip: drawn as Sharp here. Kept for a device that can run it."
-msgstr "Слишком тяжёлый для видеочипа этого устройства: здесь показан как «Чётко». Сохранён для устройства, которое его потянет."
+#: src/ui.c:2008
+msgid ""
+"Too heavy for this device's graphics chip: drawn as Sharp here. Kept for a "
+"device that can run it."
+msgstr ""
+"Слишком тяжёлый для видеочипа этого устройства: здесь показан как «Чётко». "
+"Сохранён для устройства, которое его потянет."
 
+#: src/config.c:659
 msgid "Top screen"
 msgstr "Верхний экран"
 
+#: src/config.c:715
 msgid "Top screen brightness"
 msgstr "Яркость верхнего экрана"
 
+#: src/library.c:2186
 msgid "Touch or use the D-Pad"
 msgstr "Касание или D-pad"
 
+#: src/config.c:664
 msgid "Turbo A"
 msgstr "Турбо A"
 
+#: src/config.c:664
 msgid "Turbo B"
 msgstr "Турбо B"
 
+#: src/config.c:730
 msgid "Turbo speed"
 msgstr "Скорость турбо"
 
+#: src/library.c:4238
 msgid "Turn on Dual-Stack Display"
 msgstr "Включите Dual-Stack Display"
 
+#: src/game.c:3581
 msgid "Turn on fast forward first"
 msgstr "Сначала включите перемотку вперёд"
 
+#: src/game.c:3580
 msgid "Turn on the contextual toggle first"
 msgstr "Сначала включите контекстное переключение"
 
+#: src/hotkeys.c:23
 msgid "Turn second screen"
 msgstr "Переключить второй экран"
 
-msgid "Turn the second screen's pages or view by hand: HOME + A, or its button."
-msgstr "Листайте страницы или вид второго экрана вручную: HOME + A или его кнопка."
+#: src/config.c:757
+msgid ""
+"Turn the second screen's pages or view by hand: HOME + A, or its button."
+msgstr ""
+"Листайте страницы или вид второго экрана вручную: HOME + A или его кнопка."
 
+#: src/game.c:1324
+#, c-format
 msgid "Turns this ROM into another official release: %s"
 msgstr "Превращает этот ROM в другой официальный выпуск: %s"
 
+#: src/esinteg.c:191
 msgid "Unexpected es_systems.cfg (see the log)."
 msgstr "Неожиданный es_systems.cfg (см. журнал)."
 
+#: src/ra.c:1332
 msgid "Unknown version of this game"
 msgstr "Неизвестная версия этой игры"
 
+#: src/ra.c:1978
 msgid "Unlocked"
 msgstr "Получено"
 
+#: src/ra.c:1448
 msgid "Unlocks sent"
 msgstr "Достижения отправлены"
 
+#: src/ra.c:1445
 msgid "Unlocks will be sent when the connection is back"
 msgstr "Достижения отправятся, когда появится связь"
 
+#: src/game.c:7303
 msgid "Unpinned: the bar hides after 5 seconds."
 msgstr "Откреплено: панель скрывается через 5 секунд."
 
+#: src/game.c:6242
 msgid "unsaved progress is lost"
 msgstr "несохранённый прогресс пропадёт"
 
+#: src/game.c:1325
 msgid "Untested: the second screen may not work with it"
 msgstr "Не проверен: второй экран может с ним не работать"
 
+#: src/hotkeys.c:21 src/mapper.c:29
 msgid "Up"
 msgstr "Вверх"
 
+#: src/game.c:1806
+#, c-format
 msgid "Up to %d patches can be on at once"
 msgstr "Одновременно можно включить до %d патчей"
 
+#: src/folderpick.c:170
+#, c-format
 msgid "Up to %s"
 msgstr "До %s"
 
+#: src/library.c:3737
 msgid "Update now"
 msgstr "Обновить"
 
+#: src/library.c:3146 src/library.c:3612 src/library.c:3731
 msgid "Updates"
 msgstr "Обновления"
 
+#: src/library.c:2632
 msgid "Updates, integrations"
 msgstr "Обновления, интеграции"
 
+#: src/folderpick.c:204
 msgid "Use This Folder"
 msgstr "Использовать эту папку"
 
-msgid "Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data folder) instead of the built-in one. Only needed for save states made with one."
-msgstr "Использовать свой BIOS GBA (gba_bios.bin в папке bios внутри папки данных GBA DS) вместо встроенного. Нужен только для состояний, сохранённых с ним."
+#: src/library.c:2279
+msgid ""
+"Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data "
+"folder) instead of the built-in one. Only needed for save states made with "
+"one."
+msgstr ""
+"Использовать свой BIOS GBA (gba_bios.bin в папке bios внутри папки данных "
+"GBA DS) вместо встроенного. Нужен только для состояний, сохранённых с ним."
 
+#: src/game.c:1748
 msgid "Used from the next time the game starts"
 msgstr "Применится при следующем запуске игры"
 
+#: src/ui.c:1510
+#, c-format
 msgid "Volume %d%%"
 msgstr "Громкость %d%%"
 
+#: src/config.c:727
 msgid "What D-pad down gives the game."
 msgstr "Что D-pad вниз передаёт игре."
 
+#: src/config.c:728
 msgid "What D-pad left gives the game."
 msgstr "Что D-pad влево передаёт игре."
 
+#: src/config.c:729
 msgid "What D-pad right gives the game."
 msgstr "Что D-pad вправо передаёт игре."
 
+#: src/config.c:726
 msgid "What D-pad up gives the game."
 msgstr "Что D-pad вверх передаёт игре."
 
-msgid "What opens this menu during a game. HOME key only: a touch on the screen doesn't pause the game."
-msgstr "Что открывает это меню во время игры. Только клавиша HOME: касание экрана не ставит игру на паузу."
+#: src/config.c:718
+msgid ""
+"What opens this menu during a game. HOME key only: a touch on the screen "
+"doesn't pause the game."
+msgstr ""
+"Что открывает это меню во время игры. Только клавиша HOME: касание экрана не"
+" ставит игру на паузу."
 
-msgid "What shows while rewinding or fast-forwarding. With two screens, a box in the middle of the second screen. With one, a small sign in a top corner."
-msgstr "Что показывается при перемотке. С двумя экранами — окно посередине второго экрана. С одним — маленький значок в верхнем углу."
+#: src/config.c:749
+msgid ""
+"What shows while rewinding or fast-forwarding. With two screens, a box in "
+"the middle of the second screen. With one, a small sign in a top corner."
+msgstr ""
+"Что показывается при перемотке. С двумя экранами — окно посередине второго "
+"экрана. С одним — маленький значок в верхнем углу."
 
+#: src/config.c:721
 msgid "What the bottom face button gives the game."
 msgstr "Что нижняя лицевая кнопка передаёт игре."
 
+#: src/config.c:724
 msgid "What the L shoulder button gives the game."
 msgstr "Что плечевая кнопка L передаёт игре."
 
+#: src/config.c:723
 msgid "What the left face button gives the game."
 msgstr "Что левая лицевая кнопка передаёт игре."
 
+#: src/config.c:725
 msgid "What the R shoulder button gives the game."
 msgstr "Что плечевая кнопка R передаёт игре."
 
+#: src/config.c:720
 msgid "What the right face button gives the game."
 msgstr "Что правая лицевая кнопка передаёт игре."
 
+#: src/config.c:722
 msgid "What the top face button gives the game."
 msgstr "Что верхняя лицевая кнопка передаёт игре."
 
+#: src/library.c:3187
 msgid "Where games are read from, and the folder their saves are kept in."
 msgstr "Откуда берутся игры и в какой папке хранятся их сохранения."
 
+#: src/library.c:3187
 msgid "Where games are read from. Their saves are kept next to them."
 msgstr "Откуда берутся игры. Их сохранения хранятся рядом с ними."
 
+#: src/config.c:759
 msgid "Where it sits on the second screen, in games with something to turn."
 msgstr "Где она находится на втором экране в играх, где есть что переключать."
 
+#: src/library.c:2500
 msgid "Which games, names, saving"
 msgstr "Какие игры, названия, сохранение"
 
+#: src/config.c:702
 msgid "Which screen the game is on."
 msgstr "На каком экране игра."
 
+#: src/game.c:3034
 msgid "Which Screen: Both"
 msgstr "Экран: оба"
 
+#: src/game.c:3034
 msgid "Which Screen: Bottom Only"
 msgstr "Экран: только нижний"
 
+#: src/game.c:3034
 msgid "Which Screen: Top Only"
 msgstr "Экран: только верхний"
 
+#: src/config.c:709
 msgid "Which screens have them."
 msgstr "На каких экранах они есть."
 
+#: src/game.c:1490
+#, c-format
 msgid "Widescreen %d:%d: download"
 msgstr "Широкий экран %d:%d: скачать"
 
+#: src/game.c:1829
 msgid "with"
 msgstr "с"
 
+#: src/game.c:4302
+#, c-format
 msgid "with %s"
 msgstr "с %s"
 
-msgid "With a patch on, the game keeps its own battery save (\"<game> + <patch>\"): off, it uses the original's"
-msgstr "С включённым патчем у игры своё сохранение («<game> + <patch>»); выкл — используется сохранение оригинала"
+#: src/game.c:1439
+msgid ""
+"With a patch on, the game keeps its own battery save (\"<game> + <patch>\"):"
+" off, it uses the original's"
+msgstr ""
+"С включённым патчем у игры своё сохранение («<game> + <patch>»); выкл — "
+"используется сохранение оригинала"
 
-msgid "With a patch on, the game keeps its own save states: off, it uses the original's (a state can come out garbled in the other)"
-msgstr "С включённым патчем у игры свои состояния; выкл — используются состояния оригинала (состояние может испортиться в другой версии)"
+#: src/game.c:1441
+msgid ""
+"With a patch on, the game keeps its own save states: off, it uses the "
+"original's (a state can come out garbled in the other)"
+msgstr ""
+"С включённым патчем у игры свои состояния; выкл — используются состояния "
+"оригинала (состояние может испортиться в другой версии)"
 
+#: src/game.c:4307
+#, c-format
 msgid "with another dump of the game (%s)"
 msgstr "с другим дампом игры (%s)"
 
+#: src/game.c:4309
 msgid "with another version of the game (other patches, or another ROM)"
 msgstr "с другой версией игры (другие патчи или другой ROM)"
 
-msgid "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks before downloading anything. Updates come from the releases on github.com/kyannon/gba-ds."
-msgstr "С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из релизов на github.com/kyannon/gba-ds."
+#: src/library.c:3807
+msgid ""
+"With automatic checks on, GBA DS looks for a new version once a day when the"
+" game list opens, and asks before downloading anything. Updates come from "
+"the releases on github.com/kyannon/gba-ds."
+msgstr ""
+"С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет "
+"новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из "
+"релизов на github.com/kyannon/gba-ds."
 
-msgid "With both screens on one display: how much of it the second screen gets."
-msgstr "Когда оба экрана на одном дисплее: сколько места отдаётся второму экрану."
+#: src/config.c:706
+msgid ""
+"With both screens on one display: how much of it the second screen gets."
+msgstr ""
+"Когда оба экрана на одном дисплее: сколько места отдаётся второму экрану."
 
-msgid "With Four buttons picked under Controls in the quick bar, the four-button layout replaces these."
-msgstr "Если в быстром меню в «Управлении» выбраны четыре кнопки, эту раскладку заменяет четырёхкнопочная."
+#: src/game.c:3657
+msgid ""
+"With Four buttons picked under Controls in the quick bar, the four-button "
+"layout replaces these."
+msgstr ""
+"Если в быстром меню в «Управлении» выбраны четыре кнопки, эту раскладку "
+"заменяет четырёхкнопочная."
 
-msgid "With one display: the game alone (flip to the second screen), or both screens on it."
-msgstr "С одним дисплеем: только игра (переключение на второй экран) или оба экрана на нём."
+#: src/config.c:705
+msgid ""
+"With one display: the game alone (flip to the second screen), or both "
+"screens on it."
+msgstr ""
+"С одним дисплеем: только игра (переключение на второй экран) или оба экрана "
+"на нём."
 
-msgid "With SNES picked under Controls in the quick bar, the SNES layout replaces these in levels."
-msgstr "Если в быстром меню в «Управлении» выбран SNES, на уровнях эту раскладку заменяет раскладка SNES."
+#: src/game.c:3657
+msgid ""
+"With SNES picked under Controls in the quick bar, the SNES layout replaces "
+"these in levels."
+msgstr ""
+"Если в быстром меню в «Управлении» выбран SNES, на уровнях эту раскладку "
+"заменяет раскладка SNES."
 
+#: src/config.c:623
 msgid "With tags, like (USA)"
 msgstr "С метками, например (USA)"
 
+#: src/game.c:4307
+#, c-format
 msgid "with the unchanged game (%s)"
 msgstr "с неизменённой игрой (%s)"
 
+#: src/game.c:1829
 msgid "without"
 msgstr "без"
 
+#: src/game.c:4301
 msgid "without the patches on"
 msgstr "без включённых патчей"
 
+#: src/config.c:722
 msgid "X (top) button"
 msgstr "Кнопка X (верхняя)"
 
+#: src/config.c:647
 msgid "xBR-lv2"
 msgstr "xBR-lv2"
 
+#: src/config.c:647
 msgid "xBR-lv3"
 msgstr "xBR-lv3"
 
+#: src/config.c:723
 msgid "Y (left) button"
 msgstr "Кнопка Y (левая)"
 
+#: src/library.c:1853
 msgid "Y: favorite"
 msgstr "Y: в избранное"
 
+#: src/library.c:4027
 msgid "You can change it later in Settings > System."
 msgstr "Изменить можно позже в «Настройки > Система»."
 
+#: src/config.c:681
 msgid "Your own and scraped logos on the second screen."
 msgstr "Ваши и скачанные логотипы на втором экране."
 
-msgid "Your own PNGs in gba-ds/overlays/. A screen without one gets the generated bezel in its default colors."
-msgstr "Ваши PNG в gba-ds/overlays/. Экран без него получает встроенную рамку в цветах по умолчанию."
+#: src/game.c:3298
+msgid ""
+"Your own PNGs in gba-ds/overlays/. A screen without one gets the generated "
+"bezel in its default colors."
+msgstr ""
+"Ваши PNG в gba-ds/overlays/. Экран без него получает встроенную рамку в "
+"цветах по умолчанию."
 
+#: src/game.c:6242
 msgid "your place is saved"
 msgstr "ваше место сохранено"
 
+#: src/game.c:3575
 msgid "Your screens are the same shape: nothing to match"
 msgstr "Ваши экраны одной формы: нечего подгонять"
 
+#: src/config.c:625
 msgid "Zoom"
 msgstr "Увеличить"
 
+#: src/game.c:3633 src/game.c:3915 src/library.c:2738
 msgid "‹"
 msgstr "‹"
 
+#: src/game.c:3607 src/game.c:3629 src/game.c:3916 src/library.c:2459 ...
 msgid "›"
 msgstr "›"
+
+#: src/config.c:638
+msgid "16:9 (experimental)"
+msgstr "16:9 (экспериментально)"
+
+#: src/config.c:631
+msgid "Color: Down"
+msgstr "Цвет GBC: вниз"
+
+#: src/config.c:632
+msgid "Color: Down + A"
+msgstr "Цвет GBC: вниз + A"
+
+#: src/config.c:633
+msgid "Color: Down + B"
+msgstr "Цвет GBC: вниз + B"
+
+#: src/config.c:631
+msgid "Color: Left"
+msgstr "Цвет GBC: влево"
+
+#: src/config.c:632
+msgid "Color: Left + A"
+msgstr "Цвет GBC: влево + A"
+
+#: src/config.c:633
+msgid "Color: Left + B"
+msgstr "Цвет GBC: влево + B"
+
+#: src/config.c:631
+msgid "Color: Right"
+msgstr "Цвет GBC: вправо"
+
+#: src/config.c:632
+msgid "Color: Right + A"
+msgstr "Цвет GBC: вправо + A"
+
+#: src/config.c:633
+msgid "Color: Right + B"
+msgstr "Цвет GBC: вправо + B"
+
+#: src/config.c:631
+msgid "Color: Up"
+msgstr "Цвет GBC: вверх"
+
+#: src/config.c:632
+msgid "Color: Up + A"
+msgstr "Цвет GBC: вверх + A"
+
+#: src/config.c:633
+msgid "Color: Up + B"
+msgstr "Цвет GBC: вверх + B"
+
+#: src/config.c:684
+msgid ""
+"The game drawn 16:9: what lies past the screen's edges is drawn too. "
+"Experimental: some games show leftovers or black bars at the edges."
+msgstr ""
+"Игра рисуется в 16:9: то, что за краями экрана, тоже видно. "
+"Экспериментально: в некоторых играх по краям бывают остатки картинки или "
+"чёрные полосы."
+
+#: src/config.c:684
+msgid "Wide view"
+msgstr "Широкий экран"

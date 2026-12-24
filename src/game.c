@@ -11,6 +11,7 @@ extern void web_sleep(unsigned ms) __attribute__((import_module("env"), import_n
 #include "android.h"
 #include "brand.h"
 #include "emu.h"
+#include "gbc_palettes.h"
 #include "widedl.h"
 #include "chtdl.h"
 #include "mapcap.h"
@@ -514,7 +515,15 @@ static void gb_colours_setup(void) {
 	for (int i = 0; i < (int) (sizeof(pal) / sizeof(pal[0])); ++i) {
 		if (!strcmp(pal[i].key, cfg->gbPalette)) pick = i;
 	}
-	emu_gb_colours(pal[pick].colors, pal[pick].colors ? NULL : pal[pick].rgb, !strcmp(cfg->gbDual, "mono"));
+	uint32_t rgb[12];
+	for (int i = 0; i < 12; ++i) rgb[i] = pal[pick].rgb[i & 3]; /* (the same four for the background and both sprite palettes) */
+	/* GBA Duo: the Game Boy Color's start-up palettes, "gbc0" to "gbc11" (gbc_palettes.h) */
+	if (!strncmp(cfg->gbPalette, "gbc", 3) && cfg->gbPalette[3] >= '0' && cfg->gbPalette[3] <= '9') {
+		gbc_palette_keys(atoi(cfg->gbPalette + 3), rgb);
+		emu_gb_colours(0, rgb, !strcmp(cfg->gbDual, "mono"));
+		return;
+	}
+	emu_gb_colours(pal[pick].colors, pal[pick].colors ? NULL : rgb, !strcmp(cfg->gbDual, "mono"));
 }
 static bool gb_colours_changed(void) {
 	return emu_is_gb(&emu) && (strcmp(cfg->gbPalette, gbPaletteAtStart) || strcmp(cfg->gbDual, gbDualAtStart) || strcmp(cfg->gbBorder, gbBorderAtStart));
