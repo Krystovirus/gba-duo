@@ -3564,6 +3564,10 @@ typedef struct {
 	bool written[2048];
 	int32_t wsx[2048], wsy[2048];
 	int16_t px[2048], py[2048];
+	/* and the frame each was written in, with the frame of the latest write to either map: an
+	 * entry written with the latest ones is shown however far the scroll went since (a picture
+	 * the game drew once and scrolls round and round, as a looping background) */
+	uint32_t wf[2048], frame, lastWrite;
 	/* each line's scroll and BG map, as the game drew it (gbw_compose reads the margins' entries) */
 	uint8_t lineScx[GB_VIDEO_VERTICAL_PIXELS], lineScy[GB_VIDEO_VERTICAL_PIXELS];
 	bool lineMap1[GB_VIDEO_VERTICAL_PIXELS], lineDrawn[GB_VIDEO_VERTICAL_PIXELS];
@@ -3605,6 +3609,7 @@ static void gbw_draw(struct GBVideoRenderer* r, int startX, int endX, int y) {
 	}
 	gbw.drawRange(r, startX, endX, y);
 	if (!margins) return;
+	if (startX == 0 && y == 0) ++gbw.frame;
 	if (startX == 0) {
 		gbw.lineScx[y] = gbw.main->scx, gbw.lineScy[y] = gbw.main->scy;
 		gbw.lineMap1[y] = GBRegisterLCDCIsTileMap(gbw.main->lcdc);
@@ -3633,6 +3638,7 @@ static void gbw_vram(struct GBVideoRenderer* r, uint16_t a) {
 	int i = o - 0x1800; /* (0-1023 the first map, 1024-2047 the second) */
 	int col = i & 31, row = (i >> 5) & 31;
 	gbw.written[i] = true;
+	gbw.wf[i] = gbw.frame, gbw.lastWrite = gbw.frame;
 	gbw.wsx[i] = gbw.sx, gbw.wsy[i] = gbw.sy;
 	gbw.px[i] = (int16_t) gbw_win(col * 8 - gbw.main->scx, -GBW_M);
 	gbw.py[i] = (int16_t) gbw_win(row * 8 - gbw.main->scy, -56);
@@ -3656,6 +3662,7 @@ static bool gbw_fresh(int x, int y) {
 	int mapx = (gbw.lineScx[y] + x) & 255, mapy = (gbw.lineScy[y] + y) & 255;
 	int i = (gbw.lineMap1[y] ? 1024 : 0) + (mapy >> 3) * 32 + (mapx >> 3);
 	if (!gbw.written[i]) return false;
+	if (gbw.lastWrite - gbw.wf[i] <= 8) return true;
 	int ex = gbw.px[i] - (gbw.sx - gbw.wsx[i]), ey = gbw.py[i] - (gbw.sy - gbw.wsy[i]);
 	return ex >= -GBW_M - 7 && ex < GB_VIDEO_HORIZONTAL_PIXELS + GBW_M && ey >= -56 - 7 && ey < 200;
 }
