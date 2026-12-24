@@ -270,6 +270,13 @@ static const GbTitleHint gbTitleHints[] = {
 	{ "cwq0", 0, 0, 4, K_A },         /* Tomb Raider: language, Eidos */
 	{ "ck2i", 480, 0, 1, K_A },       /* Tomb Raider: Curse of the Sword: Eidos */
 	{ "cb87", 0, 0, 1, K_A },         /* Knights of the Zodiac: The Phoenix Returns */
+	{ "g3jy", 0, 0, 1, K_A },         /* Batman Forever: its demo */
+	{ "gv1y", 0, 0, 2, K_A },         /* Total Carnage: Malibu */
+	{ "co38", 0, 0, 4, K_A },         /* Turok 2: Seeds of Evil */
+	{ "cxrt", 300, 100, 0, K_START }, /* Uno: Hotgen */
+	{ "cgtj", 300, 100, 0, K_START }, /* Walt Disney World Quest: the legal screen */
+	{ "cqkt", 0, 0, 4, K_A },         /* Warriors of Might and Magic: 3DO, language */
+	{ "cxgo", 300, 100, 0, K_START }, /* Worms Armageddon: language */
 };
 
 static bool gb_title(const char* romPath, const char* gameCode, const char* outPng) {
