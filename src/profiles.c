@@ -18493,6 +18493,22 @@ static const MapProfile profiles[] = {
 		.mem = { { 0xDB95, 0xFF, 0x07, 1 } },
 		.room = { { 0xFFF6, 0xFF, 0, 1 }, { 0xDBA5, 0xFF, 0, 1 } },
 	},
+	/* GBA Duo: The Legend of Zelda: Oracle of Seasons (docs/games/zelda-oracle-of-seasons.md). The map
+	 * SELECT opens (wOpenedMenuType 0xCBCB: 0 playing, 2 the map), captured on the hidden copy whenever
+	 * the room (wActiveRoom 0xCC4C) or the group (wActiveGroup 0xCC49) changes. Tested on the Russian
+	 * fan translation (Rus 1.0). */
+	{
+		.codes = { "cqrv" },
+		.gbId = { 0xca86620b },
+		.title = "The Legend of Zelda: Oracle of Seasons",
+		.open = { { K_SELECT, 6 } },
+		.settleMax = 150, .openWithin = 60, .stableFrames = 10, .maxDiff = 120,
+		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
+		.bgColor = 0xFFFFFF, .tolerance = 24, .minForeground = 6000, /* (not while it fades in from white) */
+		.live = { { 0xCBCB, 0xFF, 0x00, 1 } },
+		.mem = { { 0xCBCB, 0xFF, 0x02, 1 } },
+		.room = { { 0xCC4C, 0xFF, 0, 1 }, { 0xCC49, 0xFF, 0, 1 } },
+	},
 	/* PRELIMINARY (pokemon-preliminary): see docs/pokemon-ideas.md. One entry per engine (the USA and Europe releases) */
 #define PK_PROFILE(ENGINE_LOGO, TITLE, ...) \
 	{ \
