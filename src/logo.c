@@ -241,10 +241,35 @@ void logo_fresh_forget(const char* path) {
  * with no keys for up to half a minute: the still frame with the most drawn on it (its colours
  * and the pixels off its commonest colour), a frame that stays the same for a sixth of a second.
  * A game's publisher screens are plainer than its title, so the title wins. */
-/* (games whose title screen never stands still, or whose intro is stiller than it: START pressed
- * once at `pressAt` skips the intro, and the picture is taken `grabAfter` frames later) */
-static const struct { const char* code; int pressAt, grabAfter; } gbTitleHints[] = {
-	{ "cqpk", 300, 100 }, /* Pokemon Crystal: Suicune runs across it */
+/* (games the search alone gets wrong. `pressAt`: `key` pressed once at that frame (an intro or a
+ * publisher's screen skipped), then with `grabAfter` the picture taken that many frames later
+ * (a title that never stands still), else the search starts there. `skips`: `key` pressed each
+ * time the screen has stood still for two seconds, that many times (a language menu, a legal
+ * screen), the search starting again after each) */
+typedef struct { const char* code; int pressAt, grabAfter, skips; uint32_t key; } GbTitleHint;
+static const GbTitleHint gbTitleHints[] = {
+	{ "cqpk", 300, 100, 0, K_START }, /* Pokemon Crystal: Suicune runs across it */
+	{ "c8qx", 300, 100, 0, K_START }, /* Pokemon Gold: Ho-Oh flies */
+	{ "cvhh", 300, 100, 0, K_START }, /* Mario Tennis */
+	{ "c74h", 600, 60, 0, K_START },  /* Earthworm Jim: Menace 2 the Galaxy: its demo */
+	{ "gywg", 0, 0, 4, K_A },         /* Turok: Battle of the Bionosaurs: publisher, developer, language */
+	{ "chl1", 0, 0, 2, K_A },         /* Alone in the Dark: The New Nightmare: language */
+	{ "c5ky", 0, 0, 1, K_A },         /* Antz: DreamWorks */
+	{ "cqns", 0, 0, 4, K_A },         /* Army Men: 3DO, news, language */
+	{ "clgx", 0, 0, 1, K_A },         /* Army Men: Air Combat: the legal screen */
+	{ "ci89", 0, 0, 3, K_A },         /* Army Men 2 */
+	{ "czac", 0, 0, 1, K_START },     /* Bomberman Max: Blue Champion: its story */
+	{ "cidb", 0, 0, 1, K_START },     /* Bomberman Max: Red Challenger */
+	{ "co83", 0, 0, 1, K_A },         /* Chicken Run: language */
+	{ "cgw6", 0, 0, 2, K_START },     /* Metal Gear Solid: its story */
+	{ "c9t8", 0, 0, 2, K_A },         /* Oddworld Adventures II: language */
+	{ "cygd", 0, 0, 1, K_A },         /* Revelations: The Demon Slayer: its story */
+	{ "c9tj", 0, 0, 1, K_A },         /* Shrek: Fairy Tale Freakdown: DreamWorks */
+	{ "c3pl", 0, 0, 4, K_START },     /* Tom Clancy's Rainbow Six: language, publishers */
+	{ "cidm", 0, 0, 2, K_A },         /* Tom and Jerry: Mousehunt: language */
+	{ "cwq0", 0, 0, 4, K_A },         /* Tomb Raider: language, Eidos */
+	{ "ck2i", 480, 0, 1, K_A },       /* Tomb Raider: Curse of the Sword: Eidos */
+	{ "cb87", 0, 0, 1, K_A },         /* Knights of the Zodiac: The Phoenix Returns */
 };
 
 static bool gb_title(const char* romPath, const char* gameCode, const char* outPng) {
@@ -264,16 +289,31 @@ static bool gb_title(const char* romPath, const char* gameCode, const char* outP
 	}
 	long bestScore = -1;
 	int have = 0;
+	GbTitleHint hint = { 0 };
 	for (size_t k = 0; k < sizeof(gbTitleHints) / sizeof(gbTitleHints[0]); ++k) {
-		if (strncmp(gbTitleHints[k].code, gameCode, 4)) continue;
-		for (int f = 0; f < gbTitleHints[k].pressAt && !stopped(); ++f) job_frame(&e, 0);
-		for (int f = 0; f < 4; ++f) job_frame(&e, K_START);
-		for (int f = 0; f < gbTitleHints[k].grabAfter && !stopped(); ++f) job_frame(&e, 0);
-		const uint32_t* fb = emu_fb(&e);
-		for (int y = 0; y < H; ++y) memcpy(best + y * W, fb + (Y0 + y) * GBA_W + X0, W * 4);
-		bestScore = W * H; /* (taken: no search) */
-		have = -1;
+		if (!strncmp(gbTitleHints[k].code, gameCode, 4)) hint = gbTitleHints[k];
 	}
+	{
+		/* GBADS_GBTITLE=pressAt,grabAfter,skips,key (A, B, START or SELECT): a hint to try */
+		const char* t = getenv("GBADS_GBTITLE");
+		char kn[16] = "";
+		if (t && sscanf(t, "%d,%d,%d,%15s", &hint.pressAt, &hint.grabAfter, &hint.skips, kn) >= 3) {
+			hint.code = gameCode;
+			hint.key = !strcmp(kn, "A") ? K_A : !strcmp(kn, "B") ? K_B : !strcmp(kn, "SELECT") ? K_SELECT : K_START;
+		}
+	}
+	if (hint.code && hint.pressAt) {
+		for (int f = 0; f < hint.pressAt && !stopped(); ++f) job_frame(&e, 0);
+		for (int f = 0; f < 4; ++f) job_frame(&e, hint.key);
+		if (hint.grabAfter) {
+			for (int f = 0; f < hint.grabAfter && !stopped(); ++f) job_frame(&e, 0);
+			const uint32_t* fb = emu_fb(&e);
+			for (int y = 0; y < H; ++y) memcpy(best + y * W, fb + (Y0 + y) * GBA_W + X0, W * 4);
+			bestScore = W * H; /* (taken: no search) */
+			have = -1;
+		}
+	}
+	int skips = hint.code ? hint.skips : 0, stillRun = 0;
 	for (int f = 0; f < FRAMES && have >= 0 && !stopped(); ++f) {
 		job_frame(&e, 0);
 		if (f % STEP) continue;
@@ -306,6 +346,14 @@ static bool gb_title(const char* romPath, const char* gameCode, const char* outP
 				for (int k = 0; k < nc; ++k) if (counts[k] > most) most = counts[k];
 				long score = (long) (W * H - most) + (long) nc * 300;
 				if (nc >= 3 && score > bestScore) bestScore = score, memcpy(best, cur, W * H * 4);
+				if (skips > 0 && ++stillRun >= 12) {
+					/* (a menu waiting: on past it, and the search starts again) */
+					for (int k = 0; k < 4; ++k) job_frame(&e, hint.key);
+					--skips, stillRun = 0, bestScore = -1, have = 0;
+					continue;
+				}
+			} else {
+				stillRun = 0;
 			}
 		}
 		memcpy(prev + (size_t) (have % HOLD) * W * H, cur, W * H * 4);
