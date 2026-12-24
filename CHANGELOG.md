@@ -1,5 +1,23 @@
 # Changelog
 
+## GBA Duo v1.0.0 (2026-12-24)
+
+The first release of GBA Duo, a fork of GBA DS v1.9.5 (below) for the Retroid Pocket Duo and other dual-screen Android devices.
+
+### New
+- GBA, GB and GBC tabs in the game list, each with its own folder (Settings > Folders > GB and GBC tabs), L2 / R2 or a tap to change tab. Names from the ROM files, or from a gamelist.xml for each system.
+- Every game has a second screen: a game with no profile (every Game Boy and Game Boy Color game, and GBA games GBA DS doesn't support) shows its own title screen there, found by itself (intros, publishers' screens and language menus passed; hints for 50 games).
+- The Legend of Zelda: Link's Awakening and Link's Awakening DX: the island map on the second screen, Link's screen marked. The Legend of Zelda: Oracle of Seasons: its map.
+- Display > Wide view (16:9, experimental), for GBA and Game Boy games.
+- Every monochrome Game Boy game in the Game Boy Color's colours for it (translations and other publishers' games too, never grey); the twelve start-up palettes of the Game Boy Color as Palette choices.
+- Russian.
+- Its own Android package (installs beside GBA DS), folder "GBA Duo", updates from this repository's releases.
+
+### Known issues
+- Wide view: some games show black bars at the edges; after loading a state the edges stay black until the game draws them again.
+- Oracle of Ages and Pokemon have no map on the second screen yet (their title screen).
+- Android only for now.
+
 ## v1.9.5 (2026-12-20)
 
 ### New games

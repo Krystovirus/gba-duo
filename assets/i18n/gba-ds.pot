@@ -351,12 +351,12 @@ msgstr ""
 
 #: src/update.c:594
 #, c-format
-msgid "Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). Uninstall GBA DS, then install the new version from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are kept."
+msgid "Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). Uninstall GBA DS, then install the new version from github.com/Krystovirus/gba-duo/releases. Your files in the GBA DS folder are kept."
 msgstr ""
 
 #: src/update.c:599
 #, c-format
-msgid "Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-ds/releases (your files in the GBA DS folder are kept)."
+msgid "Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are kept)."
 msgstr ""
 
 #: src/android.c:490
@@ -3859,7 +3859,7 @@ msgid "with another version of the game (other patches, or another ROM)"
 msgstr ""
 
 #: src/library.c:3807
-msgid "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks before downloading anything. Updates come from the releases on github.com/kyannon/gba-ds."
+msgid "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks before downloading anything. Updates come from the releases on github.com/Krystovirus/gba-duo."
 msgstr ""
 
 #: src/config.c:706

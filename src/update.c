@@ -28,7 +28,7 @@
 #define DEFAULT_URL "https://api.github.com/repos/Krystovirus/gba-duo/releases/latest" /* (GBA Duo's own releases) */
 #define CHECK_EVERY (24 * 60 * 60)
 #ifdef __ANDROID__
-#define ASSET_END "-android.apk" /* gba-ds-vX.Y.Z-android.apk */
+#define ASSET_END "-android.apk" /* gba-duo-vX.Y.Z-android.apk (gba-ds-v... too) */
 #else
 #define ASSET_END "-linux-aarch64.zip"
 #endif
@@ -299,7 +299,7 @@ static int check_thread(void* ud) {
 	if (assets && *assets == '[') {
 		const char* p = skip_ws(assets + 1);
 		while (*p == '{') {
-			if (json_string(json_find(p, "name"), name, sizeof(name)) && !strncmp(name, "gba-ds-v", 8) &&
+			if (json_string(json_find(p, "name"), name, sizeof(name)) && (!strncmp(name, "gba-ds-v", 8) || !strncmp(name, "gba-duo-v", 9)) && /* (GBA Duo's releases: gba-duo-vX.Y.Z-android.apk) */
 			    strstr(name, ASSET_END)) {
 				snprintf(assetName, sizeof(assetName), "%s", name);
 				json_string(json_find(p, "browser_download_url"), asset, sizeof(asset));
@@ -592,13 +592,13 @@ static void android_poll(void) {
 	if (st == -3) {
 		error_text(true,
 		         N_("Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). "
-		         "Uninstall GBA DS, then install the new version from github.com/kyannon/gba-ds/releases. Your files in "
+		         "Uninstall GBA DS, then install the new version from github.com/Krystovirus/gba-duo/releases. Your files in "
 		         "the GBA DS folder are kept."), U.info.version);
 	} else if (st == -5) {
 		error_text(true,
 		         N_("Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and "
 		         "Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from "
-		         "github.com/kyannon/gba-ds/releases (your files in the GBA DS folder are kept)."), U.info.version,
+		         "github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are kept)."), U.info.version,
 		         U.info.version);
 	} else if (st == -4) {
 		error_text(true, N_("There isn't enough storage free to install the update."));

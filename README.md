@@ -1,3 +1,9 @@
+# GBA Duo
+
+**GBA Duo** is a fork of GBA DS (below, by kyannon) for the Retroid Pocket Duo and other dual-screen Android devices: GBA, Game Boy and Game Boy Color on tabs of their own, a second screen for every game (its title screen, or its map in Link's Awakening (DX) and Oracle of Seasons), an experimental 16:9 wide view, the Game Boy Color's colours for monochrome games and a Russian interface. Releases: [github.com/Krystovirus/gba-duo/releases](https://github.com/Krystovirus/gba-duo/releases); what's new: [CHANGELOG.md](CHANGELOG.md).
+
+---
+
 # GBA DS
 
 [![Join the GBA DS Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/TCVHSkK9wp)

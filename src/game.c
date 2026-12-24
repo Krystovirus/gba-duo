@@ -4471,7 +4471,7 @@ static const char bugReadme[] =
 	"   restarting, play on for 10 seconds before making one.\n"
 	"2. Copy the zip from this folder to a computer or phone.\n"
 	"3. Open a new issue on GitHub:\n"
-	"   https://github.com/kyannon/gba-ds/issues/new\n"
+	"   https://github.com/Krystovirus/gba-duo/issues/new\n"
 	"   (you need a free GitHub account).\n"
 	"4. Give it a short title: the game and what's wrong, for example\n"
 	"   \"F-Zero: GP Legend: the course map flickers\".\n"

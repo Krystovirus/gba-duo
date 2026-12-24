@@ -15,6 +15,14 @@ on:
   push:
     branches: [android, dev, gba-duo]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "GBA Duo: publish a GitHub release of this commit (tag vVERSION, notes from release-notes/vVERSION.md)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -89,13 +97,30 @@ jobs:
         run: |
           echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
           # for the release notes: the APK's own checksum (the artifact digest is the zip's)
-          echo "::notice title=APK SHA-256::$(cd dist && sha256sum gba-ds-*-android.apk)"
+          echo "::notice title=APK SHA-256::$(cd dist && sha256sum gba-duo-*-android.apk)"
 
       - uses: actions/upload-artifact@v4
         with:
           name: gba-ds-v${{ steps.v.outputs.version }}-android
-          path: dist/gba-ds-*-android.apk
+          path: dist/gba-duo-*-android.apk
           if-no-files-found: error
+
+      # GBA Duo: the release, by hand (Run workflow, release ticked): only with the
+      # release key, so every release installs over the one before
+      - name: Release
+        if: ${{ inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+        run: |
+          v=$(cat VERSION)
+          [ "$HAS_KEY" = "true" ] || { echo "::error title=Release::no release key in the repository secrets: a debug-signed APK isn't released"; exit 1; }
+          notes="release-notes/v$v.md"
+          [ -f "$notes" ] || { echo "::error title=Release::$notes is missing"; exit 1; }
+          cd dist
+          sha256sum gba-duo-v$v-android.apk > gba-duo-v$v-android.apk.sha256
+          gh release create "v$v" gba-duo-v$v-android.apk gba-duo-v$v-android.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "GBA Duo v$v" --notes-file "../$notes"
 
       # The libretro core for RetroArch on Android (arm64-v8a), from the APK's
       # mGBA build, zipped as the release's gba_ds_libretro-vX.Y.Z-android-arm64.zip

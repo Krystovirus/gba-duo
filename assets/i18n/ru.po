@@ -408,31 +408,6 @@ msgstr "Android не смог установить обновление."
 msgid "Android couldn't install the update: %s."
 msgstr "Android не смог установить обновление: %s."
 
-#: src/update.c:594
-#, c-format
-msgid ""
-"Android won't install v%s over this copy of GBA DS: it was signed with "
-"another key (a test build?). Uninstall GBA DS, then install the new version "
-"from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are"
-" kept."
-msgstr ""
-"Android не установит v%s поверх этой копии GBA DS: она подписана другим "
-"ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с "
-"github.com/kyannon/gba-ds/releases. Ваши файлы в папке GBA DS сохранятся."
-
-#: src/update.c:599
-#, c-format
-msgid ""
-"Android won't install v%s over this copy of GBA DS: this copy is a test "
-"build made after it, and Android doesn't go back to an earlier build. Keep "
-"this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-"
-"ds/releases (your files in the GBA DS folder are kept)."
-msgstr ""
-"Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая "
-"сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или "
-"удалите GBA DS и установите v%s с github.com/kyannon/gba-ds/releases (ваши "
-"файлы в папке GBA DS сохранятся)."
-
 #: src/android.c:490
 msgid "Android's installer couldn't be reached"
 msgstr "Не удалось открыть установщик Android"
@@ -4251,16 +4226,6 @@ msgstr "с другим дампом игры (%s)"
 msgid "with another version of the game (other patches, or another ROM)"
 msgstr "с другой версией игры (другие патчи или другой ROM)"
 
-#: src/library.c:3807
-msgid ""
-"With automatic checks on, GBA DS looks for a new version once a day when the"
-" game list opens, and asks before downloading anything. Updates come from "
-"the releases on github.com/kyannon/gba-ds."
-msgstr ""
-"С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет "
-"новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из "
-"релизов на github.com/kyannon/gba-ds."
-
 #: src/config.c:706
 msgid ""
 "With both screens on one display: how much of it the second screen gets."
@@ -4436,6 +4401,75 @@ msgstr "Второй экран: титульный экран игры"
 #: src/library.c:2122 src/library.c:2125 src/library.c:2169 src/library.c:2172
 msgid "Title screen only"
 msgstr "Только титул"
+
+#: src/update.c:594
+#, c-format
+msgid ""
+"Android won't install v%s over this copy of GBA DS: it was signed with "
+"another key (a test build?). Uninstall GBA DS, then install the new version "
+"from github.com/Krystovirus/gba-duo/releases. Your files in the GBA DS "
+"folder are kept."
+msgstr ""
+"Android не установит v%s поверх этой копии GBA DS: она подписана другим "
+"ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с "
+"github.com/Krystovirus/gba-duo/releases. Ваши файлы в папке GBA DS "
+"сохранятся."
+
+#: src/update.c:599
+#, c-format
+msgid ""
+"Android won't install v%s over this copy of GBA DS: this copy is a test "
+"build made after it, and Android doesn't go back to an earlier build. Keep "
+"this one, or uninstall GBA DS and install v%s from "
+"github.com/Krystovirus/gba-duo/releases (your files in the GBA DS folder are"
+" kept)."
+msgstr ""
+"Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая "
+"сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или "
+"удалите GBA DS и установите v%s с github.com/Krystovirus/gba-duo/releases "
+"(ваши файлы в папке GBA DS сохранятся)."
+
+#: src/library.c:3807
+msgid ""
+"With automatic checks on, GBA DS looks for a new version once a day when the"
+" game list opens, and asks before downloading anything. Updates come from "
+"the releases on github.com/Krystovirus/gba-duo."
+msgstr ""
+"С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет "
+"новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из "
+"релизов на github.com/Krystovirus/gba-duo."
+
+#, c-format
+#~ msgid ""
+#~ "Android won't install v%s over this copy of GBA DS: it was signed with "
+#~ "another key (a test build?). Uninstall GBA DS, then install the new version "
+#~ "from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are"
+#~ " kept."
+#~ msgstr ""
+#~ "Android не установит v%s поверх этой копии GBA DS: она подписана другим "
+#~ "ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с "
+#~ "github.com/kyannon/gba-ds/releases. Ваши файлы в папке GBA DS сохранятся."
+
+#, c-format
+#~ msgid ""
+#~ "Android won't install v%s over this copy of GBA DS: this copy is a test "
+#~ "build made after it, and Android doesn't go back to an earlier build. Keep "
+#~ "this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-"
+#~ "ds/releases (your files in the GBA DS folder are kept)."
+#~ msgstr ""
+#~ "Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая "
+#~ "сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или "
+#~ "удалите GBA DS и установите v%s с github.com/kyannon/gba-ds/releases (ваши "
+#~ "файлы в папке GBA DS сохранятся)."
+
+#~ msgid ""
+#~ "With automatic checks on, GBA DS looks for a new version once a day when the"
+#~ " game list opens, and asks before downloading anything. Updates come from "
+#~ "the releases on github.com/kyannon/gba-ds."
+#~ msgstr ""
+#~ "С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет "
+#~ "новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из "
+#~ "релизов на github.com/kyannon/gba-ds."
 
 #~ msgid "Single screen only"
 #~ msgstr "Только один экран"

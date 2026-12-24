@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Android APK (arm64-v8a and armeabi-v7a): dist/gba-ds-vX.Y.Z-android.apk.
+# Builds the Android APK (arm64-v8a and armeabi-v7a): dist/gba-duo-vX.Y.Z-android.apk.
 # GBADS_ANDROID_ABIS="arm64-v8a" builds only those (quicker, for trying a change).
 #
 # Needs: the Android SDK (ANDROID_HOME or ANDROID_SDK_ROOT) with an NDK
@@ -82,7 +82,7 @@ rm -rf android/app/src/main/assets/overlays
 gradle -p android --no-daemon assembleRelease \
 	-PsdlDir="$DEPS/SDL2" -PmgbaSrc="$DEPS/mgba" -PmgbaBuildRoot="$DEPS/mgba" -Pabis="$(echo $ABIS | tr ' ' ',')"
 
-APK="dist/gba-ds-v$VERSION-android.apk"
-rm -f dist/gba-ds-*-android.apk
+APK="dist/gba-duo-v$VERSION-android.apk"
+rm -f dist/gba-ds-*-android.apk dist/gba-duo-*-android.apk
 cp android/app/build/outputs/apk/release/app-release.apk "$APK"
 echo "built $APK"

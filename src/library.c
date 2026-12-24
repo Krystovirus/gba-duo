@@ -1503,7 +1503,7 @@ static void draw_preview_compact(Config* cfg, int scr, int sel) {
 	int m = px * 6, headH = px * 21, lift = brand_lift(headH);
 	int ourW = draw_brand(scr, BRAND_LOGO, m, m - lift, headH);
 	int vpx = SDL_max(1, px / 2);
-	pix_line(scr, m + px * 2, m - lift + headH + px * 2, vpx, "github.com/kyannon/gba-ds", C_DIM, false);
+	pix_line(scr, m + px * 2, m - lift + headH + px * 2, vpx, "github.com/Krystovirus/gba-duo", C_DIM, false);
 	/* the path at the bottom under its rule, as on the preview */
 	path_size(cfg->romPath);
 	int pathH = path_block_h(scr), rowBottom = r.h - px * 4;
@@ -1576,7 +1576,7 @@ static void draw_preview(Config* cfg, int scr, int sel) {
 		 * (the quick bar's pixel font; without https://, so it stays clear
 		 * of a wide game logo on the right) */
 		int vpx = SDL_max(1, px / 2);
-		pix_line(scr, m + px * 2, m - lift + headH + px * 2, vpx, "github.com/kyannon/gba-ds", C_DIM, false);
+		pix_line(scr, m + px * 2, m - lift + headH + px * 2, vpx, "github.com/Krystovirus/gba-duo", C_DIM, false);
 	}
 
 	/* the selected game's path at the bottom (Settings > System, GEN-21), the hints above it */
@@ -3806,7 +3806,7 @@ static void draw_updates(int scr, int sel) {
 		}
 		draw_wrapped(scr, tx, y + px * 3, tw, px,
 		             "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks "
-		             "before downloading anything. Updates come from the releases on github.com/kyannon/gba-ds.",
+		             "before downloading anything. Updates come from the releases on github.com/Krystovirus/gba-duo.",
 		             C_DIM);
 	}
 	}
