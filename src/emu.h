@@ -101,6 +101,9 @@ typedef struct Emu {
 	 * frames don't run, so whatever the capture waits for gives up at
 	 * once; emu_cancelled says so, so it keeps nothing of that run */
 	volatile bool* cancel;
+	/* GBA Duo: when set, emu_frame hands the frame to it instead of running the core
+	 * (glink.c: two GBAs linked over the network run together) */
+	void (*frameHook)(struct Emu* e, uint32_t keys);
 } Emu;
 
 /* The picture is read and painted through these, never through fbRaw: a core may keep it some other way than as

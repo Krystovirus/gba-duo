@@ -4545,3 +4545,69 @@ msgstr "Без контроллера"
 
 msgid "The GBA's buttons drawn on the touch screen. Without a controller: only while no controller is connected."
 msgstr "Кнопки GBA на сенсорном экране. «Без контроллера»: только пока контроллер не подключён."
+
+msgid "%s asks to link (%s): pick it with ‹ › to accept"
+msgstr "%s хочет связаться (%s): выбери его ‹ ›, чтобы принять"
+
+msgid "%s isn't in a GBA game"
+msgstr "%s сейчас не в GBA-игре"
+
+msgid "%s left the link"
+msgstr "%s отключился от связи"
+
+msgid "%s said no, or left"
+msgstr "%s отказался или вышел"
+
+msgid "Asked %s: on it, pick this device in GBA link to accept"
+msgstr "Запрос отправлен на %s: там выбери это устройство в «Связь с GBA», чтобы принять"
+
+msgid "Both devices need the same GBA Duo: this one has %s, the other %.24s"
+msgstr "На обоих устройствах нужна одна версия GBA Duo: здесь %s, там %.24s"
+
+msgid "Couldn't reach it"
+msgstr "Не удалось связаться"
+
+msgid "Couldn't read this game to send it"
+msgstr "Не удалось прочитать игру, чтобы отправить её"
+
+msgid "Found %d GBA Duo on this network: ‹ › to pick one"
+msgstr "В этой сети найдено GBA Duo: %d. ‹ › — выбрать"
+
+msgid "Found %s (%s): ‹ › to ask it"
+msgstr "Найдено %s (%s): ‹ › — отправить запрос"
+
+msgid "GBA link"
+msgstr "Связь с GBA"
+
+msgid "Linked to %s: this GBA is player %d. Rewind, states and cheats wait until the cable is out"
+msgstr "Связь с %s: этот GBA — игрок %d. Перемотка, сохранения состояний и читы недоступны, пока кабель подключён"
+
+msgid "Linked to another GBA Duo: turn that off first"
+msgstr "Идёт связь с другим GBA Duo: сначала отключи её"
+
+msgid "Linked to Dolphin: turn that off first"
+msgstr "Идёт связь с Dolphin: сначала отключи её"
+
+msgid "Linking with %s: the games are going over..."
+msgstr "Связь с %s: передаются игры..."
+
+msgid "No other GBA Duo found on this network yet"
+msgstr "В этой сети пока не найдено других GBA Duo"
+
+msgid "Not while linked to another GBA Duo"
+msgstr "Недоступно во время связи с другим GBA Duo"
+
+msgid "Searching the network: start a GBA game in GBA Duo on the other device too"
+msgstr "Поиск в сети: на другом устройстве тоже запусти GBA-игру в GBA Duo"
+
+msgid "The other device has another version of GBA Duo"
+msgstr "На другом устройстве другая версия GBA Duo"
+
+msgid "The other player's game didn't start on this device"
+msgstr "Игра второго игрока не запустилась на этом устройстве"
+
+msgid "The two devices' games stopped matching: the cable came out"
+msgstr "Игры на двух устройствах перестали совпадать: кабель отключён"
+
+msgid "Waiting for %s..."
+msgstr "Ждём %s..."

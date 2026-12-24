@@ -44,7 +44,12 @@
 static void quiet_log(struct mLogger* l, int cat, enum mLogLevel level, const char* fmt, va_list args) {
 	(void) l;
 	(void) cat;
-	if (level & (mLOG_FATAL | mLOG_ERROR)) {
+	static int sio = -2; /* (GBADS_MGBA_SIO_LOG=1: the link cable's warnings too; =2 everything it says) */
+	if (sio == -2) {
+		const char* v = getenv("GBADS_MGBA_SIO_LOG");
+		sio = v ? atoi(v) : 0;
+	}
+	if ((level & (mLOG_FATAL | mLOG_ERROR)) || (sio && !strcmp(mLogCategoryId(cat), "gba.sio") && (sio > 1 || (level & (mLOG_WARN | mLOG_GAME_ERROR))))) {
 		vfprintf(stderr, fmt, args);
 		fputc('\n', stderr);
 	}
@@ -980,8 +985,12 @@ static void gb_border_hide_default(Emu* e) {
 void emu_frame(Emu* e, uint32_t keys) {
 	if (emu_cancelled(e)) return;
 	++e->frames;
-	e->core->setKeys(e->core, keys);
-	e->core->runFrame(e->core);
+	if (e->frameHook) {
+		e->frameHook(e, keys);
+	} else {
+		e->core->setKeys(e->core, keys);
+		e->core->runFrame(e->core);
+	}
 	if (e->rumble) {
 		EmuRumble* r = (EmuRumble*) e->rumble;
 		if (r->gbpAge < GBP_RUMBLE_FRAMES) ++r->gbpAge;

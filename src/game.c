@@ -33,6 +33,7 @@ extern void web_sleep(unsigned ms) __attribute__((import_module("env"), import_n
 #include "toggle.h"
 #include "second.h"
 #include "dlink.h" /* (GBA Duo: the link to Dolphin over the network) */
+#include "glink.h" /* (GBA Duo: the link cable to another GBA Duo over the network) */
 #include "hud.h"
 #include "patch.h"
 #include "cheats.h"
@@ -239,7 +240,7 @@ static void run_frame_body(uint32_t keys) {
 	bugKeys[bugAt] = keys & 0x3FF;
 	bugPoke[bugAt] = 0;
 	uint32_t want = keys & (KX_PAN_L | KX_PAN_R);
-	if (want && !ra_hardcore() && ctlProf && ctlProf->controls.snes.pan) { /* (hardcore: nothing written into the game) */
+	if (want && !ra_hardcore() && !glink_active() && ctlProf && ctlProf->controls.snes.pan) { /* (GBA Duo: linked, nothing written that the other device's copy wouldn't have) */ /* (hardcore: nothing written into the game) */
 		const typeof(ctlProf->controls.snes)* sn = &ctlProf->controls.snes;
 		if (memprobes_match(sn->when, 3, &emu)) {
 			emu_write8(&emu, sn->pan, want & KX_PAN_L ? 2 : 1);
@@ -1025,11 +1026,15 @@ static void open_cheats(void) {
 /* The cheats the game runs with: the ones that are on, but none in hardcore
  * (switching hardcore off brings them back). */
 static void cheats_sync(void) {
-	if (ra_hardcore()) emu_cheats_clear(&emu);
+	if (ra_hardcore() || glink_active()) emu_cheats_clear(&emu); /* (GBA Duo: linked, the other device's copy of this game has none) */
 	else cheats_apply(&cheats, &emu);
 }
 
 static void restart_game(void) {
+	if (glink_active()) { /* (GBA Duo: the other device's copy of this game would go on without it) */
+		ui_osd("%s", tr("Not while linked to another GBA Duo"));
+		return;
+	}
 	fprintf(stderr, "game restarted\n");
 	emu_gbp = cfg->gbp; /* (issue #85: a change to Game Boy Player counts from here) */
 	emu_reset(&emu);
@@ -3776,6 +3781,10 @@ static int dolphin_row_choices(DlinkHost* h, int max, int* cur) {
 }
 
 static void dolphin_row_step(int dir) {
+	if (glink_active()) {
+		snprintf(menuNote, sizeof(menuNote), "%s", tr("Linked to another GBA Duo: turn that off first"));
+		return;
+	}
 	DlinkHost h[DLINK_MAX_HOSTS + 1];
 	int cur, n = dolphin_row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
 	if (!n) {
@@ -3800,6 +3809,63 @@ static const char* dolphin_row_text(char* val, size_t len) {
 	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to link"), h[0].name, h[0].ip);
 	else if (n) snprintf(note, sizeof(note), tr("Found %d Dolphin Duo on this network: ‹ › to pick one"), n);
 	else snprintf(note, sizeof(note), "%s", tr("Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"));
+	return note;
+}
+
+/* GBA Duo: the GBA link row (docs/GBA-LINK.md): Off, then each GBA Duo found on the network;
+ * stepping to one asks it (or accepts it, if it asked). */
+static int gbalink_row_choices(GlinkPeer* p, int max, int* cur) {
+	int n = glink_peers(p, max);
+	*cur = 0;
+	GlinkState st = glink_state();
+	if (st == GL_LINKED || st == GL_STARTING || st == GL_ASKING) {
+		int i = 0;
+		while (i < n && strcmp(p[i].ip, glink_peer_ip())) ++i;
+		if (i == n && n < max) { /* (linked to one whose announcements have stopped: keep it on the list) */
+			memset(&p[n], 0, sizeof(p[n]));
+			snprintf(p[n].ip, sizeof(p[n].ip), "%s", glink_peer_ip());
+			snprintf(p[n].name, sizeof(p[n].name), "%s", glink_peer());
+			++n;
+		}
+		*cur = i + 1;
+	}
+	return n;
+}
+
+static void gbalink_row_step(int dir) {
+	if (dlink_active()) {
+		snprintf(menuNote, sizeof(menuNote), "%s", tr("Linked to Dolphin: turn that off first"));
+		return;
+	}
+	GlinkPeer p[GLINK_MAX_PEERS + 1];
+	int cur, n = gbalink_row_choices(p, GLINK_MAX_PEERS + 1, &cur);
+	if (!n) {
+		snprintf(menuNote, sizeof(menuNote), "%s", tr("No other GBA Duo found on this network yet"));
+		return;
+	}
+	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
+	if (!next) glink_off();
+	else glink_pick(p[next - 1].ip, p[next - 1].name);
+}
+
+static const char* gbalink_row_text(char* val, size_t len) {
+	static char note[200];
+	GlinkPeer p[GLINK_MAX_PEERS + 1];
+	int cur, n = gbalink_row_choices(p, GLINK_MAX_PEERS + 1, &cur);
+	GlinkState st = glink_state();
+	int asking = -1;
+	for (int i = 0; i < n; ++i)
+		if (p[i].asks) asking = i;
+	if (cur) snprintf(val, len, "%s", p[cur - 1].name);
+	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
+	if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_player());
+	else if (st == GL_STARTING) snprintf(note, sizeof(note), tr("Linking with %s: the games are going over..."), glink_peer());
+	else if (st == GL_ASKING) snprintf(note, sizeof(note), tr("Asked %s: on it, pick this device in GBA link to accept"), glink_peer());
+	else if (asking >= 0) snprintf(note, sizeof(note), tr("%s asks to link (%s): pick it with ‹ › to accept"), p[asking].name, p[asking].game);
+	else if (st == GL_FAILED && glink_error()[0]) snprintf(note, sizeof(note), "%s", glink_error());
+	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to ask it"), p[0].name, p[0].game);
+	else if (n) snprintf(note, sizeof(note), tr("Found %d GBA Duo on this network: ‹ › to pick one"), n);
+	else snprintf(note, sizeof(note), "%s", tr("Searching the network: start a GBA game in GBA Duo on the other device too"));
 	return note;
 }
 
@@ -3853,6 +3919,20 @@ static void draw_rows_page(int scr, const MenuGeom* mg) {
 			ui_font_text(scr, TF_BOLD, ax, cy, cap, "›", sel ? C_TEXT : C_DIS, 1);
 			int vw = ui_font_width(TF_BOLD, lc, val);
 			ui_font_text(scr, TF_BOLD, ax - cap, cy, lc, val, dlink_state() == DL_LINKED ? C_GOLD : C_DIS, 1);
+			int bx = ax - cap * 2 - vw;
+			ui_font_text(scr, TF_BOLD, bx, cy, cap, "‹", sel ? C_TEXT : C_DIS, 1);
+			rowBack[i] = (SDL_Rect) { bx - cap * 2, r.y, cap * 3, r.h };
+			if (sel) note = dn;
+			continue;
+		}
+		if (!strcmp(key, "@gbalink")) {
+			char val[64];
+			const char* dn = gbalink_row_text(val, sizeof(val));
+			ui_font_text(scr, TF_BOLD, r.x + mg->pad, cy, lc, tr("GBA link"), C_TEXT, -1);
+			int ax = r.x + r.w - mg->pad;
+			ui_font_text(scr, TF_BOLD, ax, cy, cap, "›", sel ? C_TEXT : C_DIS, 1);
+			int vw = ui_font_width(TF_BOLD, lc, val);
+			ui_font_text(scr, TF_BOLD, ax - cap, cy, lc, val, glink_state() == GL_LINKED ? C_GOLD : C_DIS, 1);
 			int bx = ax - cap * 2 - vw;
 			ui_font_text(scr, TF_BOLD, bx, cy, cap, "‹", sel ? C_TEXT : C_DIS, 1);
 			rowBack[i] = (SDL_Rect) { bx - cap * 2, r.y, cap * 3, r.h };
@@ -4586,6 +4666,13 @@ static bool state_load(const char* path) {
 		stateLoadKind = STATE_FILE_NONE;
 		stateLoadBios = BIOS_REFUSAL_NONE;
 		ui_osd("Not in hardcore mode (Achievements)"); /* (the pause menu's words) */
+		return false;
+	}
+	if (glink_active()) { /* (GBA Duo: the other device's copy of this game would go on from where it was) */
+		fprintf(stderr, "load state: %s: refused while linked\n", path);
+		stateLoadKind = STATE_FILE_NONE;
+		stateLoadBios = BIOS_REFUSAL_NONE;
+		ui_osd("%s", tr("Not while linked to another GBA Duo"));
 		return false;
 	}
 	bool fromGbads = false;
@@ -6416,6 +6503,10 @@ static void row_change(const char* key, int dir, bool all) {
 		dolphin_row_step(dir);
 		return;
 	}
+	if (!strcmp(key, "@gbalink")) {
+		gbalink_row_step(dir);
+		return;
+	}
 	if (!strcmp(key, "@assign")) {
 		asg_open();
 		return;
@@ -7353,6 +7444,17 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 #ifdef DLINK
 	if (!emu_is_gb(&emu)) ROW(PG_CONTROLS, "@dolphin"), dlink_start(); /* (GBA Duo: the Dolphin link first, where it's seen; docs/DOLPHIN-LINK.md) */
 #endif
+#ifdef GLINK
+	if (!emu_is_gb(&emu)) { /* (GBA Duo: the cable to another GBA Duo; docs/GBA-LINK.md) */
+		ROW(PG_CONTROLS, "@gbalink");
+		char title[64];
+		const char* b = strrchr(rom, '/');
+		snprintf(title, sizeof(title), "%s", b ? b + 1 : rom);
+		char* dot = strrchr(title, '.');
+		if (dot) *dot = 0;
+		glink_start(&emu, rom, cfg->stateDir, title);
+	}
+#endif
 	ROW(PG_CONTROLS, "@assign");        /* (GBA Duo: Assign buttons) */
 	ROW(PG_CONTROLS, "touch_controls"); /* (GBA Duo: On-screen buttons) */
 	ROW(PG_CONTROLS, "left_stick_dpad");
@@ -7961,8 +8063,8 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		 * through, so text can still be skipped (RetroArch's habit; issue
 		 * #44). No hotkeys meanwhile, and letting go of the hotkey doesn't
 		 * open the menu. */
-		const bool canRewind = cfg->rewind && !ra_hardcore() && !dlink_active(); /* (GBA Duo: linked to Dolphin, the GameCube can't go back with it) */
-		const bool canFF = cfg->fastForward && !ra_hardcore(); /* (hardcore: no fast forward either; RetroAchievements counts it with the speed-ups they don't allow) */
+		const bool canRewind = cfg->rewind && !ra_hardcore() && !dlink_active() && !glink_active(); /* (GBA Duo: linked to Dolphin, the GameCube can't go back with it) */
+		const bool canFF = cfg->fastForward && !ra_hardcore() && !glink_active(); /* (GBA Duo: linked, the other device sets the pace) */ /* (hardcore: no fast forward either; RetroAchievements counts it with the speed-ups they don't allow) */
 		if (!canFF) ffOn = false;
 		bool rewindHeld = canRewind && hkHold[HOLD_REWIND] >= 0 && btnNow[hkHold[HOLD_REWIND]] && !(mod && hk_is_action(hkHold[HOLD_REWIND]));
 		bool ffHeld = canFF && hkHold[HOLD_FF] >= 0 && btnNow[hkHold[HOLD_FF]] && !(mod && hk_is_action(hkHold[HOLD_FF]));
@@ -8203,6 +8305,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		if (menuOpen) {
 			ra_idle();
 			dlink_service(&emu); /* (GBA Duo: picked in the menu, plugged in at once; the frame buffer's worker is idle here) */
+			glink_service(&emu);
 			ui_clear();
 			draw_game();
 			draw_menu();
@@ -8389,6 +8492,19 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 
 		/* ---- GBA Duo: the cable to Dolphin plugged in or out, between frames */
 		dlink_service(&emu);
+		/* ---- GBA Duo: the cable to another GBA Duo (cheats off while it's in, back after) */
+		{
+			static bool wasLinked;
+			glink_service(&emu);
+			bool linked = glink_active();
+			if (linked != wasLinked) cheats_sync();
+			wasLinked = linked;
+			static double lastNote;
+			if (glink_waiting() && SDL_GetTicks() / 1000.0 - lastNote > 2.0) {
+				lastNote = SDL_GetTicks() / 1000.0;
+				ui_osd(tr("Waiting for %s..."), glink_peer());
+			}
+		}
 
 		/* ---- the second screen: map refresh, screen copy, tall view, HUD, fights (second.c) */
 		second_step(nScreens);
@@ -8639,6 +8755,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	tX = trace_since("game exit: audio closed", tX);
 	ww_free();
 	dlink_stop(&emu); /* (GBA Duo: before the core goes) */
+	glink_stop(&emu);
 	second_close(); /* (second.c: the capture, the copies, the pictures; before emu_close) */
 	hud_logo_surface_drop();
 	hud_layers_close();
