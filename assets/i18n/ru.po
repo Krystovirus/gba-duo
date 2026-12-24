@@ -4512,3 +4512,9 @@ msgstr "Не удалось подключиться к %s"
 
 msgid "Dolphin closed the link (the GameCube game stopped, or its port changed)"
 msgstr "Dolphin разорвал связь (игра GameCube остановлена или порт изменён)"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "The game drawn 16:9: what lies past the screen's edges is drawn too. Auto: only in games where that works. 16:9: in every game but those that show leftovers at the edges."
+msgstr "Игра в 16:9: дорисовывается и то, что за краями экрана. Авто: только в играх, где это работает. 16:9: во всех играх, кроме тех, где по краям мусор."

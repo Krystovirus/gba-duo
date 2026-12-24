@@ -4442,8 +4442,99 @@ static int wideForceNum, wideForceDen;
 static void game_tex_remake(void);
 /* GBA Duo: Display > Wide view, as set now: a Game Boy game's own wide view, or a GBA game 16:9
  * as the widescreen patches draw it (one of those, when on, comes first) */
+/* GBA Duo: Wide view's list (docs/WIDE-VIEW.md, from a run of every game in the owner's
+ * library, Dec 24, 2026): 1, the margins drawn as the game's own picture, on in "auto";
+ * 0, leftovers at the edges, off in "auto" and in "on" for all games (on only where the game
+ * has "on" of its own). A game by its code, or by its ROM's CRC32 where it has none. Games
+ * not listed are off in "auto": their margins come out black or plain. */
+static const struct { const char code[5]; uint32_t crc; bool good; } wideList[] = {
+	{ "gj8d", 0, 1 }, /* Batman: Return of the Joker (GB) */
+	{ "golx", 0, 0 }, /* Batman: The Animated Series (GB) */
+	{ "g3jy", 0, 0 }, /* Batman Forever (GB) */
+	{ "gi9a", 0, 1 }, /* Donkey Kong Land (GB) */
+	{ "gmap", 0, 0 }, /* Donkey Kong Land 2 (GB) */
+	{ "g15e", 0, 0 }, /* Into the Blue (GB) */
+	{ "gxhv", 0, 0 }, /* Mortal Kombat 3 (GB) */
+	{ "gizl", 0, 0 }, /* Pac-Man (GB) */
+	{ "gohr", 0, 1 }, /* Bart & the Beanstalk (GB) */
+	{ "gbfx", 0, 1 }, /* Spider-Man / X-Men (GB) */
+	{ "g1tp", 0, 1 }, /* Spider-Man 2 (GB) */
+	{ "gyiy", 0, 1 }, /* Spider-Man 3 (GB) */
+	{ "g3xp", 0, 1 }, /* Tom and Jerry: Frantic Antics! (GB) */
+	{ "gywg", 0, 1 }, /* Turok: Battle of the Bionosaurs (GB) */
+	{ "BATE", 0, 0 }, /* Batman: Rise of Sin Tzu (GBA) */
+	{ "BDQE", 0, 1 }, /* Donkey Kong Country 3 (GBA) */
+	{ "BGTP", 0, 1 }, /* Grand Theft Auto Advance (рус.) (GBA) */
+	{ "BL8E", 0, 1 }, /* Lara Croft Tomb Raider: Legend (GBA) */
+	{ "", 0xe6fadd1a, 1 }, /* Lindsi Luna Blast (GBA) */
+	{ "BSME", 0, 1 }, /* Metal Slug Advance (GBA) */
+	{ "AXDE", 0, 1 }, /* Mortal Kombat: Deadly Alliance (GBA) */
+	{ "AW4E", 0, 1 }, /* Mortal Kombat: Tournament Edition (GBA) */
+	{ "", 0xe5a7de43, 1 }, /* Motocross Challenge (GBA) */
+	{ "BN7E", 0, 1 }, /* Need for Speed Carbon: Own the City (GBA) */
+	{ "BQ3E", 0, 1 }, /* Rayman Raving Rabbids (GBA) */
+	{ "BSEE", 0, 0 }, /* Shrek 2 (GBA) */
+	{ "SSSA", 0, 1 }, /* Super Star Shooter Advance (GBA) */
+	{ "caag", 0, 0 }, /* Aladdin (GBC) */
+	{ "c8wt", 0, 0 }, /* Alice in Wonderland (GBC) */
+	{ "chl1", 0, 0 }, /* Alone in the Dark: The New Nightmare (GBC) */
+	{ "cqns", 0, 1 }, /* Army Men (GBC) */
+	{ "clgx", 0, 0 }, /* Army Men: Air Combat (GBC) */
+	{ "ci89", 0, 1 }, /* Army Men 2 (GBC) */
+	{ "cqpz", 0, 1 }, /* A Bug's Life (GBC) */
+	{ "co83", 0, 1 }, /* Chicken Run (GBC) */
+	{ "cb9u", 0, 0 }, /* Dracula: Crazy Vampire (GBC) */
+	{ "c74h", 0, 0 }, /* Earthworm Jim: Menace 2 the Galaxy (GBC) */
+	{ "c9s9", 0, 1 }, /* G-Zero World GP (GBC) */
+	{ "c1px", 0, 0 }, /* Grand Theft Auto (GBC) */
+	{ "cgdy", 0, 0 }, /* Grand Theft Auto 2 (GBC) */
+	{ "ca9i", 0, 1 }, /* Hugo: Black Diamond Fever (GBC) */
+	{ "cexe", 0, 1 }, /* Hugo 2½ (GBC) */
+	{ "cb87", 0, 0 }, /* Knights of the Zodiac: The Phoenix Returns (GBC) */
+	{ "cm4i", 0, 1 }, /* The Lion King: Simba's Mighty Adventure (GBC) */
+	{ "c8qx", 0, 0 }, /* Pokémon Gold (GBC) */
+	{ "c3sh", 0, 0 }, /* Rayman (GBC) */
+	{ "cbjv", 0, 0 }, /* Rayman 2: The Great Escape (GBC) */
+	{ "c9tj", 0, 0 }, /* Shrek: Fairy Tale Freakdown (GBC) */
+	{ "c052", 0, 0 }, /* Super Jacked Up Tomato Face Johnson (GBC) */
+	{ "cv05", 0, 1 }, /* Tom & Jerry (GBC) */
+	{ "cy7q", 0, 0 }, /* Top Gun: Fire Storm (GBC) */
+	{ "c609", 0, 1 }, /* Toy Story 2 (GBC) */
+	{ "cq99", 0, 1 }, /* Toy Story Racer (GBC) */
+	{ "co38", 0, 1 }, /* Turok 2: Seeds of Evil (GBC) */
+	{ "cxf0", 0, 1 }, /* WWF Attitude (GBC) */
+	{ "cgtj", 0, 1 }, /* Walt Disney World Quest: Magical Racing Tour (GBC) */
+	{ "c0e3", 0, 1 }, /* Wario Land II (GBC) */
+	{ "cxgo", 0, 0 }, /* Worms Armageddon (GBC) */
+	{ "ch89", 0, 1 }, /* X-Men: Mutant Academy (GBC) */
+	{ "cr1d", 0, 1 }, /* X-Men: Mutant Wars (GBC) */
+	{ "cn38", 0, 1 }, /* Xena: Warrior Princess (GBC) */
+};
+
+static int wide_listed(void) {
+	for (size_t i = 0; i < sizeof(wideList) / sizeof(*wideList); ++i) {
+		const typeof(*wideList)* w = &wideList[i];
+		if (w->code[0] ? !strncmp(emu.gameCode, w->code, 4) : w->crc == emu.romCrc) return w->good ? 1 : 0;
+	}
+	return -1;
+}
+
+/* whether Wide view is on for this game: off | auto | on (WV-1..3) */
+static bool wide_wanted(void) {
+	const char* v = cfg->wideView;
+	if (!strcmp(v, "off")) return false;
+	int listed = wide_listed();
+	if (!strcmp(v, "auto")) return listed == 1;
+	if (listed == 0 && !game_has(config_setting("wide_view"))) {
+		static bool told;
+		if (!told) told = true, fprintf(stderr, "wide view: off for this game, which leaves leftovers at the edges (on for all games only; set it on for this game to have it)\n");
+		return false;
+	}
+	return true;
+}
+
 static void wide_view_apply(void) {
-	bool on = !strcmp(cfg->wideView, "on");
+	bool on = wide_wanted();
 	if (emu_is_gb(&emu)) {
 		if (!emu_gb_wide_set(&emu, on)) fprintf(stderr, "gb wide: can't here (a Super Game Boy border?)\n");
 		return;
@@ -6946,7 +7037,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		if (num > 0 && emu_wide_ratio(num, den, &w)) emu_wide_on(&emu, &w);
 		else if ((emu.patch == PATCH_APPLIED || emu.patch == PATCH_PARTIAL) && emu_wide_find(&emu, &w) && !emu_wide_on(&emu, &w))
 			fprintf(stderr, "widescreen: marker found (%d x %d), not used\n", w.w, w.h);
-		else if (!strcmp(cfg->wideView, "on")) wide_view_apply(); /* (GBA Duo: Display > Wide view) */
+		else if (wide_wanted()) wide_view_apply(); /* (GBA Duo: Display > Wide view, WV-1..3) */
 	}
 	fprintf(stderr, "game %s (%s), save %s\n", gp.base, emu.gameCode, gp.sav);
 	{

@@ -3,6 +3,7 @@
 ## GBA Duo v1.0.2 (not yet released)
 
 ### New
+- Wide view has Auto, the new default: 16:9 only in the games where its edges come out right (37 of the 122 tried), off in the rest. 16:9 for all games now leaves out the 24 that show leftovers at the edges, unless set for that game.
 - Dolphin link (pause menu, Controls): a GBA game plugged into a GameCube game in Dolphin Duo on another device on the same Wi-Fi, as with a link cable. Dolphin Duo is found by itself: no address to type. Rewind is off while linked.
 
 ## GBA Duo v1.0.1 (2026-12-24)

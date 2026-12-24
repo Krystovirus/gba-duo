@@ -117,7 +117,7 @@ void config_defaults(Config* c) {
 	strcpy(c->gbPalette, "own");
 	strcpy(c->gbCorrection, "same");
 	strcpy(c->gbGhosting, "same");
-	strcpy(c->wideView, "off");
+	strcpy(c->wideView, "auto"); /* (GBA Duo: WV-1) */
 	strcpy(c->gbShader, "same");
 	strcpy(c->gbDual, "colour");
 	strcpy(c->gbBorder, "none");
@@ -635,7 +635,7 @@ static const SettingChoice chGbPalette[] = {
 static const SettingChoice chGbBorder[] = { { "none", "None", 0 }, { "sgb", "Super Game Boy", 0 } };
 static const SettingChoice chGbDual[] = { { "colour", "In colour", 0 }, { "mono", "In monochrome", 0 } };
 static const SettingChoice chGbCorrection[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "gbc", "Game Boy Color", 0 }, { "gba", "Game Boy Advance", 0 } };
-static const SettingChoice chWide[] = { { "off", "Off", 0 }, { "on", "16:9 (experimental)", 0 } };
+static const SettingChoice chWide[] = { { "off", "Off", 0 }, { "auto", "Auto", 0 }, { "on", "16:9 (experimental)", 0 } };
 static const SettingChoice chGbGhosting[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "light", "Light", 0 }, { "smart", "Smart", 0 }, { "strong", "Strong", 0 } };
 static const SettingChoice chGbShader[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "grid", "LCD Grid", 0 }, { "scanlines", "Scanlines", 0 }, { "soft", "Soft Cells", 0 }, { "dots", "Dot matrix", 0 } };
 static const SettingChoice chShader[] = {
@@ -681,7 +681,7 @@ static const Setting settingsTable[] = {
 	{ "custom_logos", "Custom logos", SF_INT, OFFB(customLogos), ARR(chLogos), 0, 0, 0, NULL, "Your own and scraped logos on the second screen." },
 	{ "quick_bar_hint", "Quick bar hint", SF_BOOL, OFFB(barHint), ARR(chOnOff), 0, 0, 0, NULL, "\"Swipe up for quick menu\" at a game's start." },
 
-	{ "wide_view", "Wide view", SF_STR, OFFB(wideView), ARR(chWide), 0, 0, 0, NULL, "The game drawn 16:9: what lies past the screen's edges is drawn too. Experimental: some games show leftovers or black bars at the edges." },
+	{ "wide_view", "Wide view", SF_STR, OFFB(wideView), ARR(chWide), 0, 0, 0, NULL, "The game drawn 16:9: what lies past the screen's edges is drawn too. Auto: only in games where that works. 16:9: in every game but those that show leftovers at the edges." },
 	{ "scale", "Game screen scale", SF_STR, OFFB(scale), ARR(chScale), 0, 0, 0, NULL, "How the game's picture fills its screen." },
 	{ "map_scale", "Second screen scale", SF_STR, OFFB(mapScale), ARR(chScale), 0, 0, 0, NULL, "How the map or logo fills its screen." },
 	{ "gb_size", "Game Boy size", SF_STR, OFFB(gbSize), ARR(chGbSize), 0, 0, 0, NULL, "Game Boy games: in a GBA's frame, or the Game Boy's own screen." },
