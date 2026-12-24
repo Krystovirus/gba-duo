@@ -246,7 +246,7 @@ void logo_fresh_forget(const char* path) {
  * (a title that never stands still), else the search starts there. `skips`: `key` pressed each
  * time the screen has stood still for two seconds, that many times (a language menu, a legal
  * screen), the search starting again after each) */
-typedef struct { const char* code; int pressAt, grabAfter, skips; uint32_t key; } GbTitleHint;
+typedef struct { const char* code; int pressAt, grabAfter, skips; uint32_t key; int reps, every; uint32_t key2; uint32_t crc; /* (key2: the key of the presses after the first, when set; crc: this ROM only, for homebrew with no code of its own) */ /* (`key` at pressAt `reps` times, `every` frames apart: a screen that never stands still, such as waving flags) */ } GbTitleHint;
 static const GbTitleHint gbTitleHints[] = {
 	{ "cqpk", 300, 100, 0, K_START }, /* Pokemon Crystal: Suicune runs across it */
 	{ "c8qx", 300, 100, 0, K_START }, /* Pokemon Gold: Ho-Oh flies */
@@ -256,7 +256,7 @@ static const GbTitleHint gbTitleHints[] = {
 	{ "chl1", 0, 0, 2, K_A },         /* Alone in the Dark: The New Nightmare: language */
 	{ "c5ky", 0, 0, 1, K_A },         /* Antz: DreamWorks */
 	{ "cqns", 0, 0, 4, K_A },         /* Army Men: 3DO, news, language */
-	{ "clgx", 0, 0, 1, K_A },         /* Army Men: Air Combat: the legal screen */
+	{ "clgx", 450, 90, 0, K_A, 3, 450 }, /* Army Men: Air Combat: the legal screen, publishers, language */
 	{ "ci89", 0, 0, 3, K_A },         /* Army Men 2 */
 	{ "czac", 0, 0, 1, K_START },     /* Bomberman Max: Blue Champion: its story */
 	{ "cidb", 0, 0, 1, K_START },     /* Bomberman Max: Red Challenger */
@@ -285,6 +285,26 @@ static const GbTitleHint gbTitleHints[] = {
 	{ "BQ3E", 0, 0, 2, K_A },         /* Rayman: Raving Rabbids: health warning, language */
 	{ "BSEE", 0, 0, 4, K_A },         /* Shrek 2: publishers */
 	{ "BSBE", 600, 60, 0, K_START },  /* Sonic Battle: Sega */
+	{ "BATE", 300, 60, 0, K_A, 6, 150 },           /* Batman: Rise of Sin Tzu: publishers, its title animated */
+	{ "BDQE", 300, 900, 0, K_A },                  /* Donkey Kong Country 3: health warning, intro; the title animated */
+	{ "BN7E", 300, 0, 0, K_A, 2, 150 },            /* Need for Speed Carbon: Own the City: language */
+	{ "", 0, 0, 2, K_A, 0, 0, 0, 0xe6fadd1a },     /* Lindsi Luna Blast (homebrew, no code) */
+	{ "0000", 300, 100, 0, K_START, 0, 0, 0, 0xe5a7de43 }, /* Motocross Challenge (homebrew) */
+	/* Game Boy and Game Boy Color, found by timed presses (their screens never stand still) */
+	{ "cxd5", 900, 0, 0, K_A, 4, 150 },            /* Donkey Kong Country: Rareware, intro */
+	{ "c2e1", 300, 60, 0, K_A, 6, 150 },           /* Harry Potter and the Chamber of Secrets: language, publishers */
+	{ "cxwg", 300, 60, 0, K_A, 6, 150 },           /* Harry Potter and the Sorcerer's Stone */
+	{ "ca9i", 400, 90, 0, K_A, 2, 300, K_START },  /* Hugo: Black Diamond Fever: language (A), then its story (START) */
+	{ "golx", 300, 60, 0, K_START, 2, 150 },       /* Batman: The Animated Series: Konami, intro */
+	{ "gyiy", 300, 60, 0, K_A, 6, 150 },           /* Spider-Man 3: Invasion of the Spider-Slayers: LJN */
+	{ "gewd", 300, 0, 0, K_A, 4, 150 },            /* Star Wars: The Empire Strikes Back: its crawl */
+	{ "c6v9", 900, 0, 0, K_A, 2, 150 },            /* Turok: Rage Wars */
+	{ "czvt", 300, 0, 0, K_START, 8, 150 },        /* Turok 3: Shadow of Oblivion: its story */
+	{ "ch89", 1100, 1, 0, 0 },                     /* X-Men: Mutant Academy: its title never stands still (no key: taken at that frame) */
+	{ "cr1d", 600, 0, 0, K_A, 4, 150 },            /* X-Men: Mutant Wars */
+	{ "c667", 900, 0, 0, K_START, 4, 150 },        /* X-Men: Wolverine's Rage */
+	{ "cfsf", 300, 60, 0, K_A, 6, 150 },           /* Yoda Stories: credits */
+	{ "c8kl", 0, 0, 2, K_A },                      /* Kirby Tilt 'n' Tumble: the tilt sensor's calibration, its story */
 };
 
 static bool gb_title(const char* romPath, const char* gameCode, const char* outPng) {
@@ -309,20 +329,25 @@ static bool gb_title(const char* romPath, const char* gameCode, const char* outP
 	int have = 0;
 	GbTitleHint hint = { 0 };
 	for (size_t k = 0; k < sizeof(gbTitleHints) / sizeof(gbTitleHints[0]); ++k) {
-		if (!strncmp(gbTitleHints[k].code, gameCode, 4)) hint = gbTitleHints[k];
+		if (!strncmp(gbTitleHints[k].code, gameCode, 4) && (!gbTitleHints[k].crc || gbTitleHints[k].crc == e.romCrc)) hint = gbTitleHints[k];
 	}
 	{
-		/* GBADS_GBTITLE=pressAt,grabAfter,skips,key (A, B, START or SELECT): a hint to try */
+		/* GBADS_GBTITLE=pressAt,grabAfter,skips,key[,reps,every] (key A, B, START or SELECT): a hint to try */
 		const char* t = getenv("GBADS_GBTITLE");
-		char kn[16] = "";
-		if (t && sscanf(t, "%d,%d,%d,%15s", &hint.pressAt, &hint.grabAfter, &hint.skips, kn) >= 3) {
+		char kn[16] = "", kn2[16] = "";
+		if (t) hint.reps = hint.every = 0, hint.key2 = 0, hint.crc = 0;
+		if (t && sscanf(t, "%d,%d,%d,%15[A-Z],%d,%d,%15[A-Z]", &hint.pressAt, &hint.grabAfter, &hint.skips, kn, &hint.reps, &hint.every, kn2) >= 3) {
 			hint.code = gameCode;
 			hint.key = !strcmp(kn, "A") ? K_A : !strcmp(kn, "B") ? K_B : !strcmp(kn, "SELECT") ? K_SELECT : K_START;
+			if (kn2[0]) hint.key2 = !strcmp(kn2, "A") ? K_A : !strcmp(kn2, "B") ? K_B : !strcmp(kn2, "SELECT") ? K_SELECT : K_START;
 		}
 	}
 	if (hint.code && hint.pressAt) {
 		for (int f = 0; f < hint.pressAt && !stopped(); ++f) job_frame(&e, 0);
-		for (int f = 0; f < 4; ++f) job_frame(&e, hint.key);
+		for (int r = 0; r < (hint.reps > 1 ? hint.reps : 1) && !stopped(); ++r) {
+			if (r) for (int f = 0; f < hint.every; ++f) job_frame(&e, 0);
+			for (int f = 0; f < 4; ++f) job_frame(&e, r && hint.key2 ? hint.key2 : hint.key);
+		}
 		if (hint.grabAfter) {
 			for (int f = 0; f < hint.grabAfter && !stopped(); ++f) job_frame(&e, 0);
 			const uint32_t* fb = emu_fb(&e);
