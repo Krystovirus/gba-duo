@@ -291,7 +291,7 @@ static const GbTitleHint gbTitleHints[] = {
 	{ "", 0, 0, 2, K_A, 0, 0, 0, 0xe6fadd1a },     /* Lindsi Luna Blast (homebrew, no code) */
 	{ "0000", 300, 100, 0, K_START, 0, 0, 0, 0xe5a7de43 }, /* Motocross Challenge (homebrew) */
 	/* Game Boy and Game Boy Color, found by timed presses (their screens never stand still) */
-	{ "cxd5", 900, 0, 0, K_A, 4, 150 },            /* Donkey Kong Country: Rareware, intro */
+	{ "cxd5", 1000, 100, 0, K_A },                 /* Donkey Kong Country: language; its logo shows for two seconds before it scrolls away */
 	{ "c2e1", 300, 60, 0, K_A, 6, 150 },           /* Harry Potter and the Chamber of Secrets: language, publishers */
 	{ "cxwg", 300, 60, 0, K_A, 6, 150 },           /* Harry Potter and the Sorcerer's Stone */
 	{ "ca9i", 400, 90, 0, K_A, 2, 300, K_START },  /* Hugo: Black Diamond Fever: language (A), then its story (START) */
