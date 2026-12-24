@@ -1,6 +1,6 @@
 # Changelog
 
-## GBA Duo v1.0.1 (not yet released)
+## GBA Duo v1.0.1 (2026-12-24)
 
 ### New
 - GBA Duo's own logo (GBA in Jost Bold Italic, DUO in Orbitron) in the game list, on the generated bezel and as the app's icon.
