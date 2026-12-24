@@ -277,10 +277,21 @@ static const GbTitleHint gbTitleHints[] = {
 	{ "cgtj", 300, 100, 0, K_START }, /* Walt Disney World Quest: the legal screen */
 	{ "cqkt", 0, 0, 4, K_A },         /* Warriors of Might and Magic: 3DO, language */
 	{ "cxgo", 300, 100, 0, K_START }, /* Worms Armageddon: language */
+	/* GBA games with no profile (the whole frame) */
+	{ "BL8E", 0, 0, 2, K_A },         /* Lara Croft Tomb Raider: Legend: health warning, language */
+	{ "AXDE", 0, 0, 2, K_A },         /* Mortal Kombat: Deadly Alliance: language */
+	{ "AW4E", 0, 0, 2, K_A },         /* Mortal Kombat: Tournament Edition: language */
+	{ "BRYE", 0, 0, 1, K_A },         /* Rayman: Hoodlum's Revenge: language */
+	{ "BQ3E", 0, 0, 2, K_A },         /* Rayman: Raving Rabbids: health warning, language */
+	{ "BSEE", 0, 0, 4, K_A },         /* Shrek 2: publishers */
+	{ "BSBE", 600, 60, 0, K_START },  /* Sonic Battle: Sega */
 };
 
 static bool gb_title(const char* romPath, const char* gameCode, const char* outPng) {
-	enum { W = 160, H = 144, X0 = 40, Y0 = 8, STEP = 10, FRAMES = 2700, HOLD = 6 /* steps: a second */ };
+	/* (a GBA game with no profile too: the whole 240x160 frame) */
+	bool gb = profile_code_is_gb(gameCode);
+	const int W = gb ? 160 : GBA_W, H = gb ? 144 : GBA_H, X0 = gb ? 40 : 0, Y0 = gb ? 8 : 0;
+	enum { STEP = 10, FRAMES = 2700, HOLD = 6 /* steps: a second */ };
 	Emu e;
 	if (!emu_open(&e, romPath, NULL, false)) {
 		openFailed = true;
@@ -406,7 +417,7 @@ static bool extract(const char* romPath, const char* gameCode, const char* outPn
 	 * this job's own ROM's CRC32. */
 	const MapProfile* p = profile_find_stable(gameCode);
 	if (profile_code_is_gb(gameCode)) return gb_title(romPath, gameCode, outPng); /* (GBA Duo: its title screen; GB-3) */
-	if (!p) return false;
+	if (!p) return gb_title(romPath, gameCode, outPng); /* (GBA Duo: a game with no profile: its title screen) */
 	Emu e;
 	/* a game whose logos are per ROM file: the file's own logo, whatever
 	 * patch is beside it or switched on (a patched game shows its base's) */
@@ -1044,7 +1055,7 @@ void logo_request(const char* romPath, const char* gameCode, uint32_t crc, const
 	}
 #endif
 	const MapProfile* p = profile_find_stable(gameCode); /* (as extract's) */
-	if (!profile_code_is_gb(gameCode) && (!p || (!p->logo.wait && !p->logo.steps[0].frames))) return; /* (GBA Duo: any Game Boy game, its title screen) */
+	if (p && !profile_code_is_gb(gameCode) && !p->logo.wait && !p->logo.steps[0].frames) return; /* (GBA Duo: any Game Boy game, and a GBA game with no profile: its title screen) */
 	enqueue(romPath, gameCode, crc, outPng);
 }
 
