@@ -18523,9 +18523,25 @@ static const MapProfile profiles[] = {
 		.openAlt = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
 		.settleMax = 240, .openWithin = 0, .stableFrames = 10, .maxDiff = 200,
 		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
-		.live = { { GB_BANK(1, 0xD22D), 0xFF, 0x00, 1 } },
+		.live = { { GB_BANK(1, 0xD22D), 0xFF, 0x00, 1 }, { GB_BANK(1, 0xD957), 0x01, 0x01, 1 } }, /* (out of battle, with the map card: wPokegearFlags bit 0) */
 		.mem = { { GB_BANK(1, 0xCF64), 0xFF, 0x01, 1 } },
 		.room = { { GB_BANK(1, 0xDCB5), 0xFF, 0, 1 }, { GB_BANK(1, 0xDCB6), 0xFF, 0, 1 } },
+	},
+	/* GBA Duo: Pokemon Gold (docs/games/pokemon-gold.md). As Crystal's, at Gold's addresses: the
+	 * POKeDEX flag (wStatusFlags) D571 bit 0, the card shown CE64, the map card bit 0 of
+	 * wPokegearFlags D67C (got from the Guide Gent), wMapGroup / wMapNumber DA00 / DA01. */
+	{
+		.codes = { "c8qx" },
+		.gbId = { 0x662e0809 },
+		.title = "Pokemon Gold",
+		.open = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
+		.openAltIf = { { 0xD571, 0x01, 0x01, 1 } },
+		.openAlt = { { K_START, 6 }, { 0, 50 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_DOWN, 6 }, { 0, 14 }, { K_A, 6 }, { 0, 110 }, { K_RIGHT, 6 }, { 0, 60 } },
+		.settleMax = 240, .openWithin = 0, .stableFrames = 10, .maxDiff = 200,
+		.crop_x = 40, .crop_y = 8, .crop_w = 160, .crop_h = 144,
+		.live = { { 0xD67C, 0x01, 0x01, 1 } },
+		.mem = { { 0xCE64, 0xFF, 0x01, 1 } },
+		.room = { { 0xDA00, 0xFF, 0, 1 }, { 0xDA01, 0xFF, 0, 1 } },
 	},
 	/* PRELIMINARY (pokemon-preliminary): see docs/pokemon-ideas.md. One entry per engine (the USA and Europe releases) */
 #define PK_PROFILE(ENGINE_LOGO, TITLE, ...) \

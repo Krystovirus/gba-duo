@@ -16,4 +16,3 @@
 
 - The map is opened through the start menu, whose items move once the POKéDEX is in it; checked with the POKéDEX flag set by hand, not with one got in play.
 - Not checked yet in Kanto (the map card shows Kanto there) or with the radio card.
-- Pokémon Gold and Silver have no map profile yet (their RAM is laid out differently).
