@@ -1546,7 +1546,7 @@ static void draw_preview_compact(Config* cfg, int scr, int sel) {
 		const MapProfile* prof = profile_find(g->code);
 		if (prof && prof->title) draw_title_right(scr, (SDL_Rect) { r.w - m - maxW, m, maxW, gameH }, prof->title, TF_BODY, px * 5, C_TEXT, 0);
 	}
-	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, "Single screen only: plays normally", C_DIM, 1);
+	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, profile_code_is_gb(g->code) ? N_("Second screen: the game's title screen") : "Single screen only: plays normally", C_DIM, 1); /* (GBA Duo: GB-3) */
 	/* the line between the logos and the hints: the save state on the left (in place of its
 	 * picture), a romhack / modified ROM note on the right */
 	int ly = (m + gameH + gy) / 2 + px;
@@ -1660,7 +1660,7 @@ static void draw_preview(Config* cfg, int scr, int sel) {
 	}
 	/* (a game with no profile has no logo either: the note goes where a
 	 * game's logo would, at the top right, beside ours) */
-	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, "Single screen only: plays normally", C_DIM, 1);
+	if (!g->supported) ui_font_text(scr, TF_BODY, r.w - m, m + headH / 2, px * 5, profile_code_is_gb(g->code) ? N_("Second screen: the game's title screen") : "Single screen only: plays normally", C_DIM, 1); /* (GBA Duo: GB-3) */
 	/* a romhack, or a modified ROM, under the game's logo (GEN-8), patched
 	 * by a patch file beside it or not (GEN-9) */
 	char line[400];

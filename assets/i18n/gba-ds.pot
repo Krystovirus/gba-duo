@@ -2968,6 +2968,10 @@ msgstr ""
 msgid "Second screen size"
 msgstr ""
 
+#: src/library.c:1549 src/library.c:1663
+msgid "Second screen: the game's title screen"
+msgstr ""
+
 #: src/config.c:664
 msgid "Select"
 msgstr ""
