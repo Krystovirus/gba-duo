@@ -4476,3 +4476,39 @@ msgstr ""
 
 #~ msgid "Single screen only: plays normally"
 #~ msgstr "Только один экран: играется как обычно"
+
+msgid "Dolphin link"
+msgstr "Связь с Dolphin"
+
+msgid "No Dolphin Duo found on this network yet"
+msgstr "Dolphin Duo в этой сети пока не найден"
+
+msgid "Searching..."
+msgstr "Поиск..."
+
+msgid "Linked to %s (%s): the GameCube game sees this GBA on its port"
+msgstr "Связь с %s (%s): игра GameCube видит этот GBA на своём порту"
+
+msgid "Connecting to %s..."
+msgstr "Подключение к %s..."
+
+msgid "Found %s (%s): ‹ › to link"
+msgstr "Найден %s (%s): ‹ › чтобы подключиться"
+
+msgid "Found %d Dolphin Duo on this network: ‹ › to pick one"
+msgstr "В сети найдено Dolphin Duo: %d. ‹ › чтобы выбрать"
+
+msgid "Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"
+msgstr "Поиск в сети: в Dolphin Duo выбери для порта GameCube «GBA (по сети)» и запусти игру"
+
+msgid "Dolphin isn't waiting for a GBA (no port set to GBA (network), or the game isn't running)"
+msgstr "Dolphin не ждёт GBA (нет порта «GBA (по сети)» или игра не запущена)"
+
+msgid "No answer from %s"
+msgstr "Нет ответа от %s"
+
+msgid "Couldn't connect to %s"
+msgstr "Не удалось подключиться к %s"
+
+msgid "Dolphin closed the link (the GameCube game stopped, or its port changed)"
+msgstr "Dolphin разорвал связь (игра GameCube остановлена или порт изменён)"

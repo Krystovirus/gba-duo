@@ -32,6 +32,7 @@ extern void web_sleep(unsigned ms) __attribute__((import_module("env"), import_n
 #include "twins.h"
 #include "toggle.h"
 #include "second.h"
+#include "dlink.h" /* (GBA Duo: the link to Dolphin over the network) */
 #include "hud.h"
 #include "patch.h"
 #include "cheats.h"
@@ -3582,6 +3583,55 @@ static const char* row_disabled(const char* key) {
 	return NULL;
 }
 
+/* GBA Duo: the Dolphin link row (docs/DOLPHIN-LINK.md): Off, then each Dolphin Duo found on the
+ * network; stepping to one plugs the cable in there. The value is who it's linked to, the note
+ * what's happening. */
+static int dolphin_row_choices(DlinkHost* h, int max, int* cur) {
+	int n = dlink_hosts(h, max);
+	*cur = 0;
+	DlinkState st = dlink_state();
+	if (st == DL_LINKED || st == DL_CONNECTING) {
+		int i = 0;
+		while (i < n && strcmp(h[i].ip, dlink_peer_ip())) ++i;
+		if (i == n && n < max) { /* (linked to one that has gone quiet: keep it on the list) */
+			memset(&h[n], 0, sizeof(h[n]));
+			snprintf(h[n].ip, sizeof(h[n].ip), "%s", dlink_peer_ip());
+			snprintf(h[n].name, sizeof(h[n].name), "%s", dlink_peer());
+			++n;
+		}
+		*cur = i + 1;
+	}
+	return n;
+}
+
+static void dolphin_row_step(int dir) {
+	DlinkHost h[DLINK_MAX_HOSTS + 1];
+	int cur, n = dolphin_row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
+	if (!n) {
+		snprintf(menuNote, sizeof(menuNote), "%s", tr("No Dolphin Duo found on this network yet"));
+		return;
+	}
+	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
+	if (!next) dlink_disconnect();
+	else dlink_connect(h[next - 1].ip, h[next - 1].name);
+}
+
+static const char* dolphin_row_text(char* val, size_t len) {
+	static char note[160];
+	DlinkHost h[DLINK_MAX_HOSTS + 1];
+	int cur, n = dolphin_row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
+	DlinkState st = dlink_state();
+	if (cur) snprintf(val, len, "%s", h[cur - 1].name);
+	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
+	if (st == DL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s (%s): the GameCube game sees this GBA on its port"), dlink_peer(), dlink_peer_ip());
+	else if (st == DL_CONNECTING) snprintf(note, sizeof(note), tr("Connecting to %s..."), dlink_peer());
+	else if (st == DL_FAILED && dlink_error()[0]) snprintf(note, sizeof(note), "%s", dlink_error());
+	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to link"), h[0].name, h[0].ip);
+	else if (n) snprintf(note, sizeof(note), tr("Found %d Dolphin Duo on this network: ‹ › to pick one"), n);
+	else snprintf(note, sizeof(note), "%s", tr("Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"));
+	return note;
+}
+
 static void draw_rows_page(int scr, const MenuGeom* mg) {
 	int cap = mg->cap, rad = mg->rad, n = rowN[curPage];
 	/* the bar */
@@ -3602,6 +3652,20 @@ static void draw_rows_page(int scr, const MenuGeom* mg) {
 		ui_key(scr, r, rad, sel ? KEY_SEL : KEY_PLAIN);
 		const char* key = rowKeys[curPage][i - 1];
 		int cy = r.y + r.h / 2, lc = cap * 9 / 10;
+		if (!strcmp(key, "@dolphin")) {
+			char val[64];
+			const char* dn = dolphin_row_text(val, sizeof(val));
+			ui_font_text(scr, TF_BOLD, r.x + mg->pad, cy, lc, tr("Dolphin link"), C_TEXT, -1);
+			int ax = r.x + r.w - mg->pad;
+			ui_font_text(scr, TF_BOLD, ax, cy, cap, "›", sel ? C_TEXT : C_DIS, 1);
+			int vw = ui_font_width(TF_BOLD, lc, val);
+			ui_font_text(scr, TF_BOLD, ax - cap, cy, lc, val, dlink_state() == DL_LINKED ? C_GOLD : C_DIS, 1);
+			int bx = ax - cap * 2 - vw;
+			ui_font_text(scr, TF_BOLD, bx, cy, cap, "‹", sel ? C_TEXT : C_DIS, 1);
+			rowBack[i] = (SDL_Rect) { bx - cap * 2, r.y, cap * 3, r.h };
+			if (sel) note = dn;
+			continue;
+		}
 		if (key[0] == '@') {
 			ui_font_text(scr, TF_BOLD, r.x + mg->pad, cy, lc, "Overlay colors and logo", C_TEXT, -1);
 			ui_font_text(scr, TF_BOLD, r.x + r.w - mg->pad, cy, cap, "›", sel ? C_TEXT : C_DIS, 1);
@@ -6057,6 +6121,10 @@ static int step_pos(const Config* c, const Setting* st) {
 static void row_reset(const char* key);
 static void row_change(const char* key, int dir, bool all) {
 	menuNote[0] = 0;
+	if (!strcmp(key, "@dolphin")) {
+		dolphin_row_step(dir);
+		return;
+	}
 	if (!strcmp(key, "@overlay")) {
 		ovlOpen = true;
 		ovlSel = 0;
@@ -6987,6 +7055,9 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	ROW(PG_SCREENS, "@overlay");
 	ROW(PG_SCREENS, "brightness_top");
 	if (nScreens >= 2) ROW(PG_SCREENS, "brightness_bottom");
+#ifdef DLINK
+	if (!emu_is_gb(&emu)) ROW(PG_CONTROLS, "@dolphin"), dlink_start(); /* (GBA Duo: the Dolphin link first, where it's seen; docs/DOLPHIN-LINK.md) */
+#endif
 	ROW(PG_CONTROLS, "left_stick_dpad");
 	ROW(PG_CONTROLS, "ab_swap");
 	ROW(PG_CONTROLS, "button_right");
@@ -7583,7 +7654,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		 * through, so text can still be skipped (RetroArch's habit; issue
 		 * #44). No hotkeys meanwhile, and letting go of the hotkey doesn't
 		 * open the menu. */
-		const bool canRewind = cfg->rewind && !ra_hardcore();
+		const bool canRewind = cfg->rewind && !ra_hardcore() && !dlink_active(); /* (GBA Duo: linked to Dolphin, the GameCube can't go back with it) */
 		const bool canFF = cfg->fastForward && !ra_hardcore(); /* (hardcore: no fast forward either; RetroAchievements counts it with the speed-ups they don't allow) */
 		if (!canFF) ffOn = false;
 		bool rewindHeld = canRewind && hkHold[HOLD_REWIND] >= 0 && btnNow[hkHold[HOLD_REWIND]] && !(mod && hk_is_action(hkHold[HOLD_REWIND]));
@@ -7822,6 +7893,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 
 		if (menuOpen) {
 			ra_idle();
+			dlink_service(&emu); /* (GBA Duo: picked in the menu, plugged in at once; the frame buffer's worker is idle here) */
 			ui_clear();
 			draw_game();
 			draw_menu();
@@ -8003,6 +8075,9 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 			if (!pc) pc = emu.gameCode;
 			if (strncmp(pc, sec.subCode, 4)) ss_switch(rom, pc);
 		}
+
+		/* ---- GBA Duo: the cable to Dolphin plugged in or out, between frames */
+		dlink_service(&emu);
 
 		/* ---- the second screen: map refresh, screen copy, tall view, HUD, fights (second.c) */
 		second_step(nScreens);
@@ -8251,6 +8326,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	if (audioConv) SDL_FreeAudioStream(audioConv);
 	tX = trace_since("game exit: audio closed", tX);
 	ww_free();
+	dlink_stop(&emu); /* (GBA Duo: before the core goes) */
 	second_close(); /* (second.c: the capture, the copies, the pictures; before emu_close) */
 	hud_logo_surface_drop();
 	hud_layers_close();

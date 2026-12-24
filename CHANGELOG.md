@@ -1,5 +1,10 @@
 # Changelog
 
+## GBA Duo v1.0.2 (not yet released)
+
+### New
+- Dolphin link (pause menu, Controls): a GBA game plugged into a GameCube game in Dolphin Duo on another device on the same Wi-Fi, as with a link cable. Dolphin Duo is found by itself: no address to type. Rewind is off while linked.
+
 ## GBA Duo v1.0.1 (2026-12-24)
 
 ### New

@@ -12,6 +12,7 @@ import android.content.pm.PackageInstaller;
 import android.graphics.Point;
 import android.hardware.display.DisplayManager;
 import android.net.Uri;
+import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -52,6 +53,8 @@ import java.io.OutputStream;
 public class GbaDsActivity extends SDLActivity {
     private static final String TAG = "GBADS";
     private SecondScreen second;
+    /** GBA Duo: Dolphin Duo's beacons are broadcasts, which many phones' Wi-Fi drops without this (docs/DOLPHIN-LINK.md) */
+    private WifiManager.MulticastLock dolphinLinkLock;
 
     /** The game activity in this process, if one is running (this class or
      * {@link GbaDsHereActivity}): the launcher sends a new request to it,
@@ -92,6 +95,16 @@ public class GbaDsActivity extends SDLActivity {
     @Override
     protected void onCreate(Bundle state) {
         running = this;
+        try {
+            WifiManager wifi = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (wifi != null) {
+                dolphinLinkLock = wifi.createMulticastLock("gba-duo-dolphin-link");
+                dolphinLinkLock.setReferenceCounted(false);
+                dolphinLinkLock.acquire();
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Dolphin link: no multicast lock (" + e + "): Dolphin Duo may only be found when it answers");
+        }
         Trace.start(this, "GbaDsActivity");
         final long tCreate = Trace.ms();
         Trace.log(this, "GbaDsActivity.onCreate begins (task " + getTaskId() + ", " + getClass().getSimpleName() + ", display "
@@ -793,6 +806,7 @@ public class GbaDsActivity extends SDLActivity {
     protected void onDestroy() {
         final long tDestroy = Trace.ms();
         Trace.log(this, "GbaDsActivity.onDestroy begins (finishing " + isFinishing() + ")");
+        if (dolphinLinkLock != null && dolphinLinkLock.isHeld()) dolphinLinkLock.release();
         try {
             unregisterReceiver(installStatus);
         } catch (IllegalArgumentException ignored) {
