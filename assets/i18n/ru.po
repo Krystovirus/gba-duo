@@ -1,0 +1,2838 @@
+# GBA Duo: Russian (machine translation by Claude, not yet reviewed).
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-GBADS-Autonym: Русский\n"
+"X-GBADS-Script: latin\n"
+"X-GBADS-Status: machine\n"
+
+msgid " (patch)"
+msgstr " (патч)"
+
+msgid " Checking for a new version..."
+msgstr " Проверяю, есть ли новая версия..."
+
+msgid " It's the newest version."
+msgstr " Это самая новая версия."
+
+msgid " ms"
+msgstr " мс"
+
+msgid " s"
+msgstr " с"
+
+msgid "\"Swipe up for quick menu\" at a game's start."
+msgstr "«Проведите вверх для быстрого меню» при запуске игры."
+
+msgid "%ca%d"
+msgstr "%ca%d"
+
+msgid "%d file checked"
+msgid_plural "%d files checked"
+msgstr[0] "Проверен %d файл"
+msgstr[1] "Проверено %d файла"
+msgstr[2] "Проверено %d файлов"
+
+msgid "%d game found"
+msgid_plural "%d games found"
+msgstr[0] "Найдена %d игра"
+msgstr[1] "Найдено %d игры"
+msgstr[2] "Найдено %d игр"
+
+msgid "%d game found."
+msgid_plural "%d games found."
+msgstr[0] "Найдена %d игра."
+msgstr[1] "Найдено %d игры."
+msgstr[2] "Найдено %d игр."
+
+msgid "%d key set, kept in keys.txt beside GBA DS's save states. It's in gba-ds.log too: send it in to have it built into GBA DS for this device."
+msgid_plural "%d keys set, kept in keys.txt beside GBA DS's save states. They're in gba-ds.log too: send them in to have them built into GBA DS for this device."
+msgstr[0] "Задана %d клавиша, она сохранена в keys.txt рядом с сохранениями GBA DS. Она есть и в gba-ds.log: пришлите его, чтобы её встроили в GBA DS для этого устройства."
+msgstr[1] "Задано %d клавиши, они сохранены в keys.txt рядом с сохранениями GBA DS. Они есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого устройства."
+msgstr[2] "Задано %d клавиш, они сохранены в keys.txt рядом с сохранениями GBA DS. Они есть и в gba-ds.log: пришлите его, чтобы их встроили в GBA DS для этого устройства."
+
+msgid "%d of %d"
+msgstr "%d из %d"
+
+msgid "%d of %d set for %s, kept in controllers.txt beside GBA DS's save states. The line for it is in gba-ds.log too: send it in to have it built into GBA DS for this device."
+msgstr "Задано %d из %d для %s, сохранено в controllers.txt рядом с сохранениями GBA DS. Строка для него есть и в gba-ds.log: пришлите его, чтобы её встроили в GBA DS для этого устройства."
+
+msgid "%d on"
+msgstr "Включено: %d"
+
+msgid "%d RetroArch state here"
+msgid_plural "%d RetroArch states here"
+msgstr[0] "Здесь %d сохранение RetroArch"
+msgstr[1] "Здесь %d сохранения RetroArch"
+msgstr[2] "Здесь %d сохранений RetroArch"
+
+msgid "%s"
+msgstr "%s"
+
+msgid "%s %s. Choose another if RetroArch keeps its states somewhere else."
+msgstr "%s %s. Выберите другую, если RetroArch хранит сохранения в другом месте."
+
+msgid "%s (beside the ROM)"
+msgstr "%s (рядом с ROM)"
+
+msgid "%s as the hotkey button, with Start, B, R1, L1, X, Up, Down and A; L2 and R2 held"
+msgstr "%s — кнопка горячих клавиш, вместе со Start, B, R1, L1, X, вверх, вниз и A; L2 и R2 зажаты"
+
+msgid "%s has no button now"
+msgstr "У %s теперь нет кнопки"
+
+msgid "%s is now Start + Select"
+msgstr "%s теперь Start + Select"
+
+msgid "%s opens the menu: press another button"
+msgstr "%s открывает меню: нажмите другую кнопку"
+
+msgid "%s v%s. Restarting..."
+msgstr "%s v%s. Перезапуск..."
+
+msgid "%s was %s's: that has no button now"
+msgstr "%s была у %s: теперь у неё нет кнопки"
+
+msgid "%s, %s"
+msgstr "%s, %s"
+
+msgid "%s, Select, Start, L3 or R3. Tap to keep it as it is"
+msgstr "%s, Select, Start, L3 или R3. Коснитесь, чтобы оставить как есть"
+
+msgid "%u of %u achievements unlocked"
+msgstr "Получено достижений: %u из %u"
+
+msgid "%u of %u unlocked · %u of %u points · casual"
+msgstr "Получено %u из %u · очков %u из %u · обычный режим"
+
+msgid "%u of %u unlocked · %u of %u points · hardcore"
+msgstr "Получено %u из %u · очков %u из %u · хардкор"
+
+msgid ", RetroArch"
+msgstr ", RetroArch"
+
+msgid ", widescreen %d:%d)"
+msgstr ", широкий экран %d:%d)"
+
+msgid "1 minute"
+msgstr "1 минута"
+
+msgid "10 s"
+msgstr "10 с"
+
+msgid "128 ms"
+msgstr "128 мс"
+
+msgid "15 s"
+msgstr "15 с"
+
+msgid "192 ms"
+msgstr "192 мс"
+
+msgid "2 minutes"
+msgstr "2 минуты"
+
+msgid "2x"
+msgstr "2x"
+
+msgid "30 s"
+msgstr "30 с"
+
+msgid "32 ms"
+msgstr "32 мс"
+
+msgid "3x"
+msgstr "3x"
+
+msgid "4x"
+msgstr "4x"
+
+msgid "5 minutes"
+msgstr "5 минут"
+
+msgid "5x"
+msgstr "5x"
+
+msgid "64 ms"
+msgstr "64 мс"
+
+msgid "96 ms"
+msgstr "96 мс"
+
+msgid "A (right) button"
+msgstr "Кнопка A (правая)"
+
+msgid "A and B buttons"
+msgstr "Кнопки A и B"
+
+msgid "A controller that folds over the bottom of a phone held upright, such as the 8BitDo FlipPad: the screens move up above it. Automatic: while one is plugged in."
+msgstr "Контроллер, который надевается на низ телефона в вертикальном положении, например 8BitDo FlipPad: экраны сдвигаются выше него. Автоматически: пока он подключён."
+
+msgid "A few seconds"
+msgstr "Несколько секунд"
+
+msgid "A game's save already next to it, or in the other type, is copied over the first time you play it. .srm is the type RetroArch uses: choose its saves folder too to share each game's save with it."
+msgstr "Сохранение игры, которое уже лежит рядом с ней или в другом формате, копируется при первом запуске. .srm — формат RetroArch: выберите и его папку сохранений, чтобы делить с ним сохранение каждой игры."
+
+msgid "A new version of GBA DS"
+msgstr "Новая версия GBA DS"
+
+msgid "A pattern over every pixel, on both screens."
+msgstr "Узор поверх каждого пикселя на обоих экранах."
+
+msgid "A to Z"
+msgstr "От А до Я"
+
+msgid "A: OK"
+msgstr "A: ОК"
+
+msgid "A: the one lit above. Y: all games. X: undo this game's value"
+msgstr "A: подсвеченное выше. Y: для всех игр. X: отменить значение для этой игры"
+
+msgid "ACHIEVEMENT UNLOCKED"
+msgstr "ДОСТИЖЕНИЕ ПОЛУЧЕНО"
+
+msgid "Achievements"
+msgstr "Достижения"
+
+msgid "Achievements aren't available for Game Boy games yet"
+msgstr "Достижения для игр Game Boy пока недоступны"
+
+msgid "Add a note (optional): what happened, and what you expected to happen."
+msgstr "Добавьте заметку (необязательно): что произошло и чего вы ожидали."
+
+msgid "Adds GBA DS to the emulators for Game Boy Advance games in EmulationStation. Pick it for one game (its Advanced Game Options > Emulator) or for all of them (the system's advanced settings). The other emulators keep working as before."
+msgstr "Добавляет GBA DS в эмуляторы для игр Game Boy Advance в EmulationStation. Выберите его для одной игры (Advanced Game Options > Emulator) или для всех (расширенные настройки системы). Остальные эмуляторы работают как раньше."
+
+msgid "Again for casual: the game restarts"
+msgstr "Ещё раз для обычного режима: игра перезапустится"
+
+msgid "Again for hardcore: restarts, no cheats, loads or fast forward"
+msgstr "Ещё раз для хардкора: перезапуск, без читов, загрузок и перемотки"
+
+msgid "All"
+msgstr "Все"
+
+msgid "All %u achievements unlocked"
+msgstr "Получены все достижения: %u"
+
+msgid "All games"
+msgstr "Все игры"
+
+msgid "Allowed: RAOfflineProxy can now set the server. Turn it off here at any time."
+msgstr "Разрешено: теперь RAOfflineProxy может задавать сервер. Выключить это можно здесь в любой момент."
+
+msgid "Already the value for all games"
+msgstr "Это уже значение для всех игр"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Always on here"
+msgstr "Здесь всегда включено"
+
+msgid "Always on in this game: it needs it for full speed"
+msgstr "В этой игре всегда включено: без этого нет полной скорости"
+
+msgid "Always on, applied first (RetroArch's way: a patch named as the ROM). %s"
+msgstr "Всегда включён, применяется первым (как в RetroArch: патч с именем ROM). %s"
+
+msgid "AM"
+msgstr "AM"
+
+msgid "An xdelta made with compression, which GBA DS can't read: patch the ROM with it beforehand, or make it again without (xdelta3 -S none)"
+msgstr "Сжатый xdelta, который GBA DS не читает: примените его к ROM заранее или сделайте заново без сжатия (xdelta3 -S none)"
+
+msgid "Android couldn't install the update."
+msgstr "Android не смог установить обновление."
+
+msgid "Android couldn't install the update: %s."
+msgstr "Android не смог установить обновление: %s."
+
+msgid "Android won't install v%s over this copy of GBA DS: it was signed with another key (a test build?). Uninstall GBA DS, then install the new version from github.com/kyannon/gba-ds/releases. Your files in the GBA DS folder are kept."
+msgstr "Android не установит v%s поверх этой копии GBA DS: она подписана другим ключом (тестовая сборка?). Удалите GBA DS и установите новую версию с github.com/kyannon/gba-ds/releases. Ваши файлы в папке GBA DS сохранятся."
+
+msgid "Android won't install v%s over this copy of GBA DS: this copy is a test build made after it, and Android doesn't go back to an earlier build. Keep this one, or uninstall GBA DS and install v%s from github.com/kyannon/gba-ds/releases (your files in the GBA DS folder are kept)."
+msgstr "Android не установит v%s поверх этой копии GBA DS: эта копия — тестовая сборка, сделанная позже, а Android не ставит более раннюю. Оставьте эту или удалите GBA DS и установите v%s с github.com/kyannon/gba-ds/releases (ваши файлы в папке GBA DS сохранятся)."
+
+msgid "Android's installer couldn't be reached"
+msgstr "Не удалось открыть установщик Android"
+
+msgid "Another emulator's"
+msgstr "Другого эмулятора"
+
+msgid "Apr"
+msgstr "апр"
+
+msgid "Are You Sure?"
+msgstr "Вы уверены?"
+
+msgid "Are you sure? A: switch it %s now and carry on from here. Y: not yet (more changes first). B: call it off"
+msgstr "Вы уверены? A: %s сейчас и продолжить отсюда. Y: пока нет (сначала другие изменения). B: отмена"
+
+msgid "Are you sure? A: use them now and carry on from here. B: call it off"
+msgstr "Вы уверены? A: применить сейчас и продолжить отсюда. B: отмена"
+
+msgid "Are you sure? Allow RAOfflineProxy"
+msgstr "Вы уверены? Разрешить RAOfflineProxy"
+
+msgid "Are you sure? Delete them"
+msgstr "Вы уверены? Удалить их"
+
+msgid "Are you sure? Reset settings"
+msgstr "Вы уверены? Сбросить настройки"
+
+msgid "Are you sure? Save your game first. A: download it, switch it on and restart. B: call it off"
+msgstr "Вы уверены? Сначала сохраните игру. A: скачать, включить и перезапустить. B: отмена"
+
+msgid "Are you sure? Save your game first. A: restart %s it now. Y: not yet (more changes first). B: call it off"
+msgstr "Вы уверены? Сначала сохраните игру. A: перезапустить, %s сейчас. Y: пока нет (сначала другие изменения). B: отмена"
+
+msgid "Are you sure? Save your game first. A: restart now. B: call it off"
+msgstr "Вы уверены? Сначала сохраните игру. A: перезапустить сейчас. B: отмена"
+
+msgid "Are you sure? Touch it again to delete every game's own settings. Anything else cancels."
+msgstr "Вы уверены? Коснитесь ещё раз, чтобы удалить настройки всех игр. Любое другое действие отменит."
+
+msgid "Are you sure? Touch it again to put every setting back to its default. Anything else cancels."
+msgstr "Вы уверены? Коснитесь ещё раз, чтобы вернуть все настройки по умолчанию. Любое другое действие отменит."
+
+msgid "As fast as it goes"
+msgstr "Как можно быстрее"
+
+msgid "As GBA"
+msgstr "Как у GBA"
+
+msgid "As the game started"
+msgstr "Как при запуске игры"
+
+msgid "Aug"
+msgstr "авг"
+
+msgid "Auto-load"
+msgstr "Автозагрузка"
+
+msgid "Auto-Load: Off"
+msgstr "Автозагрузка: выкл"
+
+msgid "Auto-Load: On"
+msgstr "Автозагрузка: вкл"
+
+msgid "Auto-rotate"
+msgstr "Автоповорот"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Automatic checks: Off"
+msgstr "Автопроверка: выкл"
+
+msgid "Automatic checks: On"
+msgstr "Автопроверка: вкл"
+
+msgid "Automatic follows the system. Text that isn't translated yet stays in English."
+msgstr "«Автоматически» — как в системе. Ещё не переведённый текст остаётся на английском."
+
+msgid "B (bottom) button"
+msgstr "Кнопка B (нижняя)"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back online"
+msgstr "Снова в сети"
+
+msgid "Back to %s and the buttons it started with"
+msgstr "Назад к %s и кнопкам, с которыми он запускался"
+
+msgid "BananaOS's systems list has no Game Boy Advance entry."
+msgstr "В списке систем BananaOS нет Game Boy Advance."
+
+msgid "Behind the logo when it's all the second screen shows. Black blends into OLED screens."
+msgstr "Фон за логотипом, когда второй экран показывает только его. Чёрный сливается с OLED-экранами."
+
+msgid "Bezel logo"
+msgstr "Логотип рамки"
+
+msgid "Black"
+msgstr "Чёрный"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Both screens"
+msgstr "Оба экрана"
+
+msgid "Both, automatic"
+msgstr "Оба, автоматически"
+
+msgid "Bottom screen"
+msgstr "Нижний экран"
+
+msgid "Bottom screen brightness"
+msgstr "Яркость нижнего экрана"
+
+msgid "Bug Report"
+msgstr "Сообщить об ошибке"
+
+msgid "Bug report saved in bug-reports"
+msgstr "Отчёт об ошибке сохранён в bug-reports"
+
+msgid "Bug report saved in bug-reports."
+msgstr "Отчёт об ошибке сохранён в bug-reports."
+
+msgid "Bug reports aren't available in hardcore mode."
+msgstr "Отчёты об ошибках недоступны в хардкоре."
+
+msgid "Buttons"
+msgstr "Кнопки"
+
+msgid "Buttons mapped"
+msgstr "Кнопки назначены"
+
+msgid "Can't be read"
+msgstr "Не читается"
+
+msgid "Can't be read: not a patch, or damaged"
+msgstr "Не читается: не патч или повреждён"
+
+msgid "Can't find the GBA DS folder."
+msgstr "Не найдена папка GBA DS."
+
+msgid "Can't reach GBA DS's folder, using %s for now: %s"
+msgstr "Нет доступа к папке GBA DS, пока используется %s: %s"
+
+msgid "Can't rewind further"
+msgstr "Дальше перемотать нельзя"
+
+msgid "Can't save files here: no states, logos or screenshots"
+msgstr "Здесь нельзя сохранять файлы: без сохранений, логотипов и скриншотов"
+
+msgid "Can't save in the chosen folder, files not moved: %s"
+msgstr "Не удаётся сохранять в выбранную папку, файлы не перенесены: %s"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Centered"
+msgstr "По центру"
+
+msgid "Changes some of the same bytes as %s, and goes over it there: they may not work together"
+msgstr "Меняет некоторые из тех же байтов, что и %s, и перекрывает его там: они могут не работать вместе"
+
+msgid "Cheats"
+msgstr "Читы"
+
+msgid "Check now"
+msgstr "Проверить сейчас"
+
+msgid "Check ra_username and ra_password in gba-ds.cfg"
+msgstr "Проверьте ra_username и ra_password в gba-ds.cfg"
+
+msgid "Check the account in EmulationStation's RetroAchievements settings"
+msgstr "Проверьте аккаунт в настройках RetroAchievements в EmulationStation"
+
+msgid "Choose"
+msgstr "Выбрать"
+
+msgid "Choose a folder in Android's file picker..."
+msgstr "Выберите папку в файловом менеджере Android..."
+
+msgid "Choose Game Boy Color ROM folder"
+msgstr "Выбрать папку с ROM Game Boy Color"
+
+msgid "Choose Game Boy ROM folder"
+msgstr "Выбрать папку с ROM Game Boy"
+
+msgid "Choose GBA DS folder"
+msgstr "Выбрать папку GBA DS"
+
+msgid "Choose how to show both screens first"
+msgstr "Сначала выберите, как показывать оба экрана"
+
+msgid "Choose it again to close %s: %s"
+msgstr "Выберите ещё раз, чтобы закрыть %s: %s"
+
+msgid "Choose it again to restart: unsaved progress is lost"
+msgstr "Выберите ещё раз, чтобы перезапустить: несохранённый прогресс пропадёт"
+
+msgid "Choose ROM folder"
+msgstr "Выбрать папку с ROM"
+
+msgid "Choose save folder"
+msgstr "Выбрать папку сохранений"
+
+msgid "Choose the language for GBA DS's menus."
+msgstr "Выберите язык меню GBA DS."
+
+msgid "Chosen folder is inside GBA DS's own, files not moved: %s"
+msgstr "Выбранная папка внутри папки GBA DS, файлы не перенесены: %s"
+
+msgid "Chosen folder not found, files not moved: %s"
+msgstr "Выбранная папка не найдена, файлы не перенесены: %s"
+
+msgid "Chosen here:"
+msgstr "Выбрано здесь:"
+
+msgid "Close emulator"
+msgstr "Закрыть эмулятор"
+
+msgid "Close Game"
+msgstr "Закрыть игру"
+
+msgid "Close game"
+msgstr "Закрыть игру"
+
+msgid "Close GBA DS"
+msgstr "Закрыть GBA DS"
+
+msgid "Closest to gap"
+msgstr "Ближе к зазору"
+
+msgid "Closing a game saves where you are."
+msgstr "При закрытии игры текущее место сохраняется."
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "color"
+msgstr "цвет"
+
+msgid "Color correction"
+msgstr "Коррекция цвета"
+
+msgid "Color Correction: Off"
+msgstr "Коррекция цвета: выкл"
+
+msgid "Color Correction: On"
+msgstr "Коррекция цвета: вкл"
+
+msgid "Colors as a Game Boy Advance's screen showed them."
+msgstr "Цвета, как их показывал экран Game Boy Advance."
+
+msgid "Colors of a Game Boy game: as set for GBA games, none, or as a Game Boy Color or a Game Boy Advance screen showed them."
+msgstr "Цвета игры Game Boy: как для игр GBA, без коррекции или как их показывал экран Game Boy Color или Game Boy Advance."
+
+msgid "Confirm the update to v%s in Android's installer. Android closes GBA DS while it installs; open it again afterwards. If Android asks first, allow GBA DS to install apps."
+msgstr "Подтвердите обновление до v%s в установщике Android. Android закроет GBA DS на время установки; потом откройте снова. Если Android спросит, разрешите GBA DS устанавливать приложения."
+
+msgid "Contextual toggle"
+msgstr "Контекстное переключение"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Controller over the screen"
+msgstr "Контроллер поверх экрана"
+
+msgid "Controls"
+msgstr "Управление"
+
+msgid "Couldn't change %s."
+msgstr "Не удалось изменить %s."
+
+msgid "Couldn't change the files in %s/custom_systems: allow GBA DS All files access in Android's settings."
+msgstr "Не удалось изменить файлы в %s/custom_systems: разрешите GBA DS доступ ко всем файлам в настройках Android."
+
+msgid "Couldn't check for updates."
+msgstr "Не удалось проверить обновления."
+
+msgid "Couldn't check for updates: %s."
+msgstr "Не удалось проверить обновления: %s."
+
+msgid "Couldn't connect"
+msgstr "Не удалось подключиться"
+
+msgid "Couldn't download the update: %s."
+msgstr "Не удалось скачать обновление: %s."
+
+msgid "Couldn't download them (the server said %d)"
+msgstr "Не удалось скачать (сервер ответил %d)"
+
+msgid "Couldn't download them: %s"
+msgstr "Не удалось скачать: %s"
+
+msgid "Couldn't find GBA DS's folder."
+msgstr "Не найдена папка GBA DS."
+
+msgid "Couldn't get the list of libretro's cheats: is the Wi-Fi on?"
+msgstr "Не удалось получить список читов libretro: включён ли Wi-Fi?"
+
+msgid "Couldn't install the update: %s."
+msgstr "Не удалось установить обновление: %s."
+
+msgid "Couldn't keep that choice."
+msgstr "Не удалось сохранить выбор."
+
+msgid "Couldn't load the achievements"
+msgstr "Не удалось загрузить достижения"
+
+msgid "Couldn't load the game"
+msgstr "Не удалось загрузить игру"
+
+msgid "Couldn't move GBA DS's files, they stay in %s"
+msgstr "Не удалось перенести файлы GBA DS, они остаются в %s"
+
+msgid "Couldn't open the file picker."
+msgstr "Не удалось открыть выбор файлов."
+
+msgid "Couldn't open the sign-in box."
+msgstr "Не удалось открыть окно входа."
+
+msgid "Couldn't remove the setting file."
+msgstr "Не удалось удалить файл настроек."
+
+msgid "Couldn't save"
+msgstr "Не удалось сохранить"
+
+msgid "Couldn't save the bug report."
+msgstr "Не удалось сохранить отчёт об ошибке."
+
+msgid "Couldn't save them in the cheats folder"
+msgstr "Не удалось сохранить их в папку читов"
+
+msgid "Couldn't sign in as %s%s%s. Sign in to try again."
+msgstr "Не удалось войти как %s%s%s. Войдите, чтобы попробовать снова."
+
+msgid "Couldn't start installing the update: %s."
+msgstr "Не удалось начать установку обновления: %s."
+
+msgid "Couldn't start the download."
+msgstr "Не удалось начать загрузку."
+
+msgid "Couldn't write %s."
+msgstr "Не удалось записать %s."
+
+msgid "Couldn't write to %s."
+msgstr "Не удалось записать в %s."
+
+msgid "Custom"
+msgstr "Свой"
+
+msgid "Custom logos"
+msgstr "Свои логотипы"
+
+msgid "Custom Logos: Do Not Use"
+msgstr "Свои логотипы: не использовать"
+
+msgid "Custom Logos: Full Detail"
+msgstr "Свои логотипы: полная детализация"
+
+msgid "Custom Logos: Pixelated"
+msgstr "Свои логотипы: пиксельные"
+
+msgid "D-pad"
+msgstr "D-pad"
+
+msgid "D-pad down"
+msgstr "D-pad вниз"
+
+msgid "D-pad left"
+msgstr "D-pad влево"
+
+msgid "D-pad right"
+msgstr "D-pad вправо"
+
+msgid "D-pad up"
+msgstr "D-pad вверх"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Dark grey"
+msgstr "Тёмно-серый"
+
+msgid "Darkens the bottom screen, in this app only: the device's own brightness is left alone (and this can't go above it)."
+msgstr "Затемняет нижний экран только в этом приложении: яркость самого устройства не меняется (и выше неё это не поднимется)."
+
+msgid "Darkens the top screen, in this app only: the device's own brightness is left alone (and this can't go above it)."
+msgstr "Затемняет верхний экран только в этом приложении: яркость самого устройства не меняется (и выше неё это не поднимется)."
+
+msgid "Dec"
+msgstr "дек"
+
+msgid "Del"
+msgstr "Стереть"
+
+msgid "Delete per-game settings"
+msgstr "Удалить настройки игр"
+
+msgid "Deleted the settings of %d games."
+msgstr "Удалены настройки игр: %d."
+
+msgid "Deleted the settings of 1 game."
+msgstr "Удалены настройки 1 игры."
+
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+msgid "Display"
+msgstr "Экран"
+
+msgid "DMG"
+msgstr "DMG"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Done (No Note)"
+msgstr "Готово (без заметки)"
+
+msgid "Done: %d cheats for this game"
+msgstr "Готово: читов для этой игры — %d"
+
+msgid "Dot matrix"
+msgstr "Точечная матрица"
+
+msgid "Down"
+msgstr "Вниз"
+
+msgid "Download cheats from libretro"
+msgstr "Скачать читы из libretro"
+
+msgid "Downloaded, but it doesn't fit this ROM: it's left off"
+msgstr "Скачан, но не подходит к этому ROM: он выключен"
+
+msgid "Downloaded. Up to %d patches can be on at once: switch one off first"
+msgstr "Скачан. Одновременно можно включить не больше %d патчей: сначала выключите один"
+
+msgid "Downloading"
+msgstr "Загрузка"
+
+msgid "Downloading cheats from libretro..."
+msgstr "Загружаю читы из libretro..."
+
+msgid "Downloading the widescreen patch..."
+msgstr "Загружаю патч широкого экрана..."
+
+msgid "Dual-mode games"
+msgstr "Двухрежимные игры"
+
+msgid "Earn achievements in casual mode with your retroachievements.org account. GBA DS keeps a sign-in token, not your password."
+msgstr "Получайте достижения в обычном режиме с аккаунтом retroachievements.org. GBA DS хранит токен входа, а не пароль."
+
+msgid "Edge stretch"
+msgstr "Растяжение краёв"
+
+msgid "English"
+msgstr "English"
+
+msgid "Enter both your username and your password."
+msgstr "Введите и имя пользователя, и пароль."
+
+msgid "Enter your account in the sign-in box..."
+msgstr "Введите данные аккаунта в окне входа..."
+
+msgid "Equal"
+msgstr "Поровну"
+
+msgid "ES-DE's folder wasn't found."
+msgstr "Папка ES-DE не найдена."
+
+msgid "Every 0.5 s"
+msgstr "Каждые 0,5 с"
+
+msgid "Every 1.5 s"
+msgstr "Каждые 1,5 с"
+
+msgid "Every 3 s"
+msgstr "Каждые 3 с"
+
+msgid "Every button was skipped, so nothing changed."
+msgstr "Все кнопки пропущены, ничего не изменилось."
+
+msgid "Every second"
+msgstr "Каждую секунду"
+
+msgid "Every tab shows the games' file names."
+msgstr "Во всех вкладках показываются имена файлов игр."
+
+msgid "Fails"
+msgstr "Не подходит"
+
+msgid "Fast (20 a second)"
+msgstr "Быстро (20 в секунду)"
+
+msgid "Fast forward"
+msgstr "Перемотка вперёд"
+
+msgid "Fast forward (hold)"
+msgstr "Перемотка вперёд (удерживать)"
+
+msgid "Fast forward is off in the settings."
+msgstr "Перемотка вперёд выключена в настройках."
+
+msgid "Fast forward isn't available in hardcore mode."
+msgstr "Перемотка вперёд недоступна в хардкоре."
+
+msgid "Fast forward on/off"
+msgstr "Перемотка вперёд вкл/выкл"
+
+msgid "Fast Forward: %dx"
+msgstr "Перемотка: %dx"
+
+msgid "Fast Forward: Max"
+msgstr "Перемотка: макс."
+
+msgid "Fast Forward: Off"
+msgstr "Перемотка: выкл"
+
+msgid "Fast Forward: Off in hardcore"
+msgstr "Перемотка: выкл в хардкоре"
+
+msgid "Fast forwarding..."
+msgstr "Перемотка вперёд..."
+
+msgid "Faster CPU"
+msgstr "Быстрее процессор"
+
+msgid "Feb"
+msgstr "фев"
+
+msgid "First run only. B: back"
+msgstr "Только при первом запуске. B: назад"
+
+msgid "Fit"
+msgstr "Вписать"
+
+msgid "Folders"
+msgstr "Папки"
+
+msgid "Folders, accounts, updates"
+msgstr "Папки, аккаунты, обновления"
+
+msgid "Follows how you hold the phone, and Android's own rotation lock."
+msgstr "Следует за тем, как вы держите телефон, и за блокировкой поворота Android."
+
+msgid "For a game that ran slowly on a GBA: its CPU runs faster, so it runs as smoothly as it was made to."
+msgstr "Для игры, которая тормозила на GBA: её процессор работает быстрее, и она идёт так плавно, как задумывалось."
+
+msgid "For the Game Boy screen: how its picture fills the screen."
+msgstr "Для экрана Game Boy: как его картинка заполняет экран."
+
+msgid "Frame buffer"
+msgstr "Буфер кадра"
+
+msgid "Frame Buffer: Always on here"
+msgstr "Буфер кадра: здесь всегда включён"
+
+msgid "Frame Buffer: Off"
+msgstr "Буфер кадра: выкл"
+
+msgid "Frame Buffer: On"
+msgstr "Буфер кадра: вкл"
+
+msgid "Frames a second above the game, all the time."
+msgstr "Кадры в секунду над игрой, всё время."
+
+msgid "from %s/gamelist.xml"
+msgstr "из %s/gamelist.xml"
+
+msgid "From RetroArch's settings:"
+msgstr "Из настроек RetroArch:"
+
+msgid "Full detail"
+msgstr "Полная детализация"
+
+msgid "Full Width"
+msgstr "Во всю ширину"
+
+msgid "Game"
+msgstr "Игра"
+
+msgid "Game below"
+msgstr "Игра снизу"
+
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+msgid "Game Boy border"
+msgstr "Рамка Game Boy"
+
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+msgid "Game Boy color correction"
+msgstr "Коррекция цвета Game Boy"
+
+msgid "Game Boy folders next to the GBA one"
+msgstr "Папки Game Boy рядом с папкой GBA"
+
+msgid "Game Boy games are read from %s, Game Boy Color games from %s. Names: GBA %s; GB %s; GBC %s. Switch tabs with L2 / R2 or by touching them."
+msgstr "Игры Game Boy берутся из %s, игры Game Boy Color — из %s. Названия: GBA — %s; GB — %s; GBC — %s. Вкладки переключаются L2 / R2 или касанием."
+
+msgid "Game Boy games are read from the gb and gbc folders next to the GBA one."
+msgstr "Игры Game Boy берутся из папок gb и gbc рядом с папкой GBA."
+
+msgid "Game Boy games: in a GBA's frame, or the Game Boy's own screen."
+msgstr "Игры Game Boy: в рамке GBA или на собственном экране Game Boy."
+
+msgid "Game Boy ghosting"
+msgstr "Шлейф Game Boy"
+
+msgid "Game Boy palette"
+msgstr "Палитра Game Boy"
+
+msgid "Game Boy Player"
+msgstr "Game Boy Player"
+
+msgid "Game Boy Player counts when the game starts again."
+msgstr "Game Boy Player применится при следующем запуске игры."
+
+msgid "Game Boy scale"
+msgstr "Масштаб Game Boy"
+
+msgid "Game Boy screen"
+msgstr "Экран Game Boy"
+
+msgid "Game Boy shader"
+msgstr "Шейдер Game Boy"
+
+msgid "Game Boy size"
+msgstr "Размер Game Boy"
+
+msgid "Game Boy tabs: folders and names"
+msgstr "Вкладки Game Boy: папки и названия"
+
+msgid "GAME COMPLETED"
+msgstr "ИГРА ПРОЙДЕНА"
+
+msgid "Game names"
+msgstr "Названия игр"
+
+msgid "Game on top"
+msgstr "Игра сверху"
+
+msgid "Game only"
+msgstr "Только игра"
+
+msgid "Game restarted"
+msgstr "Игра перезапущена"
+
+msgid "Game screen scale"
+msgstr "Масштаб экрана игры"
+
+msgid "Game's own"
+msgstr "Свой у игры"
+
+msgid "Games"
+msgstr "Игры"
+
+msgid "Games are read from %s (subfolders too). Saves (%s) are kept in %s."
+msgstr "Игры берутся из %s (и из подпапок). Сохранения (%s) хранятся в %s."
+
+msgid "Games are read from %s (subfolders too). Saves (%s) are kept next to the games."
+msgstr "Игры берутся из %s (и из подпапок). Сохранения (%s) хранятся рядом с играми."
+
+msgid "Games made for both a Game Boy and a Game Boy Color: in colour, or as on a Game Boy. Counts from the next start."
+msgstr "Игры для Game Boy и Game Boy Color одновременно: в цвете или как на Game Boy. Применится при следующем запуске."
+
+msgid "Games picked in BananaOS's own Game Boy Advance list start in GBA DS when it has second-screen support for them. Restart BananaOS after switching this."
+msgstr "Игры, выбранные в собственном списке Game Boy Advance в BananaOS, запускаются в GBA DS, если для них есть поддержка второго экрана. После переключения перезапустите BananaOS."
+
+msgid "Games run as on a Game Boy Player, so the ones made for it rumble: Mario & Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. Mario & Luigi and Super Mario Advance 4 also use their darker Game Boy Player colors. Counts from the next start of the game."
+msgstr "Игры идут как на Game Boy Player, поэтому сделанные для него вибрируют: Mario & Luigi, Pokémon Pinball: Ruby & Sapphire, Super Mario Advance 4. Mario & Luigi и Super Mario Advance 4 ещё и используют свои более тёмные цвета Game Boy Player. Применится при следующем запуске игры."
+
+msgid "Games shown"
+msgstr "Показывать игры"
+
+msgid "Games start with the GBA BIOS in gba_bios.bin, in the bios folder of GBA DS's data folder."
+msgstr "Игры запускаются с BIOS GBA из gba_bios.bin в папке bios внутри папки данных GBA DS."
+
+msgid "Games without second-screen support play on one screen."
+msgstr "Игры без поддержки второго экрана идут на одном экране."
+
+msgid "GammaOS shows its Control Center on the second screen unless Dual-Stack Display is on for GBA DS. Turn it on for GBA DS in GammaOS, then start GBA DS again to use both screens."
+msgstr "GammaOS показывает свой Control Center на втором экране, если для GBA DS не включён Dual-Stack Display. Включите его для GBA DS в GammaOS и запустите GBA DS снова, чтобы использовать оба экрана."
+
+msgid "GB and GBC tabs"
+msgstr "Вкладки GB и GBC"
+
+msgid "GB names: choose gamelist.xml folder"
+msgstr "Названия GB: папка с gamelist.xml"
+
+msgid "GBA"
+msgstr "GBA"
+
+msgid "GBA A"
+msgstr "GBA A"
+
+msgid "GBA A on the right button, or on the bottom one."
+msgstr "GBA A на правой кнопке или на нижней."
+
+msgid "GBA B"
+msgstr "GBA B"
+
+msgid "GBA BIOS: Built-in"
+msgstr "BIOS GBA: встроенный"
+
+msgid "GBA BIOS: Your Own"
+msgstr "BIOS GBA: свой"
+
+msgid "GBA Down"
+msgstr "GBA вниз"
+
+msgid "GBA DS can't save files there: allow it All files access in Android's settings, or choose another folder."
+msgstr "GBA DS не может сохранять туда файлы: разрешите ему доступ ко всем файлам в настройках Android или выберите другую папку."
+
+msgid "GBA DS can't save in this folder: choose another"
+msgstr "GBA DS не может сохранять в эту папку: выберите другую"
+
+msgid "GBA DS can't see your \"GBA DS\" folder: allow it All files access in Android's settings, or put cheat files in %s"
+msgstr "GBA DS не видит вашу папку «GBA DS»: разрешите ему доступ ко всем файлам в настройках Android или положите файлы читов в %s"
+
+msgid "GBA DS can't use that folder. In RetroArch, set Settings > Directory > Save States to a folder on your storage (not in Android/data), then choose it here."
+msgstr "GBA DS не может использовать эту папку. В RetroArch укажите Settings > Directory > Save States папку на вашем хранилище (не в Android/data), затем выберите её здесь."
+
+msgid "GBA DS in BananaOS's GBA list: Off"
+msgstr "GBA DS в списке GBA BananaOS: выкл"
+
+msgid "GBA DS in BananaOS's GBA list: On"
+msgstr "GBA DS в списке GBA BananaOS: вкл"
+
+msgid "GBA DS in EmulationStation: Off"
+msgstr "GBA DS в EmulationStation: выкл"
+
+msgid "GBA DS in EmulationStation: On"
+msgstr "GBA DS в EmulationStation: вкл"
+
+msgid "GBA DS in ES-DE: Off"
+msgstr "GBA DS в ES-DE: выкл"
+
+msgid "GBA DS in ES-DE: On"
+msgstr "GBA DS в ES-DE: вкл"
+
+msgid "GBA DS is now ES-DE's emulator for Game Boy Advance games. Quit ES-DE and open it again to see it."
+msgstr "Теперь GBA DS — эмулятор ES-DE для игр Game Boy Advance. Закройте ES-DE и откройте снова, чтобы это увидеть."
+
+msgid "GBA DS is out of ES-DE's emulator list. Quit ES-DE and open it again to see it."
+msgstr "GBA DS убран из списка эмуляторов ES-DE. Закройте ES-DE и откройте снова, чтобы это увидеть."
+
+msgid "GBA DS Logo: Hide"
+msgstr "Логотип GBA DS: скрыть"
+
+msgid "GBA DS Logo: Show"
+msgstr "Логотип GBA DS: показать"
+
+msgid "GBA DS Settings"
+msgstr "Настройки GBA DS"
+
+msgid "GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and install it: Android asks you to confirm. Your games, saves, states and settings are kept."
+msgstr "Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f МБ) и установить: Android попросит подтвердить. Ваши игры, сохранения, состояния и настройки сохранятся."
+
+msgid "GBA DS v%s is out (this is v%s). Update now to download it (%.1f MB) and restart into it; your games, saves, states and settings are kept."
+msgstr "Вышел GBA DS v%s (у вас v%s). Нажмите «Обновить», чтобы скачать его (%.1f МБ) и перезапуститься в нём; ваши игры, сохранения, состояния и настройки сохранятся."
+
+msgid "GBA DS widescreen patch: the game at %d:%d (%d x %d). One widescreen patch is on at a time"
+msgstr "Патч широкого экрана GBA DS: игра в %d:%d (%d x %d). Одновременно включён только один такой патч"
+
+msgid "GBA DS's bezel, or your own PNGs, round the picture."
+msgstr "Рамка GBA DS или ваши PNG вокруг картинки."
+
+msgid "GBA DS's files are kept there already."
+msgstr "Файлы GBA DS уже хранятся там."
+
+msgid "GBA DS's files go to %s the next time it starts: close GBA DS and open it again."
+msgstr "Файлы GBA DS переедут в %s при следующем запуске: закройте GBA DS и откройте снова."
+
+msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s, moving to %s at the next start."
+msgstr "Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s и при следующем запуске переедут в %s."
+
+msgid "GBA DS's own files (states, settings, cheats, overlays) are in %s."
+msgstr "Собственные файлы GBA DS (состояния, настройки, читы, оверлеи) лежат в %s."
+
+msgid "GBA DS's widescreen patch for this game, at the shape of the game's screen (%d:%d). A: download it, switch it on and restart"
+msgstr "Патч широкого экрана GBA DS для этой игры под форму экрана игры (%d:%d). A: скачать, включить и перезапустить"
+
+msgid "GBA DS's widescreen patch for this game, at the shape of the other screen (%d:%d). A: download it, switch it on and restart"
+msgstr "Патч широкого экрана GBA DS для этой игры под форму другого экрана (%d:%d). A: скачать, включить и перезапустить"
+
+msgid "GBA frame"
+msgstr "Рамка GBA"
+
+msgid "GBA L"
+msgstr "GBA L"
+
+msgid "GBA Left"
+msgstr "GBA влево"
+
+msgid "GBA names: choose gamelist.xml folder"
+msgstr "Названия GBA: папка с gamelist.xml"
+
+msgid "GBA R"
+msgstr "GBA R"
+
+msgid "GBA Right"
+msgstr "GBA вправо"
+
+msgid "GBA Up"
+msgstr "GBA вверх"
+
+msgid "gba_bios.bin can't be used now, so games run with the built-in BIOS. Put it back in the bios folder."
+msgstr "gba_bios.bin сейчас нельзя использовать, поэтому игры идут со встроенным BIOS. Верните его в папку bios."
+
+msgid "GBC names: choose gamelist.xml folder"
+msgstr "Названия GBC: папка с gamelist.xml"
+
+msgid "Generated"
+msgstr "Встроенный"
+
+msgid "Get"
+msgstr "Получить"
+
+msgid "Gets this game's cheats from libretro-database again, replacing the ones downloaded before (CC BY-SA 4.0)"
+msgstr "Снова загружает читы этой игры из libretro-database, заменяя скачанные раньше (CC BY-SA 4.0)"
+
+msgid "Gets this game's cheats from libretro-database, the cheats RetroArch uses (CC BY-SA 4.0)"
+msgstr "Загружает читы этой игры из libretro-database — те, что использует RetroArch (CC BY-SA 4.0)"
+
+msgid "Grayscale"
+msgstr "Оттенки серого"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Hardcore is off while a RetroAchievements proxy app is used"
+msgstr "Хардкор выключен, пока используется приложение-прокси RetroAchievements"
+
+msgid "Hardcore needs this game's achievements"
+msgstr "Для хардкора нужны достижения этой игры"
+
+msgid "Hardcore: Off"
+msgstr "Хардкор: выкл"
+
+msgid "Hardcore: On"
+msgstr "Хардкор: вкл"
+
+msgid "Heavy: not yet tried on this device's graphics chip, so it may not run at full speed."
+msgstr "Тяжёлый: ещё не проверен на видеочипе этого устройства, может не идти на полной скорости."
+
+msgid "Held on its own or with the hotkey button. The game doesn't get this button"
+msgstr "Удерживается отдельно или с кнопкой горячих клавиш. Игра эту кнопку не получает"
+
+msgid "Held on its side: the two screens side by side. Either way round."
+msgstr "Боком: два экрана рядом. Любой стороной."
+
+msgid "Held upright: the two screens one above the other. Either way up."
+msgstr "Вертикально: два экрана один над другим. Любой стороной вверх."
+
+msgid "hex"
+msgstr "hex"
+
+msgid "Hex Color"
+msgstr "Цвет в hex"
+
+msgid "Hold L2 to go back in time."
+msgstr "Удерживайте L2, чтобы отмотать время назад."
+
+msgid "Hold R2 to play faster."
+msgstr "Удерживайте R2, чтобы играть быстрее."
+
+msgid "Hold ZR to play faster."
+msgstr "Удерживайте ZR, чтобы играть быстрее."
+
+msgid "Home"
+msgstr "Home"
+
+msgid "HOME key only"
+msgstr "Только клавиша HOME"
+
+msgid "Hotkey button"
+msgstr "Кнопка горячих клавиш"
+
+msgid "Hotkeys"
+msgstr "Горячие клавиши"
+
+msgid "How dark the grid, scanlines and soft cells are."
+msgstr "Насколько темны сетка, строки развёртки и мягкие ячейки."
+
+msgid "How far back it goes."
+msgstr "Как далеко назад."
+
+msgid "How fast Turbo A and Turbo B press."
+msgstr "Как быстро нажимают Turbo A и Turbo B."
+
+msgid "How hard the device's motor runs in games that rumble. Off at 0%."
+msgstr "Сила мотора вибрации в играх, которые вибрируют. 0% — выкл."
+
+msgid "How the game's picture fills its screen."
+msgstr "Как картинка игры заполняет свой экран."
+
+msgid "How the game's pixels are enlarged: sharp, blurry, or redrawn with rounded edges by an upscaling filter. An upscaling filter turns every shader off."
+msgstr "Как увеличиваются пиксели игры: чётко, размыто или перерисовываются со скруглёнными краями фильтром масштабирования. Фильтр масштабирования отключает все шейдеры."
+
+msgid "How the map or logo fills its screen."
+msgstr "Как карта или логотип заполняют свой экран."
+
+msgid "hq2x"
+msgstr "hq2x"
+
+msgid "hue"
+msgstr "оттенок"
+
+msgid "In a game, hold the hotkey button and press another"
+msgstr "В игре удерживайте кнопку горячих клавиш и нажмите другую"
+
+msgid "In colour"
+msgstr "В цвете"
+
+msgid "In monochrome"
+msgstr "Монохромно"
+
+msgid "In patches/%s"
+msgstr "В patches/%s"
+
+msgid "In-game pause menu"
+msgstr "Меню паузы в игре"
+
+msgid "Initializing game..."
+msgstr "Запускаю игру..."
+
+msgid "Inner Bezel Color"
+msgstr "Цвет внутренней рамки"
+
+msgid "Installed"
+msgstr "Установлено"
+
+msgid "Installing"
+msgstr "Установка"
+
+msgid "Its folder can be chosen in Settings > Folders."
+msgstr "Её папку можно выбрать в «Настройки > Папки»."
+
+msgid "Jan"
+msgstr "янв"
+
+msgid "Jul"
+msgstr "июл"
+
+msgid "Jun"
+msgstr "июн"
+
+msgid "Keep device aspect ratios"
+msgstr "Сохранять пропорции устройств"
+
+msgid "Keep device shapes"
+msgstr "Сохранять формы устройств"
+
+msgid "Keep saves next to the games"
+msgstr "Хранить сохранения рядом с играми"
+
+msgid "Kept as it was in %d s if nothing is pressed"
+msgstr "Останется как было через %d с, если ничего не нажать"
+
+msgid "Kept for every game"
+msgstr "Сохранено для всех игр"
+
+msgid "Known %s patch, tested: %s"
+msgstr "Известный патч %s, проверен: %s"
+
+msgid "Known %s patch, untested: %s. The second screen may not work with it"
+msgstr "Известный патч %s, не проверен: %s. Второй экран может с ним не работать"
+
+msgid "Known %s patch: %s, made for %s. This ROM is another version: it may break the game"
+msgstr "Известный патч %s: %s, сделан для %s. Этот ROM — другая версия: игра может сломаться"
+
+msgid "Known %s patch: %s, made for %s: it can't be switched on for this ROM"
+msgstr "Известный патч %s: %s, сделан для %s: для этого ROM его нельзя включить"
+
+msgid "Known romhack: %s, untested"
+msgstr "Известный ромхак: %s, не проверен"
+
+msgid "L button"
+msgstr "Кнопка L"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Last checked %s."
+msgstr "Последняя проверка: %s."
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Layout"
+msgstr "Раскладка"
+
+msgid "LCD ghosting"
+msgstr "Шлейф ЖК"
+
+msgid "LCD Ghosting: Off"
+msgstr "Шлейф ЖК: выкл"
+
+msgid "LCD Ghosting: On"
+msgstr "Шлейф ЖК: вкл"
+
+msgid "LCD Grid"
+msgstr "Сетка ЖК"
+
+msgid "LEADERBOARD ATTEMPT FAILED"
+msgstr "ПОПЫТКА В ТАБЛИЦЕ РЕКОРДОВ НЕ УДАЛАСЬ"
+
+msgid "LEADERBOARD ATTEMPT STARTED"
+msgstr "ПОПЫТКА В ТАБЛИЦЕ РЕКОРДОВ НАЧАТА"
+
+msgid "LEADERBOARD RANK"
+msgstr "МЕСТО В ТАБЛИЦЕ РЕКОРДОВ"
+
+msgid "LEADERBOARD SUBMITTED"
+msgstr "РЕЗУЛЬТАТ ОТПРАВЛЕН"
+
+msgid "Left"
+msgstr "Влево"
+
+msgid "Left out where it is: it's made for the unchanged ROM, so it has to be first (only one such patch can be on). Move it up with X"
+msgstr "Пропущен в этом месте: он сделан для неизменённого ROM, поэтому должен быть первым (такой патч может быть включён только один). Поднимите его кнопкой X"
+
+msgid "Left stick as D-pad"
+msgstr "Левый стик как D-pad"
+
+msgid "Left stick: left"
+msgstr "Левый стик: влево"
+
+msgid "Left stick: up"
+msgstr "Левый стик: вверх"
+
+msgid "Let the System Decide"
+msgstr "Пусть решит система"
+
+msgid "Lets RAOfflineProxy handle RetroAchievements offline. It gets your sign-in, and while allowed so could another app: only if you trust your apps."
+msgstr "Позволяет RAOfflineProxy работать с RetroAchievements офлайн. Он получает ваши данные входа, и пока это разрешено, их может получить и другое приложение: только если вы доверяете своим приложениям."
+
+msgid "libretro has no cheats for this game"
+msgstr "В libretro нет читов для этой игры"
+
+msgid "libretro's files have changed since GBA DS's list was made: try again in a few days"
+msgstr "Файлы libretro изменились после того, как составлен список GBA DS: попробуйте через несколько дней"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Light/dark mode"
+msgstr "Светлая/тёмная тема"
+
+msgid "Like a GBA"
+msgstr "Как у GBA"
+
+msgid "Load failed"
+msgstr "Загрузка не удалась"
+
+msgid "Load failed."
+msgstr "Загрузка не удалась."
+
+msgid "Load State"
+msgstr "Загрузить состояние"
+
+msgid "Load State %d"
+msgstr "Загрузить состояние %d"
+
+msgid "Loading achievements..."
+msgstr "Загружаю достижения..."
+
+msgid "Loading games..."
+msgstr "Загружаю игры..."
+
+msgid "Loading the achievements..."
+msgstr "Загружаю достижения..."
+
+msgid "Loading thumbnail..."
+msgstr "Загружаю миниатюру..."
+
+msgid "Logo background"
+msgstr "Фон логотипа"
+
+msgid "machine translated"
+msgstr "машинный перевод"
+
+msgid "Made for another version of the game: it can't be switched on for this ROM"
+msgstr "Сделан для другой версии игры: для этого ROM его нельзя включить"
+
+msgid "Makes GBA DS the emulator for Game Boy Advance games in ES-DE. For a game it doesn't support, choose another in ES-DE (the game's metadata > Alternative emulator)."
+msgstr "Делает GBA DS эмулятором для игр Game Boy Advance в ES-DE. Для игры без его поддержки выберите другой в ES-DE (метаданные игры > Alternative emulator)."
+
+msgid "Map"
+msgstr "Карта"
+
+msgid "Map Buttons"
+msgstr "Назначить кнопки"
+
+msgid "Map buttons"
+msgstr "Назначить кнопки"
+
+msgid "Map refresh"
+msgstr "Обновление карты"
+
+msgid "Mar"
+msgstr "мар"
+
+msgid "Match aspect ratios"
+msgstr "Подогнать пропорции"
+
+msgid "Match display rate"
+msgstr "Под частоту экрана"
+
+msgid "Match Display Rate: Off"
+msgstr "Под частоту экрана: выкл"
+
+msgid "Match Display Rate: Off for now"
+msgstr "Под частоту экрана: пока выкл"
+
+msgid "Match Display Rate: On"
+msgstr "Под частоту экрана: вкл"
+
+msgid "Match screen aspect ratios"
+msgstr "Подогнать пропорции экранов"
+
+msgid "Match screen sizes and aspect ratios"
+msgstr "Подогнать размеры и пропорции экранов"
+
+msgid "Match sizes and shapes"
+msgstr "Подогнать размеры и формы"
+
+msgid "Max: full speed, a warmer device and a shorter battery."
+msgstr "Макс.: полная скорость, устройство теплее, батарея садится быстрее."
+
+msgid "May"
+msgstr "май"
+
+msgid "Medium"
+msgstr "Средне"
+
+msgid "Medium (15 a second)"
+msgstr "Средне (15 в секунду)"
+
+msgid "MMPX"
+msgstr "MMPX"
+
+msgid "Modified ROM: not a known dump"
+msgstr "Изменённый ROM: неизвестный дамп"
+
+msgid "Modified ROM: the second screen may not work"
+msgstr "Изменённый ROM: второй экран может не работать"
+
+msgid "Move"
+msgstr "Переместить"
+
+msgid "Moving it: Up / Down or tap where it goes, then A (or tap it again). The one lower in the list is applied later"
+msgstr "Перемещение: вверх / вниз или коснитесь места, затем A (или коснитесь его ещё раз). Тот, что ниже в списке, применяется позже"
+
+msgid "Moving things leave a short trail, as on a GBA."
+msgstr "Движущиеся объекты оставляют короткий шлейф, как на GBA."
+
+msgid "Moving things leave a trail on a Game Boy game: as set for GBA games, none, a light one, only for flicker, or a long one."
+msgstr "Шлейф за движущимися объектами в играх Game Boy: как для GBA, без шлейфа, лёгкий, только от мерцания или длинный."
+
+msgid "Mute while fast forwarding"
+msgstr "Без звука при перемотке"
+
+msgid "Names from the files for every tab"
+msgstr "Имена файлов во всех вкладках"
+
+msgid "Needs OpenGL ES, which GBA DS isn't drawing with here: drawn as Sharp."
+msgstr "Нужен OpenGL ES, а GBA DS здесь рисует без него: показано как «Чётко»."
+
+msgid "New"
+msgstr "Новый"
+
+msgid "No achievements for this ROM (MD5 %s)"
+msgstr "Нет достижений для этого ROM (MD5 %s)"
+
+msgid "No cheats found (see Cheats in the wiki)"
+msgstr "Читы не найдены (см. «Cheats» в вики)"
+
+msgid "No es_systems.cfg found."
+msgstr "es_systems.cfg не найден."
+
+msgid "No folder chosen."
+msgstr "Папка не выбрана."
+
+msgid "No folders in this one"
+msgstr "Здесь нет папок"
+
+msgid "No Game Boy Color games in"
+msgstr "Нет игр Game Boy Color в"
+
+msgid "No Game Boy games in"
+msgstr "Нет игр Game Boy в"
+
+msgid "No game has settings of its own."
+msgstr "Ни у одной игры нет своих настроек."
+
+msgid "No games found"
+msgstr "Игры не найдены"
+
+msgid "No patches here yet"
+msgstr "Здесь пока нет патчей"
+
+msgid "No quick state saved yet."
+msgstr "Быстрое сохранение пока не сделано."
+
+msgid "No RetroArch states here"
+msgstr "Здесь нет сохранений RetroArch"
+
+msgid "No save state yet"
+msgstr "Состояния ещё нет"
+
+msgid "no save state yet!"
+msgstr "состояния ещё нет!"
+
+msgid "No sound while the game is fast-forwarded."
+msgstr "Без звука, пока игра перематывается."
+
+msgid "No supported games in"
+msgstr "Нет поддерживаемых игр в"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Not available"
+msgstr "Недоступно"
+
+msgid "Not available in this game: it does not support the Super Game Boy"
+msgstr "Недоступно в этой игре: она не поддерживает Super Game Boy"
+
+msgid "Not available in this game: it is made for a Game Boy or for a Game Boy Color, not both"
+msgstr "Недоступно в этой игре: она сделана для Game Boy или для Game Boy Color, а не для обоих"
+
+msgid "Not available in this game: it is made for the Game Boy Color, with colors of its own"
+msgstr "Недоступно в этой игре: она сделана для Game Boy Color, со своими цветами"
+
+msgid "Not available in this game: its second screen has nothing to turn"
+msgstr "Недоступно в этой игре: на её втором экране нечего переключать"
+
+msgid "Not available in this game: only games tested with a faster CPU have it"
+msgstr "Недоступно в этой игре: есть только у игр, проверенных с быстрым процессором"
+
+msgid "Not available in this game: only the pinball games have a table to show on both screens"
+msgstr "Недоступно в этой игре: стол на обоих экранах есть только у пинбола"
+
+msgid "Not available while this game plays in color: choose In monochrome under Dual-mode games"
+msgstr "Недоступно, пока игра идёт в цвете: выберите «Монохромно» в «Двухрежимных играх»"
+
+msgid "Not available with the Super Game Boy border: the colors are the Super Game Boy's"
+msgstr "Недоступно с рамкой Super Game Boy: цвета берутся от Super Game Boy"
+
+msgid "Not in hardcore mode (Achievements)"
+msgstr "Не в хардкоре (Достижения)"
+
+msgid "Not in the folder any more: it's left out"
+msgstr "Его больше нет в папке: он пропущен"
+
+msgid "Not on the 3DS: there's no memory for it."
+msgstr "Не на 3DS: для этого нет памяти."
+
+msgid "Not resumed: RetroArch's automatic state is from another of its GBA cores. To share states, set RetroArch's GBA core to mGBA."
+msgstr "Не продолжено: автосохранение RetroArch от другого его ядра GBA. Чтобы делить состояния, выберите в RetroArch ядро mGBA."
+
+msgid "Not resumed: the automatic state was saved with a GBA BIOS (RetroArch's core had one). To use your own, see Settings > System > GBA BIOS."
+msgstr "Не продолжено: автосохранение сделано с BIOS GBA (он был у ядра RetroArch). Чтобы использовать свой, см. «Настройки > Система > BIOS GBA»."
+
+msgid "Not resumed: the automatic state was saved without a GBA BIOS, and GBA DS is set to use yours. Switch it off in Settings > System > GBA BIOS."
+msgstr "Не продолжено: автосохранение сделано без BIOS GBA, а GBA DS настроен на ваш. Выключите его в «Настройки > Система > BIOS GBA»."
+
+msgid "Not used"
+msgstr "Не используется"
+
+msgid "NOTE: Unsupported games will play in RetroArch, but without BananaOS's own second screen (its game panel and companions)."
+msgstr "ВНИМАНИЕ: неподдерживаемые игры запустятся в RetroArch, но без второго экрана BananaOS (его игровой панели и спутников)."
+
+msgid "Nothing"
+msgstr "Ничего"
+
+msgid "Nothing mapped"
+msgstr "Ничего не назначено"
+
+msgid "Nothing saved in slot %d yet"
+msgstr "В слоте %d пока ничего не сохранено"
+
+msgid "Nothing to report yet."
+msgstr "Пока не о чем сообщить."
+
+msgid "Nov"
+msgstr "ноя"
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "Oct"
+msgstr "окт"
+
+msgid "Off"
+msgstr "Выкл"
+
+msgid "off"
+msgstr "выкл"
+
+msgid "Off for Game Boy games"
+msgstr "Выкл для игр Game Boy"
+
+msgid "Off for slower devices: the table on one screen. Close and restart GBA DS to apply."
+msgstr "Выкл для слабых устройств: стол на одном экране. Закройте и перезапустите GBA DS, чтобы применить."
+
+msgid "Off while a patch is on"
+msgstr "Выкл, пока включён патч"
+
+msgid "Off while an upscaling filter is on"
+msgstr "Выкл, пока включён фильтр масштабирования"
+
+msgid "Off."
+msgstr "Выкл."
+
+msgid "Off. Restart BananaOS (Settings > System) for its menu to use it."
+msgstr "Выкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
+
+msgid "Off. Restart EmulationStation to apply."
+msgstr "Выкл. Перезапустите EmulationStation, чтобы применить."
+
+msgid "Off: every game plays like an ordinary GBA game."
+msgstr "Выкл: каждая игра идёт как обычная игра GBA."
+
+msgid "Off: games start with GBA DS's built-in BIOS again."
+msgstr "Выкл: игры снова запускаются со встроенным BIOS GBA DS."
+
+msgid "Off: RAOfflineProxy can't set the server."
+msgstr "Выкл: RAOfflineProxy не может задавать сервер."
+
+msgid "Off: the left stick does nothing in games."
+msgstr "Выкл: левый стик в играх ничего не делает."
+
+msgid "Offline"
+msgstr "Офлайн"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "OmniScale"
+msgstr "OmniScale"
+
+msgid "On"
+msgstr "Вкл"
+
+msgid "on"
+msgstr "вкл"
+
+msgid "On."
+msgstr "Вкл."
+
+msgid "On. Restart BananaOS (Settings > System) for its menu to use it."
+msgstr "Вкл. Перезапустите BananaOS («Settings > System»), чтобы её меню это учло."
+
+msgid "On. Restart EmulationStation to see it."
+msgstr "Вкл. Перезапустите EmulationStation, чтобы это увидеть."
+
+msgid "On: games start with your BIOS from now on. A state saved with the other BIOS may not load."
+msgstr "Вкл: теперь игры запускаются с вашим BIOS. Состояние, сохранённое с другим BIOS, может не загрузиться."
+
+msgid "One display"
+msgstr "Один дисплей"
+
+msgid "One screen"
+msgstr "Один экран"
+
+msgid "One screen: GBA DS uses only one screen, as on a device that has one. Counts from the next start of GBA DS."
+msgstr "Один экран: GBA DS использует только один экран, как на устройстве с одним. Применится при следующем запуске GBA DS."
+
+msgid "Only for a single display: this device has two"
+msgstr "Только для одного дисплея: у этого устройства их два"
+
+msgid "Only games with a map screen are listed."
+msgstr "Показаны только игры с экраном карты."
+
+msgid "Only one screen: nothing to move"
+msgstr "Экран только один: нечего перемещать"
+
+msgid "Only patches that are on have an order, and this is the only one"
+msgstr "Порядок есть только у включённых патчей, а этот — единственный"
+
+msgid "Only the first time for each game"
+msgstr "Только в первый раз для каждой игры"
+
+msgid "Only when your two screens differ in shape. Experimental."
+msgstr "Только когда ваши два экрана разной формы. Экспериментально."
+
+msgid "Open quick menu"
+msgstr "Открыть быстрое меню"
+
+msgid "Opens the bezel's own page, for whichever the game or all games have"
+msgstr "Открывает страницу рамки — для этой игры или для всех"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Outer Bezel Color"
+msgstr "Цвет внешней рамки"
+
+msgid "Overlay colors and logo"
+msgstr "Цвета оверлеев и логотип"
+
+msgid "Overlays"
+msgstr "Оверлеи"
+
+msgid "Overlays on"
+msgstr "Оверлеи на"
+
+msgid "Overlays: Custom"
+msgstr "Оверлеи: свои"
+
+msgid "Overlays: Custom (in /overlays)"
+msgstr "Оверлеи: свои (в /overlays)"
+
+msgid "Overlays: Generated"
+msgstr "Оверлеи: встроенные"
+
+msgid "Overlays: Off"
+msgstr "Оверлеи: выкл"
+
+msgid "Patch not applied: %s can't be read"
+msgstr "Патч не применён: %s не читается"
+
+msgid "Patch not applied: %s is for another ROM"
+msgstr "Патч не применён: %s для другого ROM"
+
+msgid "Patched ROM: not a known dump"
+msgstr "ROM с патчем: неизвестный дамп"
+
+msgid "Patched, but a patch was left out: see Patches in the game's menu"
+msgstr "С патчами, но один патч пропущен: см. «Патчи» в меню игры"
+
+msgid "Patched: the second screen may not work"
+msgstr "С патчами: второй экран может не работать"
+
+msgid "Patches"
+msgstr "Патчи"
+
+msgid "Patches changed"
+msgstr "Патчи изменены"
+
+msgid "Patches changed since the game started"
+msgstr "Патчи изменены после запуска игры"
+
+msgid "Patches changed: carrying on from where you were"
+msgstr "Патчи изменены: продолжаем с того же места"
+
+msgid "Pattern strength"
+msgstr "Сила узора"
+
+msgid "Paused"
+msgstr "Пауза"
+
+msgid "Performance"
+msgstr "Производительность"
+
+msgid "Pictures in the middle of their screens, or close together."
+msgstr "Картинки посередине своих экранов или ближе друг к другу."
+
+msgid "Pinball two-screen view"
+msgstr "Пинбол на двух экранах"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Pinned: the bar stays up."
+msgstr "Закреплено: панель не скрывается."
+
+msgid "Pixel Perfect"
+msgstr "Пиксель в пиксель"
+
+msgid "Pixelated"
+msgstr "Пиксельные"
+
+msgid "Placement, overlays"
+msgstr "Расположение, оверлеи"
+
+msgid "Plain"
+msgstr "Обычный"
+
+msgid "Play"
+msgstr "Играть"
+
+msgid "Playing without achievements this time"
+msgstr "На этот раз без достижений"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "Pocket"
+msgstr "Pocket"
+
+msgid "point"
+msgstr "очко"
+
+msgid "points"
+msgstr "очков"
+
+msgid "Preparing the game..."
+msgstr "Готовлю игру..."
+
+msgid "presets"
+msgstr "пресеты"
+
+msgid "Press %s"
+msgstr "Нажмите %s"
+
+msgid "Press a button"
+msgstr "Нажмите кнопку"
+
+msgid "Press A or tap to close"
+msgstr "Нажмите A или коснитесь, чтобы закрыть"
+
+msgid "Press A to close"
+msgstr "Нажмите A, чтобы закрыть"
+
+msgid "Press Back to finish, keeping the keys set so far"
+msgstr "Нажмите «Назад», чтобы закончить, оставив заданные клавиши"
+
+msgid "Press once to start, again to stop"
+msgstr "Нажмите один раз для запуска, ещё раз — для остановки"
+
+msgid "press the left stick in"
+msgstr "нажмите на левый стик"
+
+msgid "press the right stick in"
+msgstr "нажмите на правый стик"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "push the left stick left"
+msgstr "отклоните левый стик влево"
+
+msgid "push the left stick up"
+msgstr "отклоните левый стик вверх"
+
+msgid "Push the stick: buttons don't count for this one."
+msgstr "Отклоните стик: кнопки здесь не считаются."
+
+msgid "Push the stick: keys don't count for this one."
+msgstr "Отклоните стик: клавиши здесь не считаются."
+
+msgid "Put .ips, .ups, .bps or .xdelta files in %s"
+msgstr "Положите файлы .ips, .ups, .bps или .xdelta в %s"
+
+msgid "Quick bar hint"
+msgstr "Подсказка панели"
+
+msgid "Quick load state"
+msgstr "Быстрая загрузка"
+
+msgid "Quick save state"
+msgstr "Быстрое сохранение"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "R button"
+msgstr "Кнопка R"
+
+msgid "Raise it if the sound crackles."
+msgstr "Увеличьте, если звук трещит."
+
+msgid "Rank %u of %u · your score %s · best %s"
+msgstr "Место %u из %u · ваш результат %s · лучший %s"
+
+msgid "RAOfflineProxy can now ask GBA DS to use it. It hasn't yet. Choose to turn it off."
+msgstr "Теперь RAOfflineProxy может попросить GBA DS использовать его. Пока не просил. Выберите, чтобы выключить."
+
+msgid "RAOfflineProxy gets GBA DS's RetroAchievements requests (%s). Choose to stop using it."
+msgstr "RAOfflineProxy получает запросы GBA DS к RetroAchievements (%s). Выберите, чтобы перестать его использовать."
+
+msgid "RAOfflineProxy: Allowed"
+msgstr "RAOfflineProxy: разрешён"
+
+msgid "RAOfflineProxy: In Use"
+msgstr "RAOfflineProxy: используется"
+
+msgid "RAOfflineProxy: Off"
+msgstr "RAOfflineProxy: выкл"
+
+msgid "Recently played"
+msgstr "Недавние"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Refresh cheats from libretro"
+msgstr "Обновить читы из libretro"
+
+msgid "Reset"
+msgstr "Сброс"
+
+msgid "Reset Bezels"
+msgstr "Сбросить рамки"
+
+msgid "Reset settings to defaults"
+msgstr "Сбросить настройки по умолчанию"
+
+msgid "Restart"
+msgstr "Перезапуск"
+
+msgid "Restart from the top row to play with it (or it's used from the next start)"
+msgstr "Перезапустите из верхней строки, чтобы играть с ним (или он применится при следующем запуске)"
+
+msgid "Restart from the top row to play with this order"
+msgstr "Перезапустите из верхней строки, чтобы играть с этим порядком"
+
+msgid "Restart Game"
+msgstr "Перезапустить игру"
+
+msgid "Restart now"
+msgstr "Перезапустить сейчас"
+
+msgid "Restart required"
+msgstr "Нужен перезапуск"
+
+msgid "Restarting starts it from the top."
+msgstr "Перезапуск начинает её сначала."
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Resumed in casual mode (hardcore resumes from the menu). Tap or HOME for the menu"
+msgstr "Продолжено в обычном режиме (хардкор продолжается из меню). Коснитесь или HOME для меню"
+
+msgid "Resumed. Tap or HOME for the menu"
+msgstr "Продолжено. Коснитесь или HOME для меню"
+
+msgid "RetroAchievements couldn't start"
+msgstr "Не удалось запустить RetroAchievements"
+
+msgid "RetroAchievements doesn't allow patched games"
+msgstr "RetroAchievements не допускает игры с патчами"
+
+msgid "RetroAchievements is off"
+msgstr "RetroAchievements выключены"
+
+msgid "RETROACHIEVEMENTS · CASUAL"
+msgstr "RETROACHIEVEMENTS · ОБЫЧНЫЙ"
+
+msgid "RETROACHIEVEMENTS · HARDCORE"
+msgstr "RETROACHIEVEMENTS · ХАРДКОР"
+
+msgid "RetroAchievements: Off"
+msgstr "RetroAchievements: выкл"
+
+msgid "RetroAchievements: Sign In"
+msgstr "RetroAchievements: войти"
+
+msgid "RetroAchievements: Sign Out"
+msgstr "RetroAchievements: выйти"
+
+msgid "RetroAchievements: Signing In..."
+msgstr "RetroAchievements: вход..."
+
+msgid "RetroArch's settings weren't found here: choose the folder where it keeps its save states."
+msgstr "Настройки RetroArch здесь не найдены: выберите папку, где он хранит состояния."
+
+msgid "RetroArch's settings weren't found, so slots 0-9 and the automatic state are GBA DS's own again."
+msgstr "Настройки RetroArch не найдены, поэтому слоты 0-9 и автосохранение снова собственные у GBA DS."
+
+msgid "RetroArch's State Folder"
+msgstr "Папка состояний RetroArch"
+
+msgid "RetroArch's state folder is found from its settings again: %s."
+msgstr "Папка состояний RetroArch снова берётся из его настроек: %s."
+
+msgid "RetroArch's states weren't found. In RetroArch, set Settings > Directory > Save States to a folder on your storage (not in Android/data), then choose it here."
+msgstr "Состояния RetroArch не найдены. В RetroArch укажите Settings > Directory > Save States папку на вашем хранилище (не в Android/data), затем выберите её здесь."
+
+msgid "Rewind"
+msgstr "Перемотка назад"
+
+msgid "Rewind (hold)"
+msgstr "Перемотка назад (удерживать)"
+
+msgid "Rewind is off in the settings."
+msgstr "Перемотка назад выключена в настройках."
+
+msgid "Rewind isn't available in hardcore mode."
+msgstr "Перемотка назад недоступна в хардкоре."
+
+msgid "Rewind length"
+msgstr "Длина перемотки"
+
+msgid "Rewind on/off"
+msgstr "Перемотка назад вкл/выкл"
+
+msgid "Rewind, fast forward"
+msgstr "Перемотка назад и вперёд"
+
+msgid "Rewind/Fast Forward on-screen indicators"
+msgstr "Значки перемотки на экране"
+
+msgid "Rewind: Off"
+msgstr "Перемотка назад: выкл"
+
+msgid "Rewind: Off in hardcore"
+msgstr "Перемотка назад: выкл в хардкоре"
+
+msgid "Rewind: On"
+msgstr "Перемотка назад: вкл"
+
+msgid "Rewinding..."
+msgstr "Перематываю назад..."
+
+msgid "Right"
+msgstr "Вправо"
+
+msgid "Romhack: %s%s"
+msgstr "Ромхак: %s%s"
+
+msgid "Romhack: %s%s, untested"
+msgstr "Ромхак: %s%s, не проверен"
+
+msgid "Rotation: Auto"
+msgstr "Поворот: авто"
+
+msgid "Rotation: Landscape"
+msgstr "Поворот: альбомный"
+
+msgid "Rotation: Portrait"
+msgstr "Поворот: портретный"
+
+msgid "Rumble strength"
+msgstr "Сила вибрации"
+
+msgid "Run at the display's rate: no small regular stutter."
+msgstr "Идти с частотой экрана: без мелких регулярных подёргиваний."
+
+msgid "Same as all games again"
+msgstr "Снова как для всех игр"
+
+msgid "Save failed"
+msgstr "Сохранение не удалось"
+
+msgid "Save failed."
+msgstr "Сохранение не удалось."
+
+msgid "Save files: .sav"
+msgstr "Файлы сохранений: .sav"
+
+msgid "Save files: .srm (RetroArch's)"
+msgstr "Файлы сохранений: .srm (RetroArch)"
+
+msgid "Save on quit"
+msgstr "Сохранять при выходе"
+
+msgid "Save on Quit: Off"
+msgstr "Сохранять при выходе: выкл"
+
+msgid "Save on Quit: On"
+msgstr "Сохранять при выходе: вкл"
+
+msgid "Save State"
+msgstr "Сохранить состояние"
+
+msgid "Save State %d"
+msgstr "Сохранить состояние %d"
+
+msgid "Save state: picks up where you left off"
+msgstr "Состояние: продолжает с того места, где вы остановились"
+
+msgid "Save States: GBA DS's Own"
+msgstr "Состояния: собственные GBA DS"
+
+msgid "Save States: Shared with RetroArch"
+msgstr "Состояния: общие с RetroArch"
+
+msgid "Saved by another emulator: can't load it"
+msgstr "Сохранено другим эмулятором: загрузить нельзя"
+
+msgid "Saved for all games"
+msgstr "Сохранено для всех игр"
+
+msgid "Saved for this game"
+msgstr "Сохранено для этой игры"
+
+msgid "Saved for when a patch is on"
+msgstr "Сохранено для режима с патчем"
+
+msgid "Saved with a GBA BIOS: see Settings > System"
+msgstr "Сохранено с BIOS GBA: см. «Настройки > Система»"
+
+msgid "Saved with a GBA BIOS: see Settings > System > GBA BIOS."
+msgstr "Сохранено с BIOS GBA: см. «Настройки > Система > BIOS GBA»."
+
+msgid "Saved without a GBA BIOS: see Settings > System"
+msgstr "Сохранено без BIOS GBA: см. «Настройки > Система»"
+
+msgid "Saved without a GBA BIOS: switch yours off in Settings > System."
+msgstr "Сохранено без BIOS GBA: выключите свой в «Настройки > Система»."
+
+msgid "Saves will be kept next to the games."
+msgstr "Сохранения будут храниться рядом с играми."
+
+msgid "Saves will be kept there."
+msgstr "Сохранения будут храниться там."
+
+msgid "Scale, shader, theme, color"
+msgstr "Масштаб, шейдер, тема, цвет"
+
+msgid "Scale2x"
+msgstr "Scale2x"
+
+msgid "Scale4x"
+msgstr "Scale4x"
+
+msgid "Scale: Edge stretch"
+msgstr "Масштаб: растяжение краёв"
+
+msgid "Scale: Full Width"
+msgstr "Масштаб: во всю ширину"
+
+msgid "Scale: Pixel Perfect"
+msgstr "Масштаб: пиксель в пиксель"
+
+msgid "Scale: Stretch"
+msgstr "Масштаб: растянуть"
+
+msgid "Scale: Zoom"
+msgstr "Масштаб: увеличить"
+
+msgid "Scaling filter"
+msgstr "Фильтр масштабирования"
+
+msgid "Scanlines"
+msgstr "Строки развёртки"
+
+msgid "Score: %s"
+msgstr "Счёт: %s"
+
+msgid "Screen placement"
+msgstr "Расположение экранов"
+
+msgid "Screen Placement: Centered"
+msgstr "Расположение: по центру"
+
+msgid "Screen Placement: Closest to Gap"
+msgstr "Расположение: ближе к зазору"
+
+msgid "Screen shapes"
+msgstr "Формы экранов"
+
+msgid "Screens"
+msgstr "Экраны"
+
+msgid "Screenshot failed"
+msgstr "Скриншот не удался"
+
+msgid "Screenshot saved"
+msgstr "Скриншот сохранён"
+
+msgid "Second screen"
+msgstr "Второй экран"
+
+msgid "Second screen scale"
+msgstr "Масштаб второго экрана"
+
+msgid "Second screen size"
+msgstr "Размер второго экрана"
+
+msgid "Select"
+msgstr "Select"
+
+msgid "Select or Start still reach the game when tapped on their own, L3 still opens the quick menu"
+msgstr "Select или Start всё равно доходят до игры при отдельном нажатии, L3 всё равно открывает быстрое меню"
+
+msgid "Sep"
+msgstr "сен"
+
+msgid "Separate battery save"
+msgstr "Отдельное сохранение игры"
+
+msgid "Separate save states"
+msgstr "Отдельные состояния"
+
+msgid "Set for now, but %s couldn't be written."
+msgstr "Задано пока, но %s не удалось записать."
+
+msgid "Set to Max"
+msgstr "Поставить максимум"
+
+msgid "Sets the shortcuts: the hotkey button held with another."
+msgstr "Задаёт сочетания: кнопка горячих клавиш вместе с другой."
+
+msgid "Sets which of this device's buttons does what."
+msgstr "Задаёт, какая кнопка устройства что делает."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Settings are back to their defaults."
+msgstr "Настройки сброшены по умолчанию."
+
+msgid "Shader"
+msgstr "Шейдер"
+
+msgid "Shader: LCD Grid"
+msgstr "Шейдер: сетка ЖК"
+
+msgid "Shader: Off"
+msgstr "Шейдер: выкл"
+
+msgid "Shader: Off (scaling filter)"
+msgstr "Шейдер: выкл (фильтр масштабирования)"
+
+msgid "Shader: On"
+msgstr "Шейдер: вкл"
+
+msgid "Shader: Scanlines"
+msgstr "Шейдер: строки развёртки"
+
+msgid "Shader: Soft Cells"
+msgstr "Шейдер: мягкие ячейки"
+
+msgid "Shader: Subpixels"
+msgstr "Шейдер: субпиксели"
+
+msgid "Shader: Subpixels (Light)"
+msgstr "Шейдер: субпиксели (слабо)"
+
+msgid "Shader: Subpixels (Strong)"
+msgstr "Шейдер: субпиксели (сильно)"
+
+msgid "Sharp"
+msgstr "Чётко"
+
+msgid "Shorter can make the sound crackle on a slow device."
+msgstr "Меньше — и звук может трещать на медленном устройстве."
+
+msgid "Show FPS"
+msgstr "Показывать FPS"
+
+msgid "Show FPS: Off"
+msgstr "Показывать FPS: выкл"
+
+msgid "Show FPS: On"
+msgstr "Показывать FPS: вкл"
+
+msgid "Show ROM Path: Off"
+msgstr "Путь к ROM: скрыть"
+
+msgid "Show ROM Path: On (Font size: 1x)"
+msgstr "Путь к ROM: показать (шрифт 1x)"
+
+msgid "Show ROM Path: On (Font size: 2x)"
+msgstr "Путь к ROM: показать (шрифт 2x)"
+
+msgid "Show ROM Path: On (Font size: 3x)"
+msgstr "Путь к ROM: показать (шрифт 3x)"
+
+msgid "Show ROM Path: On (Font size: 4x)"
+msgstr "Путь к ROM: показать (шрифт 4x)"
+
+msgid "Shows the game's folder and file name at the bottom of the other screen, on the game list (under Play and Quit) and in the pause menu."
+msgstr "Показывает папку и имя файла игры внизу другого экрана — в списке игр (под «Играть» и «Выход») и в меню паузы."
+
+msgid "Side by side"
+msgstr "Рядом"
+
+msgid "Sign in again in the game list's Settings"
+msgstr "Войдите снова в настройках списка игр"
+
+msgid "Sign-in failed"
+msgstr "Вход не удался"
+
+msgid "Signed in as %s. Achievements are earned in casual mode."
+msgstr "Вы вошли как %s. Достижения начисляются в обычном режиме."
+
+msgid "Signed out of RetroAchievements."
+msgstr "Выход из RetroAchievements выполнен."
+
+msgid "Signing in as %s..."
+msgstr "Вход как %s..."
+
+msgid "Single screen only"
+msgstr "Только один экран"
+
+msgid "Single screen only: plays normally"
+msgstr "Только один экран: играется как обычно"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Skip this version"
+msgstr "Пропустить эту версию"
+
+msgid "Skipped in %d s if nothing is pressed"
+msgstr "Будет пропущено через %d с, если ничего не нажать"
+
+msgid "Slot %d loaded"
+msgstr "Слот %d загружен"
+
+msgid "Slot %d: %s"
+msgstr "Слот %d: %s"
+
+msgid "Slot %d: %s %d, %d%s"
+msgstr "Слот %d: %s %d, %d%s"
+
+msgid "Slot %d: %s %d, %d:%02d %s%s"
+msgstr "Слот %d: %s %d, %d:%02d %s%s"
+
+msgid "Slot %d: Empty"
+msgstr "Слот %d: пусто"
+
+msgid "Slots 0-9 and the automatic state are GBA DS's own again. The states saved in RetroArch's folder stay there."
+msgstr "Слоты 0-9 и автосохранение снова собственные у GBA DS. Состояния в папке RetroArch остаются там."
+
+msgid "Slots 0-9 and the automatic state are now RetroArch's. GBA DS's own states stay in its folder, for when this is switched back."
+msgstr "Слоты 0-9 и автосохранение теперь у RetroArch. Собственные состояния GBA DS остаются в его папке на случай, если это выключить."
+
+msgid "Slots 0-9 and the automatic state are now shared with RetroArch, in %s."
+msgstr "Слоты 0-9 и автосохранение теперь общие с RetroArch, в %s."
+
+msgid "Slots 0-9 and the resume point are GBA DS's own. Shared, they're RetroArch's: %s."
+msgstr "Слоты 0-9 и точка продолжения — собственные у GBA DS. Общие — это RetroArch: %s."
+
+msgid "Slots 0-9 and the resume point are GBA DS's own. To share them, choose RetroArch's state folder."
+msgstr "Слоты 0-9 и точка продолжения — собственные у GBA DS. Чтобы делить их, выберите папку состояний RetroArch."
+
+msgid "Slots 0-9 and the resume point are RetroArch's (its GBA core set to mGBA): %s."
+msgstr "Слоты 0-9 и точка продолжения — у RetroArch (его ядро GBA — mGBA): %s."
+
+msgid "Slow (10 a second)"
+msgstr "Медленно (10 в секунду)"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Smart"
+msgstr "Умный"
+
+msgid "Smooth"
+msgstr "Плавно"
+
+msgid "Smoother, one frame more input delay."
+msgstr "Плавнее, на один кадр больше задержка ввода."
+
+msgid "Soft Cells"
+msgstr "Мягкие ячейки"
+
+msgid "Some files couldn't be moved, they're still in %s"
+msgstr "Некоторые файлы перенести не удалось, они всё ещё в %s"
+
+msgid "Sound delay"
+msgstr "Задержка звука"
+
+msgid "Sound delay raised to %d ms: the sound kept breaking up"
+msgstr "Задержка звука увеличена до %d мс: звук прерывался"
+
+msgid "Space"
+msgstr "Пробел"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Speed and sound"
+msgstr "Скорость и звук"
+
+msgid "Stacked"
+msgstr "Друг над другом"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Starting a game picks up where you closed it."
+msgstr "Запуск игры продолжает с того места, где вы её закрыли."
+
+msgid "Starting over: the colors were changed since the game was last played"
+msgstr "Начинаем заново: цвета изменились с последней игры"
+
+msgid "State loaded."
+msgstr "Состояние загружено."
+
+msgid "State saved to slot %d"
+msgstr "Состояние сохранено в слот %d"
+
+msgid "State saved."
+msgstr "Состояние сохранено."
+
+msgid "Stick, buttons, hotkeys"
+msgstr "Стик, кнопки, горячие клавиши"
+
+msgid "Still off: gba_bios.bin isn't a GBA BIOS (it should be 16 KB)."
+msgstr "Всё ещё выкл: gba_bios.bin — не BIOS GBA (должен быть 16 КБ)."
+
+msgid "Still off: gba_bios.bin isn't a GBA BIOS."
+msgstr "Всё ещё выкл: gba_bios.bin — не BIOS GBA."
+
+msgid "Still off: put your GBA BIOS in the bios folder of GBA DS's data folder, named gba_bios.bin."
+msgstr "Всё ещё выкл: положите свой BIOS GBA в папку bios внутри папки данных GBA DS под именем gba_bios.bin."
+
+msgid "Still off: that is a known broken BIOS dump."
+msgstr "Всё ещё выкл: это известный повреждённый дамп BIOS."
+
+msgid "Stopped: RetroAchievements goes to retroachievements.org from the next game."
+msgstr "Остановлено: RetroAchievements идёт на retroachievements.org со следующей игры."
+
+msgid "Stretch"
+msgstr "Растянуть"
+
+msgid "Strong"
+msgstr "Сильно"
+
+msgid "Submit a Bug Report"
+msgstr "Отправить отчёт об ошибке"
+
+msgid "Subpixels"
+msgstr "Субпиксели"
+
+msgid "Subpixels (Light)"
+msgstr "Субпиксели (слабо)"
+
+msgid "Subpixels (Strong)"
+msgstr "Субпиксели (сильно)"
+
+msgid "Sun"
+msgstr "Солнце"
+
+msgid "Super Game Boy"
+msgstr "Super Game Boy"
+
+msgid "Supported"
+msgstr "Поддержка"
+
+msgid "Supported games only"
+msgstr "Только поддерживаемые игры"
+
+msgid "Sure?"
+msgstr "Уверены?"
+
+msgid "Swap Screens"
+msgstr "Поменять экраны"
+
+msgid "Swap screens"
+msgstr "Поменять экраны"
+
+msgid "Swapped"
+msgstr "Поменяны"
+
+msgid "Swipe up for quick menu"
+msgstr "Проведите вверх для быстрого меню"
+
+msgid "Switched off in gba-ds.cfg (retroachievements = 0)."
+msgstr "Выключено в gba-ds.cfg (retroachievements = 0)."
+
+msgid "System"
+msgstr "Система"
+
+msgid "System: %s"
+msgstr "Система: %s"
+
+msgid "Tags in a ROM's file name, like (USA) or (En,Fr,De)."
+msgstr "Метки в имени файла ROM, например (USA) или (En,Fr,De)."
+
+msgid "Take Screenshot"
+msgstr "Сделать скриншот"
+
+msgid "Takes effect after you close and restart GBA DS"
+msgstr "Применится после того, как вы закроете и снова запустите GBA DS"
+
+msgid "Tap \"Supported\" to see every game."
+msgstr "Коснитесь «Поддержка», чтобы увидеть все игры."
+
+msgid "Tap again to close GBA DS."
+msgstr "Коснитесь ещё раз, чтобы закрыть GBA DS."
+
+msgid "Tap screen or HOME key"
+msgstr "Коснитесь экрана или нажмите HOME"
+
+msgid "Tap the screen or press HOME for the menu"
+msgstr "Коснитесь экрана или нажмите HOME для меню"
+
+msgid "Tap the touchscreen to skip a button this device doesn't have"
+msgstr "Коснитесь сенсорного экрана, чтобы пропустить кнопку, которой нет на этом устройстве"
+
+msgid "Tap to set none"
+msgstr "Коснитесь, чтобы не задавать"
+
+msgid "Tap to skip a button this device doesn't have"
+msgstr "Коснитесь, чтобы пропустить кнопку, которой нет на этом устройстве"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Tested romhack: %s"
+msgstr "Проверенный ромхак: %s"
+
+msgid "That folder's path is too long."
+msgstr "Путь к этой папке слишком длинный."
+
+msgid "That one is already %s. Press another, or tap to skip."
+msgstr "Это уже %s. Нажмите другую или коснитесь, чтобы пропустить."
+
+msgid "That's a keyboard key, and this is setting a controller's buttons. Tap to skip."
+msgstr "Это клавиша клавиатуры, а здесь задаются кнопки контроллера. Коснитесь, чтобы пропустить."
+
+msgid "That's inside GBA DS's own folder: choose one outside it."
+msgstr "Это внутри собственной папки GBA DS: выберите папку вне её."
+
+msgid "That's the hotkey button: press another"
+msgstr "Это кнопка горячих клавиш: нажмите другую"
+
+msgid "The border a Super Game Boy showed around a game that supports it: none, or the game's own. Counts from the next start of the game."
+msgstr "Рамка, которую Super Game Boy показывал вокруг поддерживающей его игры: без неё или своя у игры. Применится при следующем запуске игры."
+
+msgid "the bottom face button"
+msgstr "нижняя лицевая кнопка"
+
+msgid "the button that opens GBA DS's menu (Home, Menu or Function)"
+msgstr "кнопка, открывающая меню GBA DS (Home, Menu или Function)"
+
+msgid "The download didn't match its checksum. Try again."
+msgstr "Загруженный файл не совпал по контрольной сумме. Попробуйте ещё раз."
+
+msgid "The download was incomplete. Try again."
+msgstr "Загрузка не завершилась. Попробуйте ещё раз."
+
+msgid "the file names"
+msgstr "имена файлов"
+
+msgid "the game"
+msgstr "игра"
+
+msgid "the gb folder next to the GBA one"
+msgstr "папки gb рядом с папкой GBA"
+
+msgid "The GBA DS logo in the generated bezel."
+msgstr "Логотип GBA DS на встроенной рамке."
+
+msgid "the gbc folder next to the GBA one"
+msgstr "папки gbc рядом с папкой GBA"
+
+msgid "The hotkey button can be %s, Select, Start, L3 or R3"
+msgstr "Кнопкой горячих клавиш может быть %s, Select, Start, L3 или R3"
+
+msgid "the left face button"
+msgstr "левая лицевая кнопка"
+
+msgid "the left shoulder button"
+msgstr "левая плечевая кнопка"
+
+msgid "The map and the logo"
+msgstr "Карта и логотип"
+
+msgid "The menus' buttons: dark grey, or light grey like the web player's."
+msgstr "Кнопки меню: тёмно-серые или светло-серые, как в веб-плеере."
+
+msgid "The menus' color for what's selected, with a dark and a light version of each."
+msgstr "Цвет выделения в меню, у каждого есть тёмный и светлый вариант."
+
+msgid "The new colors count when the game starts again."
+msgstr "Новые цвета применятся при следующем запуске игры."
+
+msgid "the patch beside the ROM"
+msgstr "патч рядом с ROM"
+
+msgid "The patches aren't as the game started: restart it to play with them (or they're used from the next start)"
+msgstr "Патчи не те, с которыми запущена игра: перезапустите её, чтобы играть с ними (или они применятся при следующем запуске)"
+
+msgid "The pattern over a Game Boy game: as set for GBA games, none, a grid, scanlines, soft cells, or a Game Boy's dot matrix with its shadows."
+msgstr "Узор поверх игры Game Boy: как для GBA, без узора, сетка, строки развёртки, мягкие ячейки или точечная матрица Game Boy с тенями."
+
+msgid "the right face button"
+msgstr "правая лицевая кнопка"
+
+msgid "the right shoulder button"
+msgstr "правая плечевая кнопка"
+
+msgid "the second left shoulder button"
+msgstr "вторая левая плечевая кнопка"
+
+msgid "the second right shoulder button"
+msgstr "вторая правая плечевая кнопка"
+
+msgid "The shades of a monochrome Game Boy game. Counts from the next start of the game."
+msgstr "Оттенки монохромной игры Game Boy. Применится при следующем запуске игры."
+
+msgid "the top face button"
+msgstr "верхняя лицевая кнопка"
+
+msgid "There isn't enough storage free to install the update."
+msgstr "Недостаточно свободного места для установки обновления."
+
+msgid "There's no gamelist.xml in that folder."
+msgstr "В этой папке нет gamelist.xml."
+
+msgid "This folder can't be opened"
+msgstr "Эту папку нельзя открыть"
+
+msgid "This game"
+msgstr "Эта игра"
+
+msgid "This game has its own value. X, or going on past the last choice: same as all games"
+msgstr "У этой игры своё значение. X или дальше последнего варианта: как для всех игр"
+
+msgid "This game has no achievements yet"
+msgstr "У этой игры пока нет достижений"
+
+msgid "This is GBA DS v%s."
+msgstr "Это GBA DS v%s."
+
+msgid "This is v%s. Look for a new version, and download and install it."
+msgstr "Это v%s. Найти новую версию, скачать и установить."
+
+msgid "This state can't be read"
+msgstr "Это состояние не читается"
+
+msgid "This state was saved %s: it may not work"
+msgstr "Это состояние сохранено %s: может не работать"
+
+msgid "Timed pages keep turning by themselves. Off: a page stays until you press."
+msgstr "Страницы по таймеру листаются сами. Выкл: страница остаётся, пока не нажмёте."
+
+msgid "Together: %s"
+msgstr "Вместе: %s"
+
+msgid "Toggle button"
+msgstr "Кнопка переключения"
+
+msgid "Toggle selected shader"
+msgstr "Переключить выбранный шейдер"
+
+msgid "Too heavy for this device's graphics chip: drawn as Sharp here. Kept for a device that can run it."
+msgstr "Слишком тяжёлый для видеочипа этого устройства: здесь показан как «Чётко». Сохранён для устройства, которое его потянет."
+
+msgid "Top screen"
+msgstr "Верхний экран"
+
+msgid "Top screen brightness"
+msgstr "Яркость верхнего экрана"
+
+msgid "Touch or use the D-Pad"
+msgstr "Касание или D-pad"
+
+msgid "Turbo A"
+msgstr "Турбо A"
+
+msgid "Turbo B"
+msgstr "Турбо B"
+
+msgid "Turbo speed"
+msgstr "Скорость турбо"
+
+msgid "Turn on Dual-Stack Display"
+msgstr "Включите Dual-Stack Display"
+
+msgid "Turn on fast forward first"
+msgstr "Сначала включите перемотку вперёд"
+
+msgid "Turn on the contextual toggle first"
+msgstr "Сначала включите контекстное переключение"
+
+msgid "Turn second screen"
+msgstr "Переключить второй экран"
+
+msgid "Turn the second screen's pages or view by hand: HOME + A, or its button."
+msgstr "Листайте страницы или вид второго экрана вручную: HOME + A или его кнопка."
+
+msgid "Turns this ROM into another official release: %s"
+msgstr "Превращает этот ROM в другой официальный выпуск: %s"
+
+msgid "Unexpected es_systems.cfg (see the log)."
+msgstr "Неожиданный es_systems.cfg (см. журнал)."
+
+msgid "Unknown version of this game"
+msgstr "Неизвестная версия этой игры"
+
+msgid "Unlocked"
+msgstr "Получено"
+
+msgid "Unlocks sent"
+msgstr "Достижения отправлены"
+
+msgid "Unlocks will be sent when the connection is back"
+msgstr "Достижения отправятся, когда появится связь"
+
+msgid "Unpinned: the bar hides after 5 seconds."
+msgstr "Откреплено: панель скрывается через 5 секунд."
+
+msgid "unsaved progress is lost"
+msgstr "несохранённый прогресс пропадёт"
+
+msgid "Untested: the second screen may not work with it"
+msgstr "Не проверен: второй экран может с ним не работать"
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Up to %d patches can be on at once"
+msgstr "Одновременно можно включить до %d патчей"
+
+msgid "Up to %s"
+msgstr "До %s"
+
+msgid "Update now"
+msgstr "Обновить"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Updates, integrations"
+msgstr "Обновления, интеграции"
+
+msgid "Use This Folder"
+msgstr "Использовать эту папку"
+
+msgid "Use your own GBA BIOS (gba_bios.bin, in the bios folder of GBA DS's data folder) instead of the built-in one. Only needed for save states made with one."
+msgstr "Использовать свой BIOS GBA (gba_bios.bin в папке bios внутри папки данных GBA DS) вместо встроенного. Нужен только для состояний, сохранённых с ним."
+
+msgid "Used from the next time the game starts"
+msgstr "Применится при следующем запуске игры"
+
+msgid "Volume %d%%"
+msgstr "Громкость %d%%"
+
+msgid "What D-pad down gives the game."
+msgstr "Что D-pad вниз передаёт игре."
+
+msgid "What D-pad left gives the game."
+msgstr "Что D-pad влево передаёт игре."
+
+msgid "What D-pad right gives the game."
+msgstr "Что D-pad вправо передаёт игре."
+
+msgid "What D-pad up gives the game."
+msgstr "Что D-pad вверх передаёт игре."
+
+msgid "What opens this menu during a game. HOME key only: a touch on the screen doesn't pause the game."
+msgstr "Что открывает это меню во время игры. Только клавиша HOME: касание экрана не ставит игру на паузу."
+
+msgid "What shows while rewinding or fast-forwarding. With two screens, a box in the middle of the second screen. With one, a small sign in a top corner."
+msgstr "Что показывается при перемотке. С двумя экранами — окно посередине второго экрана. С одним — маленький значок в верхнем углу."
+
+msgid "What the bottom face button gives the game."
+msgstr "Что нижняя лицевая кнопка передаёт игре."
+
+msgid "What the L shoulder button gives the game."
+msgstr "Что плечевая кнопка L передаёт игре."
+
+msgid "What the left face button gives the game."
+msgstr "Что левая лицевая кнопка передаёт игре."
+
+msgid "What the R shoulder button gives the game."
+msgstr "Что плечевая кнопка R передаёт игре."
+
+msgid "What the right face button gives the game."
+msgstr "Что правая лицевая кнопка передаёт игре."
+
+msgid "What the top face button gives the game."
+msgstr "Что верхняя лицевая кнопка передаёт игре."
+
+msgid "Where games are read from, and the folder their saves are kept in."
+msgstr "Откуда берутся игры и в какой папке хранятся их сохранения."
+
+msgid "Where games are read from. Their saves are kept next to them."
+msgstr "Откуда берутся игры. Их сохранения хранятся рядом с ними."
+
+msgid "Where it sits on the second screen, in games with something to turn."
+msgstr "Где она находится на втором экране в играх, где есть что переключать."
+
+msgid "Which games, names, saving"
+msgstr "Какие игры, названия, сохранение"
+
+msgid "Which screen the game is on."
+msgstr "На каком экране игра."
+
+msgid "Which Screen: Both"
+msgstr "Экран: оба"
+
+msgid "Which Screen: Bottom Only"
+msgstr "Экран: только нижний"
+
+msgid "Which Screen: Top Only"
+msgstr "Экран: только верхний"
+
+msgid "Which screens have them."
+msgstr "На каких экранах они есть."
+
+msgid "Widescreen %d:%d: download"
+msgstr "Широкий экран %d:%d: скачать"
+
+msgid "with"
+msgstr "с"
+
+msgid "with %s"
+msgstr "с %s"
+
+msgid "With a patch on, the game keeps its own battery save (\"<game> + <patch>\"): off, it uses the original's"
+msgstr "С включённым патчем у игры своё сохранение («<game> + <patch>»); выкл — используется сохранение оригинала"
+
+msgid "With a patch on, the game keeps its own save states: off, it uses the original's (a state can come out garbled in the other)"
+msgstr "С включённым патчем у игры свои состояния; выкл — используются состояния оригинала (состояние может испортиться в другой версии)"
+
+msgid "with another dump of the game (%s)"
+msgstr "с другим дампом игры (%s)"
+
+msgid "with another version of the game (other patches, or another ROM)"
+msgstr "с другой версией игры (другие патчи или другой ROM)"
+
+msgid "With automatic checks on, GBA DS looks for a new version once a day when the game list opens, and asks before downloading anything. Updates come from the releases on github.com/kyannon/gba-ds."
+msgstr "С включённой автопроверкой GBA DS раз в день при открытии списка игр ищет новую версию и спрашивает, прежде чем что-то скачать. Обновления берутся из релизов на github.com/kyannon/gba-ds."
+
+msgid "With both screens on one display: how much of it the second screen gets."
+msgstr "Когда оба экрана на одном дисплее: сколько места отдаётся второму экрану."
+
+msgid "With Four buttons picked under Controls in the quick bar, the four-button layout replaces these."
+msgstr "Если в быстром меню в «Управлении» выбраны четыре кнопки, эту раскладку заменяет четырёхкнопочная."
+
+msgid "With one display: the game alone (flip to the second screen), or both screens on it."
+msgstr "С одним дисплеем: только игра (переключение на второй экран) или оба экрана на нём."
+
+msgid "With SNES picked under Controls in the quick bar, the SNES layout replaces these in levels."
+msgstr "Если в быстром меню в «Управлении» выбран SNES, на уровнях эту раскладку заменяет раскладка SNES."
+
+msgid "With tags, like (USA)"
+msgstr "С метками, например (USA)"
+
+msgid "with the unchanged game (%s)"
+msgstr "с неизменённой игрой (%s)"
+
+msgid "without"
+msgstr "без"
+
+msgid "without the patches on"
+msgstr "без включённых патчей"
+
+msgid "X (top) button"
+msgstr "Кнопка X (верхняя)"
+
+msgid "xBR-lv2"
+msgstr "xBR-lv2"
+
+msgid "xBR-lv3"
+msgstr "xBR-lv3"
+
+msgid "Y (left) button"
+msgstr "Кнопка Y (левая)"
+
+msgid "Y: favorite"
+msgstr "Y: в избранное"
+
+msgid "You can change it later in Settings > System."
+msgstr "Изменить можно позже в «Настройки > Система»."
+
+msgid "Your own and scraped logos on the second screen."
+msgstr "Ваши и скачанные логотипы на втором экране."
+
+msgid "Your own PNGs in gba-ds/overlays/. A screen without one gets the generated bezel in its default colors."
+msgstr "Ваши PNG в gba-ds/overlays/. Экран без него получает встроенную рамку в цветах по умолчанию."
+
+msgid "your place is saved"
+msgstr "ваше место сохранено"
+
+msgid "Your screens are the same shape: nothing to match"
+msgstr "Ваши экраны одной формы: нечего подгонять"
+
+msgid "Zoom"
+msgstr "Увеличить"
+
+msgid "‹"
+msgstr "‹"
+
+msgid "›"
+msgstr "›"

@@ -609,6 +609,14 @@ msgstr ""
 msgid "Choose a folder in Android's file picker..."
 msgstr ""
 
+#: src/library.c:3471
+msgid "Choose Game Boy Color ROM folder"
+msgstr ""
+
+#: src/library.c:3470
+msgid "Choose Game Boy ROM folder"
+msgstr ""
+
 #: src/library.c:3468
 msgid "Choose GBA DS folder"
 msgstr ""
@@ -1178,6 +1186,10 @@ msgstr ""
 msgid "Game Boy color correction"
 msgstr ""
 
+#: src/library.c:3472
+msgid "Game Boy folders next to the GBA one"
+msgstr ""
+
 #: src/library.c:3451
 #, c-format
 msgid "Game Boy games are read from %s, Game Boy Color games from %s. Names: GBA %s; GB %s; GBC %s. Switch tabs with L2 / R2 or by touching them."
@@ -1221,6 +1233,10 @@ msgstr ""
 
 #: src/config.c:679
 msgid "Game Boy size"
+msgstr ""
+
+#: src/library.c:3469
+msgid "Game Boy tabs: folders and names"
 msgstr ""
 
 #: src/ra.c:1390
@@ -1295,6 +1311,10 @@ msgstr ""
 
 #: src/library.c:3464
 msgid "GB and GBC tabs"
+msgstr ""
+
+#: src/library.c:3474
+msgid "GB names: choose gamelist.xml folder"
 msgstr ""
 
 #: src/paths.c:434
@@ -1446,6 +1466,10 @@ msgstr ""
 msgid "GBA Left"
 msgstr ""
 
+#: src/library.c:3473
+msgid "GBA names: choose gamelist.xml folder"
+msgstr ""
+
 #: src/config.c:655
 msgid "GBA R"
 msgstr ""
@@ -1460,6 +1484,10 @@ msgstr ""
 
 #: src/library.c:2275
 msgid "gba_bios.bin can't be used now, so games run with the built-in BIOS. Put it back in the bios folder."
+msgstr ""
+
+#: src/library.c:3475
+msgid "GBC names: choose gamelist.xml folder"
 msgstr ""
 
 #: src/config.c:651
@@ -1937,6 +1965,10 @@ msgstr ""
 
 #: src/config.c:740
 msgid "Mute while fast forwarding"
+msgstr ""
+
+#: src/library.c:3476
+msgid "Names from the files for every tab"
 msgstr ""
 
 #: src/ui.c:2009

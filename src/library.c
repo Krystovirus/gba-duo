@@ -3466,14 +3466,14 @@ static void draw_folders(const Config* cfg, int scr, int sel) {
 		SDL_Rect b = g.btn[i];
 		const char* label = ids[i] == FB_ROMS   ? N_("Choose ROM folder"): ids[i] == FB_SAVES  ? N_("Choose save folder"): ids[i] == FB_BESIDE ? N_("Keep saves next to the games"): ids[i] == FB_TYPE   ? (srm_saves(cfg) ? N_("Save files: .srm (RetroArch's)"): N_("Save files: .sav"))
 		                  : ids[i] == FB_DATA   ? N_("Choose GBA DS folder")
-		                  : ids[i] == FB_TABS   ? "Game Boy tabs: folders and names"
-		                  : ids[i] == FB_GB     ? "Choose Game Boy ROM folder"
-		                  : ids[i] == FB_GBC    ? "Choose Game Boy Color ROM folder"
-		                  : ids[i] == FB_GB_BESIDE ? "Game Boy folders next to the GBA one"
-		                  : ids[i] == FB_GL_GBA ? "GBA names: choose gamelist.xml folder"
-		                  : ids[i] == FB_GL_GB  ? "GB names: choose gamelist.xml folder"
-		                  : ids[i] == FB_GL_GBC ? "GBC names: choose gamelist.xml folder"
-		                  : ids[i] == FB_GL_FILES ? "Names from the files for every tab"
+		                  : ids[i] == FB_TABS   ? N_("Game Boy tabs: folders and names")
+		                  : ids[i] == FB_GB     ? N_("Choose Game Boy ROM folder")
+		                  : ids[i] == FB_GBC    ? N_("Choose Game Boy Color ROM folder")
+		                  : ids[i] == FB_GB_BESIDE ? N_("Game Boy folders next to the GBA one")
+		                  : ids[i] == FB_GL_GBA ? N_("GBA names: choose gamelist.xml folder")
+		                  : ids[i] == FB_GL_GB  ? N_("GB names: choose gamelist.xml folder")
+		                  : ids[i] == FB_GL_GBC ? N_("GBC names: choose gamelist.xml folder")
+		                  : ids[i] == FB_GL_FILES ? N_("Names from the files for every tab")
 		                                        : "Back";
 		ui_key(scr, b, px * 3, i == sel ? KEY_SEL : KEY_PLAIN);
 		ui_label(scr, b.x + b.w / 2, b.y + b.h / 2, px * 5, label, C_TEXT);
