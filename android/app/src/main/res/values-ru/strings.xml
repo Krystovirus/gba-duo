@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_title">Разрешите доступ ко всем файлам</string>
+    <string name="files_why">GBA Duo читает игры из вашей папки с ROM и хранит состояния, скриншоты, читы и логотипы игр в папке \"GBA Duo\" на вашем хранилище. Android называет это разрешение \"Доступ ко всем файлам\".\n\nНа следующем экране включите его для GBA Duo и вернитесь.</string>
+    <string name="files_open">Продолжить</string>
+    <string name="files_not_now">Не сейчас</string>
+    <string name="need_files">GBA Duo нужен \"Доступ ко всем файлам\", чтобы читать папку с ROM. Включите его и вернитесь.</string>
+</resources>
