@@ -4366,6 +4366,19 @@ static const char* load_failed_osd(void) {
  * (web_wide) while it runs, applied between frames (wide_force_apply); 0: none
  * (a widescreen patch's own marker counts again from the next start). */
 static int wideForceNum, wideForceDen;
+static void game_tex_remake(void);
+/* GBA Duo: Display > Wide view, as set now: a Game Boy game's own wide view, or a GBA game 16:9
+ * as the widescreen patches draw it (one of those, when on, comes first) */
+static void wide_view_apply(void) {
+	bool on = !strcmp(cfg->wideView, "on");
+	if (emu_is_gb(&emu)) {
+		if (!emu_gb_wide_set(&emu, on)) fprintf(stderr, "gb wide: can't here (a Super Game Boy border?)\n");
+		return;
+	}
+	EmuWide w;
+	if (on && !emu_wide_ratio(16, 9, &w)) return;
+	emu_wide_set(&emu, on ? &w : NULL);
+}
 static bool wideForceFromPage; /* (web_wide was called: the page's choice, not GBADS_WIDE) */
 static bool gameTexAll; /* (below) */
 static bool wideForcePending;
@@ -4375,7 +4388,10 @@ static void wide_force_apply(void) {
 	EmuWide w;
 	bool ok = wideForceNum > 0 && emu_wide_ratio(wideForceNum, wideForceDen, &w);
 	if (!emu_wide_set(&emu, ok ? &w : NULL)) return;
-	/* the game's pictures at the new size */
+	game_tex_remake();
+}
+/* the game's pictures at the size they have now (a wide view switched) */
+static void game_tex_remake(void) {
 	for (int i = 0; i < nViews; ++i) {
 		if (gameTex[i]) SDL_DestroyTexture(gameTex[i]);
 		gameTex[i] = SDL_CreateTexture(views[i].ren, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STREAMING, game_tex_w(), game_tex_h());
@@ -5968,6 +5984,10 @@ static void setting_applied(const Setting* st) {
 		rebuild_textures(); /* (every picture given again, through it or not) */
 	} else if (!strcmp(k, "gb_size")) {
 		rebuild_textures(); /* (the game's texture is another size) */
+	} else if (!strcmp(k, "wide_view")) {
+		wide_view_apply();
+		game_tex_remake(); /* (the game's picture is another size) */
+		rebuild_textures();
 	} else if (!strcmp(k, "smooth")) {
 		/* the scaling filter: the game's picture reads it as it's drawn; the
 		 * other pictures take Smooth from the hint when they're made */
@@ -6849,6 +6869,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 		if (num > 0 && emu_wide_ratio(num, den, &w)) emu_wide_on(&emu, &w);
 		else if ((emu.patch == PATCH_APPLIED || emu.patch == PATCH_PARTIAL) && emu_wide_find(&emu, &w) && !emu_wide_on(&emu, &w))
 			fprintf(stderr, "widescreen: marker found (%d x %d), not used\n", w.w, w.h);
+		else if (!strcmp(cfg->wideView, "on")) wide_view_apply(); /* (GBA Duo: Display > Wide view) */
 	}
 	fprintf(stderr, "game %s (%s), save %s\n", gp.base, emu.gameCode, gp.sav);
 	{
@@ -6937,6 +6958,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	ui_shader(shader_now());
 #define ROW(pg, key) rowKeys[pg][rowN[pg]++] = key
 	if (emu_is_gb(&emu)) ROW(PG_DISPLAY, "gb_size"), ROW(PG_DISPLAY, "gb_scale"), ROW(PG_DISPLAY, "gb_palette"), ROW(PG_DISPLAY, "gb_dual"), ROW(PG_DISPLAY, "gb_border"), ROW(PG_DISPLAY, "gb_correction"), ROW(PG_DISPLAY, "gb_ghosting"), ROW(PG_DISPLAY, "gb_shader"); /* (GB-2) */
+	ROW(PG_DISPLAY, "wide_view"); /* (GBA Duo) */
 	ROW(PG_DISPLAY, "scale");
 	ROW(PG_DISPLAY, "map_scale");
 	ROW(PG_DISPLAY, "shader");

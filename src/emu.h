@@ -429,6 +429,10 @@ int emu_wide_h(void);
 /* The whole picture: centre (GBA_W x GBA_H, the game's frame as shown) with
  * the margins around it; emu_wide_w() pixels a row. centre itself when off. */
 const uint32_t* emu_wide_compose(const uint32_t* centre);
+/* GBA Duo: a Game Boy game's wide view (256 x 144, 16:9; the margins from its tile map), on or
+ * off; emu_wide_active / _w / _h / _compose then give its picture as a patch's wide one. */
+bool emu_gb_wide_set(Emu* e, bool on);
+bool emu_gb_wide_active(void);
 /* HUD split (Mario Kart): while on, the BG layers in bgMask (bit 0 = BG0)
  * and the sprites matching any of objs are left out of the game picture and
  * drawn alone into hud (GBA_W x GBA_H, kept by the caller while the core is

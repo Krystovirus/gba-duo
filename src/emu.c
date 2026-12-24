@@ -162,6 +162,7 @@ static void bg_still_forget(Emu* e);
 static void bg_draw_scanline(int y);
 static void wide_resync(Emu* e);
 static void wide_release(Emu* e);
+static void gbw_release(Emu* e);
 
 /* ---------------------------------------------- patches (GEN-9) */
 /* Which patches the game applies (emu_patch_plan): every core that opens
@@ -895,6 +896,7 @@ void emu_close(Emu* e) {
 		if (rewindOwner == e) emu_rewind_deinit();
 		split_release(e);
 		wide_release(e);
+		gbw_release(e);
 		hide_release(e);
 		mCoreConfigDeinit(&e->core->config);
 		e->core->deinit(e->core);
@@ -3515,17 +3517,174 @@ bool emu_wide_set(Emu* e, const EmuWide* w) {
 	return true;
 }
 
+
+/* ------------------------------------------------------------ GBA Duo: Game Boy wide view
+ * A Game Boy game drawn 256 x 144 (16:9) instead of 160 x 144: the background past the screen's
+ * edges comes from the rest of its 256-pixel tile map, as a Game Boy would draw it if its screen
+ * were wider. Two more software renderers draw the 48 columns on each side: before each piece
+ * of a line the game's own renderer draws, they take its state as it is then (registers,
+ * palettes, the line's sprites), looking 48 pixels to one side (offsetScx, objOffsetX), and
+ * draw the same piece. Their own copy of the sprite table hides the sprites a game parks off
+ * the screen (x 0 or past 167), which would otherwise show up in the margins; the window (a
+ * status bar, a text box) isn't drawn in them: on the lines where it reaches the screen's edge
+ * the margin is black (gbw_compose). Only the game's own core; not with the Super Game Boy
+ * border. What the margins show is only as good as what the game left in its map: the rules
+ * per game are for later (profiles). */
+#include <mgba/internal/gb/renderers/software.h>
+
+#define GBW_W 256
+#define GBW_M 48
+typedef struct {
+	bool installed, on;
+	struct GB* gb;
+	struct GBVideoSoftwareRenderer* main;
+	struct GBVideoSoftwareRenderer ext[2];
+	union GBOAM oam[2];
+	uint32_t* buf[2];  /* each 160 x 144 */
+	uint32_t* out;     /* 256 x 144 */
+	int picX, picY;
+	bool winL[GB_VIDEO_VERTICAL_PIXELS], winR[GB_VIDEO_VERTICAL_PIXELS];
+	void (*drawRange)(struct GBVideoRenderer*, int, int, int);
+	void (*finishScanline)(struct GBVideoRenderer*, int);
+} GbWide;
+static GbWide gbw;
+
+/* a margin's renderer: the game's as it is now, but for its own buffer, sprite table and look */
+static void gbw_take(int k) {
+	struct GBVideoSoftwareRenderer* x = &gbw.ext[k];
+	struct GBVideoSoftwareRenderer keep = *x;
+	memcpy(x, gbw.main, sizeof(*x));
+	x->d = keep.d;
+	x->d.vram = gbw.main->d.vram;
+	x->d.oam = &gbw.oam[k];
+	x->d.disableWIN = true;
+	x->d.disableBG = gbw.main->d.disableBG, x->d.disableOBJ = gbw.main->d.disableOBJ;
+	x->outputBuffer = keep.outputBuffer, x->outputBufferStride = keep.outputBufferStride;
+	x->temporaryBuffer = keep.temporaryBuffer;
+	int d = k == 0 ? GBW_M : -GBW_M; /* (left: what's 48 pixels before the screen's first column) */
+	x->offsetScx = (int16_t) d, x->offsetScy = 0;
+	x->objOffsetX = (int16_t) d, x->objOffsetY = 0;
+	x->offsetWx = 0, x->offsetWy = 0;
+}
+static void gbw_oam(int k) {
+	const union GBOAM* o = gbw.main->d.oam;
+	for (int i = 0; i < GB_VIDEO_MAX_OBJ; ++i) {
+		struct GBObj s = o->obj[i];
+		if (s.x == 0 || s.x >= 168) s.y = 0; /* (parked off the screen: not in the margins either) */
+		gbw.oam[k].obj[i] = s;
+	}
+}
+static void gbw_draw(struct GBVideoRenderer* r, int startX, int endX, int y) {
+	bool margins = gbw.on && (struct GBVideoSoftwareRenderer*) r == gbw.main && y >= 0 && y < GB_VIDEO_VERTICAL_PIXELS;
+	if (margins) {
+		for (int k = 0; k < 2; ++k) {
+			if (startX == 0) gbw_oam(k);
+			gbw_take(k);
+		}
+	}
+	gbw.drawRange(r, startX, endX, y);
+	if (!margins) return;
+	for (int k = 0; k < 2; ++k) gbw.drawRange(&gbw.ext[k].d, startX, endX, y);
+	/* (the window on this line: where it reaches each edge, that margin is left black) */
+	struct GBVideoSoftwareRenderer* m = gbw.main;
+	bool win = GBRegisterLCDCIsWindow(m->lcdc) && m->hasWindow && !m->d.disableWIN;
+	int wx = m->wx + m->currentWx - 7;
+	if (startX == 0) gbw.winL[y] = gbw.winR[y] = false;
+	if (win && wx <= endX) {
+		if (wx <= 0) gbw.winL[y] = true;
+		if (wx < GB_VIDEO_HORIZONTAL_PIXELS) gbw.winR[y] = true;
+	}
+}
+static void gbw_scanline(struct GBVideoRenderer* r, int y) {
+	gbw.finishScanline(r, y);
+	if (!gbw.on || (struct GBVideoSoftwareRenderer*) r != gbw.main || y < 0 || y >= GB_VIDEO_VERTICAL_PIXELS) return;
+	for (int k = 0; k < 2; ++k) gbw.finishScanline(&gbw.ext[k].d, y);
+}
+
+static bool gbw_on(Emu* e) {
+	if (gbw.installed) {
+		gbw.on = true;
+		return true;
+	}
+	if (!emu_is_gb(e) || e->gbBorder || !e->fbRaw) return false;
+	struct GB* gb = e->core->board;
+	struct GBVideoSoftwareRenderer* m = (struct GBVideoSoftwareRenderer*) gb->video.renderer;
+	/* (only mGBA's software renderer, drawing into this frame) */
+	if (!m || m->outputBuffer != (mColor*) (e->fbRaw + e->picY * GBA_W + e->picX)) {
+		fprintf(stderr, "gb wide: not the software renderer, not used\n");
+		return false;
+	}
+	memset(&gbw, 0, sizeof(gbw));
+	for (int k = 0; k < 2; ++k) gbw.buf[k] = calloc(GB_VIDEO_HORIZONTAL_PIXELS * GB_VIDEO_VERTICAL_PIXELS, sizeof(uint32_t));
+	gbw.out = calloc(GBW_W * GB_VIDEO_VERTICAL_PIXELS, sizeof(uint32_t));
+	if (!gbw.buf[0] || !gbw.buf[1] || !gbw.out) {
+		free(gbw.buf[0]), free(gbw.buf[1]), free(gbw.out);
+		memset(&gbw, 0, sizeof(gbw));
+		return false;
+	}
+	for (int k = 0; k < 2; ++k) {
+		gbw.ext[k] = *m;
+		gbw.ext[k].outputBuffer = (mColor*) gbw.buf[k];
+		gbw.ext[k].outputBufferStride = GB_VIDEO_HORIZONTAL_PIXELS;
+		gbw.ext[k].temporaryBuffer = NULL;
+	}
+	gbw.gb = gb, gbw.main = m;
+	gbw.picX = e->picX, gbw.picY = e->picY;
+	gbw.drawRange = m->d.drawRange, m->d.drawRange = gbw_draw;
+	gbw.finishScanline = m->d.finishScanline, m->d.finishScanline = gbw_scanline;
+	gbw.installed = gbw.on = true;
+	fprintf(stderr, "gb wide: 16:9, %d x %d (margins %d)\n", GBW_W, GB_VIDEO_VERTICAL_PIXELS, GBW_M);
+	return true;
+}
+
+static void gbw_release(Emu* e) {
+	if (!gbw.installed || !emu_is_gb(e) || e->core->board != gbw.gb) return;
+	gbw.main->d.drawRange = gbw.drawRange;
+	gbw.main->d.finishScanline = gbw.finishScanline;
+	free(gbw.buf[0]), free(gbw.buf[1]), free(gbw.out);
+	memset(&gbw, 0, sizeof(gbw));
+}
+
+bool emu_gb_wide_set(Emu* e, bool on) {
+	if (on) return gbw_on(e);
+	if (gbw.installed) gbw.on = false;
+	return true;
+}
+bool emu_gb_wide_active(void) {
+	return gbw.installed && gbw.on;
+}
+
+/* the 256 x 144 picture: the margins round the game's frame (fb: its 240 x 160, the game set in it) */
+static const uint32_t* gbw_compose(const uint32_t* fb) {
+	const int W = GB_VIDEO_HORIZONTAL_PIXELS, H = GB_VIDEO_VERTICAL_PIXELS;
+	for (int y = 0; y < H; ++y) {
+		uint32_t* o = gbw.out + (size_t) y * GBW_W;
+		if (gbw.winL[y]) memset(o, 0, GBW_M * 4);
+		else memcpy(o, gbw.buf[0] + y * W, GBW_M * 4);
+		memcpy(o + GBW_M, fb + (gbw.picY + y) * GBA_W + gbw.picX, (size_t) W * 4);
+		uint32_t* rm = o + GBW_M + W;
+		if (gbw.winR[y]) {
+			for (int x = 0; x < GBW_M; ++x) rm[x] = 0xFF000000u; /* (black, opaque) */
+		} else memcpy(rm, gbw.buf[1] + y * W + W - GBW_M, GBW_M * 4);
+		if (gbw.winL[y]) for (int x = 0; x < GBW_M; ++x) o[x] = 0xFF000000u;
+	}
+	return gbw.out;
+}
+
 bool emu_wide_active(void) {
-	return wide.installed && wide.on;
+	return (wide.installed && wide.on) || emu_gb_wide_active();
 }
 int emu_wide_w(void) {
+	if (emu_gb_wide_active()) return GBW_W;
 	return emu_wide_active() ? wide.w : GBA_W;
 }
 int emu_wide_h(void) {
+	if (emu_gb_wide_active()) return GB_VIDEO_VERTICAL_PIXELS;
 	return emu_wide_active() ? wide.h : GBA_H;
 }
 
 const uint32_t* emu_wide_compose(const uint32_t* centre) {
+	if (emu_gb_wide_active()) return gbw_compose(centre);
 	if (!emu_wide_active()) return centre;
 	int W = wide.w;
 	if (!wide.vert) {
