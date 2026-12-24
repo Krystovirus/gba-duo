@@ -1316,6 +1316,41 @@ static int view_of_window(Uint32 id) {
 	return -1;
 }
 
+/* GBA Duo: every finger down now, for the on-screen buttons (several at once: the D-pad held
+ * with A pressed); the queue above has them one after another */
+#define FINGERS 10
+static struct { bool on; long long id; Pointer at; } fingers[FINGERS];
+static long long pointerId; /* (the finger the next queue_pointer is for: -1 the mouse, -2 the touch device) */
+static void finger_track(int kind, const Pointer* at) {
+	int free = -1, i = 0;
+	for (; i < FINGERS; ++i) {
+		if (fingers[i].on && fingers[i].id == pointerId) break;
+		if (!fingers[i].on && free < 0) free = i;
+	}
+	if (kind == 2) {
+		if (i < FINGERS) fingers[i].on = false;
+		return;
+	}
+	if (i == FINGERS) {
+		if (free < 0 || kind != 1) return;
+		i = free;
+	}
+	fingers[i].on = true, fingers[i].id = pointerId, fingers[i].at = *at;
+}
+
+int ui_fingers(Pointer* out, int max) {
+	int n = 0;
+	for (int i = 0; i < FINGERS && n < max; ++i)
+		if (fingers[i].on) out[n++] = fingers[i].at;
+	return n;
+}
+
+int ui_controllers(void) {
+	int n = 0;
+	for (int i = 0; i < 8; ++i) n += pads[i] != NULL;
+	return n;
+}
+
 static void queue_pointer(int kind, int view, float px, float py, bool normalized) {
 #ifdef __ANDROID__
 	if (kind == 1) android_perf_input();
@@ -1354,8 +1389,12 @@ static void queue_pointer(int kind, int view, float px, float py, bool normalize
 				p.y = y - r->y;
 			}
 		}
-		if (p.screen < 0) return;
+		if (p.screen < 0) {
+			if (kind == 2) finger_track(2, &p); /* (a lift off every screen still ends it) */
+			return;
+		}
 	}
+	finger_track(kind, &p);
 	if (debug) fprintf(stderr, "pointer kind %d screen %d at %d,%d\n", p.kind, p.screen, p.x, p.y);
 #ifdef __ANDROID__
 	if (p.kind != 3) {
@@ -1465,7 +1504,7 @@ static void evdev_touch_poll(void) {
 					++evLogged;
 					fprintf(stderr, "touch %s: raw %d,%d -> %.3f,%.3f\n", kind == 1 ? "down" : "up", evX, evY, nx, ny);
 				}
-				if (kind) queue_pointer(kind, -1, nx, ny, true);
+				if (kind) pointerId = -2, queue_pointer(kind, -1, nx, ny, true);
 				evWasDown = evDown;
 				evMoved = false;
 			}
@@ -1707,6 +1746,7 @@ bool ui_events(void) {
 				fprintf(stderr, "finger %s %.3f,%.3f window %u\n", ev.type == SDL_FINGERDOWN ? "down" : "up",
 				        ev.tfinger.x, ev.tfinger.y, ev.tfinger.windowID);
 			}
+			pointerId = (long long) ev.tfinger.fingerId;
 			queue_pointer(ev.type == SDL_FINGERDOWN ? 1 : ev.type == SDL_FINGERUP ? 2 : 3,
 			              view_of_window(ev.tfinger.windowID), ev.tfinger.x, ev.tfinger.y, true);
 			break;
@@ -1721,10 +1761,12 @@ bool ui_events(void) {
 		}
 			if (ev.button.which == SDL_TOUCH_MOUSEID) break;
 			mouseDown = ev.type == SDL_MOUSEBUTTONDOWN;
+			pointerId = -1;
 			queue_pointer(mouseDown ? 1 : 2, view_of_window(ev.button.windowID), ev.button.x, ev.button.y, false);
 			break;
 		case SDL_MOUSEMOTION:
 			if (ev.motion.which == SDL_TOUCH_MOUSEID || !mouseDown) break;
+			pointerId = -1;
 			queue_pointer(3, view_of_window(ev.motion.windowID), ev.motion.x, ev.motion.y, false);
 			break;
 		}

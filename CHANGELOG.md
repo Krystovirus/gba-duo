@@ -4,7 +4,12 @@
 
 ### New
 - Wide view has Auto, the new default: 16:9 only in the games where its edges come out right (37 of the 122 tried), off in the rest. 16:9 for all games now leaves out the 24 that show leftovers at the edges, unless set for that game.
+- Controls > Assign buttons: each GBA button in turn, "press the button for GBA A", as in Dolphin; START skips one, SELECT gives up.
+- On-screen buttons (Controls): the D-pad, A, B, L, R, Select and Start on the touch screen, by default while no controller is connected; several fingers at once.
 - Dolphin link (pause menu, Controls): a GBA game plugged into a GameCube game in Dolphin Duo on another device on the same Wi-Fi, as with a link cable. Dolphin Duo is found by itself: no address to type. Rewind is off while linked.
+
+### Fixes
+- Wide view chosen for one game is kept for that game.
 
 ## GBA Duo v1.0.1 (2026-12-24)
 

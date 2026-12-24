@@ -2769,6 +2769,109 @@ static void draw_rewind(void) {
 	ui_font_text(s, TF_BOLD, ix + iw + gap + tw / 2, cy, cap, rewindText, fg, 0);
 }
 
+/* ---------------------------------------------------------------- GBA Duo: on-screen buttons
+ * (Controls > On-screen buttons, touch_controls: auto = while no controller is connected). The GBA's
+ * buttons drawn translucent on the touch screen: the D-pad at the bottom left (eight ways), A and B
+ * at the bottom right, L and R in the top corners, Select and Start between them, above the quick
+ * bar's strip. Every finger down counts (ui_fingers), so a direction is held while A is pressed;
+ * a touch on a button is the game's, not "a tap opens the menu". */
+enum { TP_DPAD, TP_A, TP_B, TP_L, TP_R, TP_SELECT, TP_START, TP_N };
+static uint32_t touchKeys;        /* the keys the fingers hold now */
+static bool touchShownLast;       /* (drawn last frame: logged when it changes) */
+
+static bool touch_active(void) {
+	if (menuOpen || barOpen || barShown > 0 || !strcmp(cfg->touchPad, "off")) return false; /* (the quick bar up: its buttons, not these) */
+	if (!strcmp(cfg->touchPad, "on")) return true;
+	return ui_controllers() == 0;
+}
+
+/* the buttons' places on the touch screen (its own pixels) */
+static SDL_Rect touch_rect(int scr, int b) {
+	SDL_Rect r = screens[scr].rect;
+	float u = ui_px(scr);
+	int m = SDL_min(r.w, r.h);
+	int dp = m * 2 / 5;                 /* the D-pad's square */
+	int ab = m * 4 / 25;                /* A and B */
+	int bottom = r.h - (int) (u * 40);  /* (above the quick bar's strip) */
+	int sh = m / 9, sw = m * 3 / 10;    /* L and R */
+	int pw = m / 5, ph = m / 14;        /* Select and Start */
+	switch (b) {
+	case TP_DPAD: return (SDL_Rect) { (int) (u * 6), bottom - dp, dp, dp };
+	case TP_A: return (SDL_Rect) { r.w - (int) (u * 6) - ab, bottom - dp + ab / 3, ab, ab };
+	case TP_B: return (SDL_Rect) { r.w - (int) (u * 6) - ab * 2 - ab / 3, bottom - ab - ab / 4, ab, ab };
+	case TP_L: return (SDL_Rect) { (int) (u * 6), (int) (u * 6), sw, sh };
+	case TP_R: return (SDL_Rect) { r.w - (int) (u * 6) - sw, (int) (u * 6), sw, sh };
+	case TP_SELECT: return (SDL_Rect) { r.w / 2 - pw - (int) (u * 4), bottom - ph, pw, ph };
+	default: return (SDL_Rect) { r.w / 2 + (int) (u * 4), bottom - ph, pw, ph };
+	}
+}
+
+/* what a finger at (x, y) presses: a button's keys, or 0 */
+static uint32_t touch_keys_at(int scr, int x, int y) {
+	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START };
+	for (int b = 0; b < TP_N; ++b) {
+		SDL_Rect r = touch_rect(scr, b);
+		/* (a little slack round each, for thumbs) */
+		int pad = r.w / 6;
+		if (x < r.x - pad || x >= r.x + r.w + pad || y < r.y - pad || y >= r.y + r.h + pad) continue;
+		if (b != TP_DPAD) return key[b];
+		/* the D-pad: by the angle from its middle, eight ways, nothing right at the middle */
+		float dx = x - (r.x + r.w / 2.0f), dy = y - (r.y + r.h / 2.0f);
+		if (dx * dx + dy * dy < (r.w / 10.0f) * (r.w / 10.0f)) return 0;
+		float a = atan2f(dy, dx) * 180.0f / (float) M_PI; /* (0 right, 90 down) */
+		uint32_t k = 0;
+		if (a > -67.5f && a < 67.5f) k |= K_RIGHT;
+		if (a > 112.5f || a < -112.5f) k |= K_LEFT;
+		if (a > 22.5f && a < 157.5f) k |= K_DOWN;
+		if (a < -22.5f && a > -157.5f) k |= K_UP;
+		return k | 0x80000000u; /* (high bit: on the pad, even with no direction yet) */
+	}
+	return 0;
+}
+
+static bool touch_hit(int scr, int x, int y) {
+	return touch_active() && scr == ui_touch_screen() && touch_keys_at(scr, x, y) != 0;
+}
+
+/* each frame: the keys every finger on a button holds */
+static void touch_step(void) {
+	touchKeys = 0;
+	if (!touch_active()) return;
+	int ts = ui_touch_screen();
+	Pointer f[10];
+	int n = ui_fingers(f, 10);
+	for (int i = 0; i < n; ++i)
+		if (f[i].screen == ts) touchKeys |= touch_keys_at(ts, f[i].x, f[i].y);
+	touchKeys &= 0x3FF;
+	static uint32_t was;
+	if (touchKeys != was && debug) fprintf(stderr, "frame %llu: on-screen buttons hold %03x\n", (unsigned long long) sec.frame, touchKeys);
+	was = touchKeys;
+}
+
+static void draw_touch_pad(void) {
+	bool on = touch_active();
+	if (on != touchShownLast) fprintf(stderr, "on-screen buttons: %s (%s, %d controller(s))\n", on ? "shown" : "hidden", cfg->touchPad, ui_controllers());
+	touchShownLast = on;
+	if (!on) return;
+	int ts = ui_touch_screen();
+	SDL_Color face = { 255, 255, 255, 54 }, lit = { 255, 255, 255, 120 }, ink = { 255, 255, 255, 170 };
+	/* the D-pad: a cross, its arms lit as they're held */
+	SDL_Rect d = touch_rect(ts, TP_DPAD);
+	int t = d.w / 3;
+	SDL_Rect arm[4] = { { d.x + t, d.y, t, t }, { d.x + t, d.y + 2 * t, t, t }, { d.x, d.y + t, t, t }, { d.x + 2 * t, d.y + t, t, t } };
+	uint32_t armKey[4] = { K_UP, K_DOWN, K_LEFT, K_RIGHT };
+	ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + t, t, t }, face, 0);
+	for (int i = 0; i < 4; ++i) ui_fill_round(ts, arm[i], (touchKeys & armKey[i]) ? lit : face, t / 5);
+	static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START" };
+	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START };
+	for (int b = TP_A; b < TP_N; ++b) {
+		SDL_Rect r = touch_rect(ts, b);
+		bool round = b == TP_A || b == TP_B;
+		ui_fill_round(ts, r, (touchKeys & key[b]) ? lit : face, round ? r.w / 2 : r.h / 2);
+		ui_font_text(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2, round ? r.h / 3 : r.h * 2 / 5, label[b], ink, 0);
+	}
+}
+
 static void draw_bar(void) {
 	static bool wasShown;
 	barShown = barOpen ? SDL_min(1.0f, barShown + 0.25f) : SDL_max(0.0f, barShown - 0.25f);
@@ -3501,6 +3604,68 @@ static uint32_t fb_keys_in(const bool* now, bool faces) {
 	return keys;
 }
 
+/* GBA Duo: Controls > Assign buttons: each GBA button in turn, "press the button for GBA A", as
+ * Dolphin's mapping does. The button pressed gives that GBA button (button_right ... in the
+ * settings, written as the rows above write them), and no other button gives it any more.
+ * START skips one (it keeps its buttons), SELECT gives up (nothing is written). */
+static bool asgOpen, asgArmed;
+static int asgStep, asgMap[FB_COUNT];
+static const int asgOrder[] = { FG_A, FG_B, FG_L, FG_R, FG_UP, FG_DOWN, FG_LEFT, FG_RIGHT };
+#define ASG_N ((int) (sizeof(asgOrder) / sizeof(*asgOrder)))
+
+static void asg_open(void) {
+	asgOpen = true, asgArmed = false, asgStep = 0;
+	memcpy(asgMap, fbMap, sizeof(asgMap));
+}
+
+static void commit_current(const char* key);
+static void setting_applied(const Setting* st);
+static void asg_input(void) {
+	int phys[FB_COUNT] = { cfg->abSwap ? B_B : B_A, cfg->abSwap ? B_A : B_B, B_X, B_Y, B_L, B_R, B_UP, B_DOWN, B_LEFT, B_RIGHT };
+	if (!asgArmed) {
+		/* (the press that opened it, still held: wait for every button to come up) */
+		bool held = btnNow[B_START] || btnNow[B_SELECT];
+		for (int i = 0; i < FB_COUNT; ++i) held |= btnNow[phys[i]];
+		if (!held) asgArmed = true;
+		return;
+	}
+	if (btn_pressed(B_SELECT)) {
+		asgOpen = false;
+		snprintf(menuNote, sizeof(menuNote), "%s", tr("Assigning buttons given up: nothing changed"));
+		return;
+	}
+	if (btn_pressed(B_START)) ++asgStep;
+	else
+		for (int i = 0; i < FB_COUNT; ++i) {
+			if (!btn_pressed(phys[i])) continue;
+			int g = asgOrder[asgStep];
+			for (int j = 0; j < FB_COUNT; ++j)
+				if (asgMap[j] == g) asgMap[j] = FG_NONE;
+			asgMap[i] = g;
+			++asgStep;
+			break;
+		}
+	if (asgStep < ASG_N) return;
+	asgOpen = false;
+	for (int i = 0; i < FB_COUNT; ++i) {
+		snprintf(cfg->faceBtn[i], sizeof(cfg->faceBtn[i]), "%s", fgNames[asgMap[i]]);
+		char key[32];
+		snprintf(key, sizeof(key), "button_%s", fbNames[i]);
+		commit_current(key);
+	}
+	setting_applied(config_setting("button_right"));
+	snprintf(menuNote, sizeof(menuNote), "%s", tr("Buttons assigned"));
+	fprintf(stderr, "buttons assigned: %s\n", fb_describe());
+}
+
+static const char* asg_phys_label(int i) {
+	char key[32];
+	snprintf(key, sizeof(key), "button_%s", fbNames[i]);
+	const Setting* st = config_setting(key);
+	return st ? tr(st->label) : fbNames[i];
+}
+
+
 
 static const char* scale_label(const char* scale) {
 	return !strcmp(scale, "fit")       ? N_("Scale: Full Width"):
@@ -3632,6 +3797,28 @@ static const char* dolphin_row_text(char* val, size_t len) {
 	return note;
 }
 
+static void draw_assign(int scr, const MenuGeom* mg) {
+	/* GBA Duo: Assign buttons, over the rows */
+	SDL_Rect a = srow_rect(scr, 1), z = srow_rect(scr, SDL_min(rowN[curPage], ROW_VIS));
+	SDL_Rect r = { a.x, a.y, a.w, z.y + z.h - a.y };
+	ui_fill_round(scr, r, (SDL_Color) { 14, 12, 30, 250 }, mg->rad);
+	int cap = mg->cap, cx = r.x + r.w / 2;
+	char line[160];
+	if (asgStep < ASG_N) snprintf(line, sizeof(line), tr("Press the button for %s"), fgLabels[asgOrder[asgStep]]);
+	ui_font_text(scr, TF_BOLD, cx, r.y + cap * 3, cap * 3 / 2, line, C_GOLD, 0);
+	int y = r.y + cap * 6;
+	for (int k = 0; k < ASG_N; ++k) {
+		int g = asgOrder[k];
+		const char* by = NULL;
+		for (int i = 0; i < FB_COUNT; ++i)
+			if (asgMap[i] == g) by = asg_phys_label(i);
+		snprintf(line, sizeof(line), "%s:  %s", fgLabels[g], by ? by : tr("Nothing"));
+		ui_font_text(scr, TF_BOLD, cx, y, cap * 9 / 10, line, k == asgStep ? C_TEXT : k < asgStep ? C_GOLD : C_DIS, 0);
+		y += cap * 2;
+	}
+	ui_font_text(scr, TF_BOLD, cx, r.y + r.h - cap * 2, cap * 4 / 5, tr("START: skip this one. SELECT: give up."), (SDL_Color) { 190, 186, 205, 255 }, 0);
+}
+
 static void draw_rows_page(int scr, const MenuGeom* mg) {
 	int cap = mg->cap, rad = mg->rad, n = rowN[curPage];
 	/* the bar */
@@ -3664,6 +3851,12 @@ static void draw_rows_page(int scr, const MenuGeom* mg) {
 			ui_font_text(scr, TF_BOLD, bx, cy, cap, "‹", sel ? C_TEXT : C_DIS, 1);
 			rowBack[i] = (SDL_Rect) { bx - cap * 2, r.y, cap * 3, r.h };
 			if (sel) note = dn;
+			continue;
+		}
+		if (!strcmp(key, "@assign")) {
+			ui_font_text(scr, TF_BOLD, r.x + mg->pad, cy, lc, tr("Assign buttons"), C_TEXT, -1);
+			ui_font_text(scr, TF_BOLD, r.x + r.w - mg->pad, cy, cap, "›", sel ? C_TEXT : C_DIS, 1);
+			if (sel) note = N_("Each GBA button in turn: press the button that should give it, as in Dolphin");
 			continue;
 		}
 		if (key[0] == '@') {
@@ -3741,6 +3934,7 @@ static void draw_rows_page(int scr, const MenuGeom* mg) {
 		ui_fill_round(scr, (SDL_Rect) { last.x, ny - nh / 2, last.w, nh }, (SDL_Color) { 8, 6, 18, 245 }, rad);
 		ui_font_text(scr, TF_BOLD, screens[scr].rect.w / 2, ny, nc, note, noteGold ? C_GOLD : (SDL_Color) { 190, 186, 205, 255 }, 0);
 	}
+	if (asgOpen) draw_assign(scr, mg);
 }
 
 /* The tabs' pictures, drawn from rectangles on a 24 x 24 grid (nothing to
@@ -6216,6 +6410,10 @@ static void row_change(const char* key, int dir, bool all) {
 		dolphin_row_step(dir);
 		return;
 	}
+	if (!strcmp(key, "@assign")) {
+		asg_open();
+		return;
+	}
 	if (!strcmp(key, "@overlay")) {
 		ovlOpen = true;
 		ovlSel = 0;
@@ -7149,6 +7347,8 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 #ifdef DLINK
 	if (!emu_is_gb(&emu)) ROW(PG_CONTROLS, "@dolphin"), dlink_start(); /* (GBA Duo: the Dolphin link first, where it's seen; docs/DOLPHIN-LINK.md) */
 #endif
+	ROW(PG_CONTROLS, "@assign");        /* (GBA Duo: Assign buttons) */
+	ROW(PG_CONTROLS, "touch_controls"); /* (GBA Duo: On-screen buttons) */
 	ROW(PG_CONTROLS, "left_stick_dpad");
 	ROW(PG_CONTROLS, "ab_swap");
 	ROW(PG_CONTROLS, "button_right");
@@ -7368,6 +7568,15 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 				 * finger lifts without having swiped) */
 				int ts = ui_touch_screen();
 				float u = ui_px(ts);
+				{
+					/* GBA Duo: a finger that went down on an on-screen button is the game's, to its lift */
+					static bool onPad;
+					if (p.kind == 1) onPad = touch_hit(p.screen, p.x, p.y);
+					if (onPad) {
+						if (p.kind == 2) onPad = false;
+						continue;
+					}
+				}
 				if (ww_pointer(&p)) continue; /* WarioWare: Twisted!'s dial and buttons */
 				if (!tbDown && tilt_pointer(&p)) continue; /* GB-17: a Game Boy tilt cartridge's drag (and taps) */
 				if (p.kind == 1 && toggle_btn_hit(p.screen, p.x, p.y)) {
@@ -7620,6 +7829,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 				}
 				continue;
 			}
+			if (asgOpen) continue; /* (GBA Duo: Assign buttons takes the buttons only) */
 			if (ovlOpen) {
 				if (p.kind == 1) {
 					ignorePointerUp = false;
@@ -7915,6 +8125,8 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 			else if (btn_pressed(B_A)) ovl_activate(ovlSel, 1);
 			else if (btn_pressed(B_B)) ovlOpen = false;
 			else if (btn_pressed(B_START)) ovl_close_all(), menuOpen = false;
+		} else if (menuOpen && asgOpen) {
+			asg_input(); /* (GBA Duo: Assign buttons) */
 		} else if (menuOpen && cheatsOpen) {
 			/* D-pad repeats while held */
 			static int held[2];
@@ -8014,6 +8226,8 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 			}
 		}
 		keys |= build_keys(btnNow, modBtn, modIsGame, ffMod, comboHold);
+		touch_step();
+		keys |= touchKeys; /* (GBA Duo: the on-screen buttons) */
 		if (modPulse > 0) keys |= modBtn == B_START ? K_START : K_SELECT, --modPulse;
 		if (comboPulse[0] > 0) keys |= K_SELECT, --comboPulse[0];
 		if (comboPulse[1] > 0) keys |= K_START, --comboPulse[1];
@@ -8237,6 +8451,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 			if (barOpen && !cfg->barPinned && barGesture == G_NONE && SDL_GetTicks() - barSince > 5000) bar_close();
 			draw_rewind();
 			draw_hint(); /* (under the bar, as it comes up) */
+			draw_touch_pad(); /* (GBA Duo: under the quick bar) */
 			draw_bar();
 			draw_toggle_btn();
 			/* (the keeper: the game and its sound go on if this is held up; not

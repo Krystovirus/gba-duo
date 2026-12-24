@@ -117,7 +117,8 @@ void config_defaults(Config* c) {
 	strcpy(c->gbPalette, "own");
 	strcpy(c->gbCorrection, "same");
 	strcpy(c->gbGhosting, "same");
-	strcpy(c->wideView, "auto"); /* (GBA Duo: WV-1) */
+	strcpy(c->wideView, "auto");
+	strcpy(c->touchPad, "auto"); /* (GBA Duo) */ /* (GBA Duo: WV-1) */
 	strcpy(c->gbShader, "same");
 	strcpy(c->gbDual, "colour");
 	strcpy(c->gbBorder, "none");
@@ -184,6 +185,7 @@ static bool set_option(Config* c, const char* key, const char* val) {
 	STR("gb_correction", gbCorrection)
 	STR("gb_ghosting", gbGhosting)
 	STR("wide_view", wideView)
+	STR("touch_controls", touchPad)
 	STR("gb_shader", gbShader)
 	STR("gb_dual", gbDual)
 	STR("gb_border", gbBorder)
@@ -456,6 +458,7 @@ static const char* const perGameKeys[] = {
 	"fast_forward", "ff_speed", "ff_mute", "ff_rewind_signs", "cpu_boost", "ab_swap", "show_fps", "audio_latency", "screen_match", "screen_placement",
 	"save_on_quit", "auto_load", "left_stick_dpad", "pause_menu", "turbo_rate", "rumble_strength", "game_boy_player", "brightness_top", "brightness_bottom", "button_right", "button_bottom", "button_top", "button_left",
 	"button_l", "button_r", "button_dpad_up", "button_dpad_down", "button_dpad_left", "button_dpad_right",
+	"wide_view", "touch_controls", /* (GBA Duo) */
 };
 
 bool config_key_per_game(const char* key) {
@@ -635,6 +638,7 @@ static const SettingChoice chGbPalette[] = {
 static const SettingChoice chGbBorder[] = { { "none", "None", 0 }, { "sgb", "Super Game Boy", 0 } };
 static const SettingChoice chGbDual[] = { { "colour", "In colour", 0 }, { "mono", "In monochrome", 0 } };
 static const SettingChoice chGbCorrection[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "gbc", "Game Boy Color", 0 }, { "gba", "Game Boy Advance", 0 } };
+static const SettingChoice chTouchPad[] = { { "auto", "Without a controller", 0 }, { "on", "On", 0 }, { "off", "Off", 0 } };
 static const SettingChoice chWide[] = { { "off", "Off", 0 }, { "auto", "Auto", 0 }, { "on", "16:9 (experimental)", 0 } };
 static const SettingChoice chGbGhosting[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "light", "Light", 0 }, { "smart", "Smart", 0 }, { "strong", "Strong", 0 } };
 static const SettingChoice chGbShader[] = { { "same", "As GBA", 0 }, { "off", "Off", 0 }, { "grid", "LCD Grid", 0 }, { "scanlines", "Scanlines", 0 }, { "soft", "Soft Cells", 0 }, { "dots", "Dot matrix", 0 } };
@@ -717,6 +721,7 @@ static const Setting settingsTable[] = {
 	{ "left_stick_dpad", "Left stick as D-pad", SF_BOOL, OFFB(leftStickDpad), ARR(chOnOff), 0, 0, 0, NULL, "Off: the left stick does nothing in games." },
 	{ "pause_menu", "In-game pause menu", SF_BOOL, OFFB(menuHomeOnly), ARR(chPauseMenu), 0, 0, 0, NULL, "What opens this menu during a game. HOME key only: a touch on the screen doesn't pause the game." },
 	{ "ab_swap", "A and B buttons", SF_BOOL, OFFB(abSwap), ARR(chAB), 0, 0, 0, NULL, "GBA A on the right button, or on the bottom one." },
+	{ "touch_controls", "On-screen buttons", SF_STR, OFFB(touchPad), ARR(chTouchPad), 0, 0, 0, NULL, "The GBA's buttons drawn on the touch screen. Without a controller: only while no controller is connected." },
 	{ "button_right", "A (right) button", SF_STR, OFFB(faceBtn[0]), ARR(chFace), 0, 0, 0, NULL, "What the right face button gives the game." },
 	{ "button_bottom", "B (bottom) button", SF_STR, OFFB(faceBtn[1]), ARR(chFace), 0, 0, 0, NULL, "What the bottom face button gives the game." },
 	{ "button_top", "X (top) button", SF_STR, OFFB(faceBtn[2]), ARR(chFace), 0, 0, 0, NULL, "What the top face button gives the game." },

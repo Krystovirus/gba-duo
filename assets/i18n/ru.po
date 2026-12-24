@@ -4518,3 +4518,30 @@ msgstr "Авто"
 
 msgid "The game drawn 16:9: what lies past the screen's edges is drawn too. Auto: only in games where that works. 16:9: in every game but those that show leftovers at the edges."
 msgstr "Игра в 16:9: дорисовывается и то, что за краями экрана. Авто: только в играх, где это работает. 16:9: во всех играх, кроме тех, где по краям мусор."
+
+msgid "Assign buttons"
+msgstr "Назначить кнопки"
+
+msgid "Each GBA button in turn: press the button that should give it, as in Dolphin"
+msgstr "По очереди для каждой кнопки GBA: нажми кнопку, которая будет её давать, как в Dolphin"
+
+msgid "Press the button for %s"
+msgstr "Нажми кнопку для %s"
+
+msgid "START: skip this one. SELECT: give up."
+msgstr "START — пропустить эту. SELECT — отменить."
+
+msgid "Assigning buttons given up: nothing changed"
+msgstr "Назначение отменено: ничего не изменилось"
+
+msgid "Buttons assigned"
+msgstr "Кнопки назначены"
+
+msgid "On-screen buttons"
+msgstr "Экранные кнопки"
+
+msgid "Without a controller"
+msgstr "Без контроллера"
+
+msgid "The GBA's buttons drawn on the touch screen. Without a controller: only while no controller is connected."
+msgstr "Кнопки GBA на сенсорном экране. «Без контроллера»: только пока контроллер не подключён."

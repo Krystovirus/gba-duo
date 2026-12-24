@@ -93,6 +93,8 @@ void ui_left_stick(float* x, float* y); /* (-1 to 1, right and down positive: GB
 /* The pixels per inch of each screen, if known (0 if not). */
 float ui_screen_ppi(int screen);
 int ui_touch_screen(void); /* index into screens[] */
+int ui_fingers(Pointer* out, int max); /* GBA Duo: every finger down now (kind 0), for the on-screen buttons */
+int ui_controllers(void);                /* GBA Duo: game controllers open now */
 int ui_other_screen(void); /* the non-touch screen, or the touch screen if there's only one */
 
 /* Pump SDL events. Returns false when the app should quit. Pointer events are
