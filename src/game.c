@@ -2882,11 +2882,16 @@ static void frame_layout(int scr, Frame* F) {
 		int pw = SDL_min(sideW * 45 / 100, H * 22 / 100), ph = SDL_max(H * 6 / 100, 12);
 		F->btn[TP_SELECT] = (SDL_Rect) { lx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
 		F->btn[TP_START] = (SDL_Rect) { rx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
-		F->btn[TP_MENU] = (SDL_Rect) { rx - pw / 2, H * 4 / 100, pw, ph };
+		{
+			/* (inside the flat of the body, below the shaded curve along the top: frame_bevel's E) */
+			int E = SDL_max(8, SDL_min(W, H) * 7 / 100);
+			int mx = SDL_min(rx - pw / 2, W - E - pw - E / 2);
+			F->btn[TP_MENU] = (SDL_Rect) { mx, E + E / 2, pw, ph };
+		}
 		if (F->style == FS_GBA) {
 			int lw = sideW * 70 / 100, lh = SDL_max(H * 11 / 100, 16);
-			F->btn[TP_L] = (SDL_Rect) { lx - lw / 2, H * 19 / 100, lw, lh };
-			F->btn[TP_R] = (SDL_Rect) { rx - lw / 2, H * 19 / 100, lw, lh };
+			F->btn[TP_L] = (SDL_Rect) { lx - lw / 2, H * 21 / 100, lw, lh };
+			F->btn[TP_R] = (SDL_Rect) { rx - lw / 2, H * 21 / 100, lw, lh };
 		}
 	}
 }
