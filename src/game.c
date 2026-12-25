@@ -2917,33 +2917,22 @@ static SDL_Color shade(SDL_Color c, int d) {
 	return (SDL_Color) { (Uint8) SDL_clamp(c.r + d, 0, 255), (Uint8) SDL_clamp(c.g + d, 0, 255), (Uint8) SDL_clamp(c.b + d, 0, 255), c.a };
 }
 
-/* the body's outline, `dy` lower, in one colour: portrait, a rounded slab, a Game Boy's with its
- * big round corner at the bottom right; landscape, a long rounded body, a GBA's with rounder,
- * taller wings either side */
-static void frame_shape(int ts, const Frame* F, int W, int H, int dy, SDL_Color c) {
-	int in = SDL_max(2, SDL_min(W, H) / 60);
-	SDL_Rect r = { in, in + dy, W - 2 * in, H - 2 * in };
-	if (F->portrait) {
-		int rad = W * 7 / 100;
-		ui_fill_round(ts, r, c, rad);
-		if (F->style == FS_GB || F->style == FS_GBC) {
-			/* the bottom right corner much rounder */
-			int R = W * (F->style == FS_GB ? 24 : 14) / 100;
-			ui_fill(ts, (SDL_Rect) { r.x + r.w - R, r.y + r.h - R, R, R }, (SDL_Color) { 14, 14, 18, 255 });
-			ui_fill_round(ts, (SDL_Rect) { r.x + r.w - 2 * R, r.y + r.h - 2 * R, 2 * R, 2 * R }, c, R);
-		}
-		return;
+/* the body over the whole screen, its edges shaded darker towards the screen's border in steps
+ * (rounded rects, each a little lighter and further in) so it looks curved over at the sides; a
+ * thin light where the curve meets the flat, lit from above */
+static void frame_bevel(int ts, int W, int H, SDL_Color b) {
+	ui_fill(ts, (SDL_Rect) { 0, 0, W, H }, shade(b, -62));
+	int E = SDL_max(8, SDL_min(W, H) * 7 / 100), N = 16;
+	for (int i = 1; i <= N; ++i) {
+		float f = (float) i / N;
+		int in = (int) (E * f);
+		int d = (int) (-62 * (1.0f - sqrtf(f)));
+		ui_fill_round(ts, (SDL_Rect) { in, in, W - 2 * in, H - 2 * in }, shade(b, d), E);
 	}
-	if (F->style == FS_GBA) {
-		int sideW = F->bezel.x;
-		int mid = H * 10 / 100;
-		ui_fill_round(ts, (SDL_Rect) { sideW / 2, r.y + mid / 2, W - sideW, r.h - mid }, c, H * 12 / 100);
-		int lw = sideW + sideW / 3;
-		ui_fill_round(ts, (SDL_Rect) { r.x, r.y, lw, r.h }, c, SDL_min(lw / 2, H * 30 / 100));
-		ui_fill_round(ts, (SDL_Rect) { r.x + r.w - lw, r.y, lw, r.h }, c, SDL_min(lw / 2, H * 30 / 100));
-	} else {
-		ui_fill_round(ts, r, c, H * 14 / 100);
-	}
+	/* the light: a lighter band along the top inside the curve, the rest the body */
+	ui_fill_round(ts, (SDL_Rect) { E, E, W - 2 * E, H - 2 * E }, shade(b, 14), E);
+	int t = SDL_max(2, E / 6);
+	ui_fill_round(ts, (SDL_Rect) { E, E + t, W - 2 * E, H - 2 * E - t }, b, E);
 }
 
 /* the body and the screen's bezel, under the game's picture */
@@ -2955,11 +2944,7 @@ static void frame_draw_back(void) {
 	static const SDL_Color body[3] = { { 92, 72, 170, 255 }, { 196, 194, 186, 255 }, { 38, 104, 196, 255 } };
 	static const SDL_Color bez[3] = { { 34, 32, 44, 255 }, { 112, 114, 128, 255 }, { 30, 30, 38, 255 } };
 	SDL_Color b = body[F->style];
-	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, r.h }, (SDL_Color) { 14, 14, 18, 255 });
-	int drop = SDL_max(3, SDL_min(r.w, r.h) / 120);
-	frame_shape(ts, F, r.w, r.h, drop, shade(b, -45)); /* (its shadow, then the body: rounded, with a lit top edge) */
-	frame_shape(ts, F, r.w, r.h, 0, shade(b, 30));
-	frame_shape(ts, F, r.w, r.h, drop / 2 + 1, b);
+	frame_bevel(ts, r.w, r.h, b);
 	int rad = F->bezel.w / 18;
 	ui_fill_round(ts, (SDL_Rect) { F->bezel.x, F->bezel.y + 2, F->bezel.w, F->bezel.h }, shade(b, -40), rad);
 	ui_fill_round(ts, F->bezel, bez[F->style], rad);
