@@ -13,8 +13,11 @@
  *   here -> Dolphin: "GBA-DUO-SCREEN 1\nname=<device>\nport=0\n\n", then 'K' + u16 keys
  *                    (GBA key bits) when they change and every 100 ms
  *   Dolphin -> here: 'H' + port (1-4), or 'N' (no GBA (Integrated) free); then
- *                    'F' + u16 width + u16 height + u32 size + zlib of width*height BGR555 u16
- * (little-endian). */
+ *                    'F' + u16 width + u16 height + u32 size + zlib of width*height BGR555 u16, and
+ *                    'A' + u32 sample rate + u16 frames + frames x 2 s16: the GBA's sound
+ * (little-endian). Keys go out the moment they change (the game's thread wakes this one), the
+ * newest picture is shown at the next frame, and the sound goes into this core's audio buffer,
+ * resampled to its rate, a quarter of a second at most kept. */
 #include "dremote.h"
 
 #ifdef DREMOTE
@@ -35,6 +38,8 @@
 #include <time.h>
 #include <unistd.h>
 #include <zlib.h>
+#include <mgba-util/audio-buffer.h>
+#include <mgba/core/core.h>
 #ifdef __ANDROID__
 #include <sys/system_properties.h>
 #include "android.h"
@@ -53,8 +58,12 @@ static struct {
 	uint32_t frame[GBA_W * GBA_H]; /* the newest picture (XBGR8888), for the game's thread */
 	bool fresh;                    /* not shown yet */
 	int port;                      /* the GameCube port held (1-4), 0: none yet */
+	int16_t* audio;                /* sound not played yet (stereo), and its rate */
+	size_t audioN, audioCap;
+	unsigned audioRate;
+	int wake[2];                   /* (the game's thread wakes the link's when the keys change) */
 	char status[200];
-} R = { .lock = PTHREAD_MUTEX_INITIALIZER };
+} R = { .lock = PTHREAD_MUTEX_INITIALIZER, .wake = { -1, -1 } };
 
 static double now_s(void) {
 	struct timespec ts;
@@ -135,8 +144,13 @@ static void session(const char* ip, int port) {
 			if (!send_all(fd, m, 3)) break;
 			lastKeys = k, lastSend = t;
 		}
-		struct pollfd pf = { fd, POLLIN, 0 };
-		if (poll(&pf, 1, 20) == 1) {
+		struct pollfd pf[2] = { { fd, POLLIN, 0 }, { R.wake[0], POLLIN, 0 } };
+		poll(pf, R.wake[0] >= 0 ? 2 : 1, 8);
+		if (R.wake[0] >= 0 && (pf[1].revents & POLLIN)) {
+			char b[64];
+			while (read(R.wake[0], b, sizeof(b)) > 0) {}
+		}
+		if (pf[0].revents & (POLLIN | POLLHUP | POLLERR)) {
 			if (have == cap) {
 				cap *= 2;
 				uint8_t* n = realloc(in, cap);
@@ -166,6 +180,27 @@ static void session(const char* ip, int port) {
 				snprintf(s, sizeof(s), tr("Dolphin's GBA on GameCube port %d"), in[at + 1]);
 				set_status(s);
 				held = true, at += 2;
+				continue;
+			}
+			if (in[at] == 'A') { /* the GBA's sound */
+				if (have - at < 7) break;
+				unsigned rate = in[at + 1] | in[at + 2] << 8 | in[at + 3] << 16 | (unsigned) in[at + 4] << 24;
+				size_t frames = in[at + 5] | in[at + 6] << 8;
+				if (have - at < 7 + frames * 4) break;
+				pthread_mutex_lock(&R.lock);
+				size_t most = (rate ? rate : 32768) / 4 * 2; /* (a quarter of a second, stereo) */
+				if (R.audioCap < most + frames * 2) {
+					int16_t* n = realloc(R.audio, (most + frames * 2) * sizeof(int16_t));
+					if (n) R.audio = n, R.audioCap = most + frames * 2;
+				}
+				if (R.audio && R.audioN + frames * 2 <= R.audioCap) {
+					memcpy(R.audio + R.audioN, in + at + 7, frames * 4);
+					R.audioN += frames * 2;
+					if (R.audioN > most) memmove(R.audio, R.audio + (R.audioN - most), most * sizeof(int16_t)), R.audioN = most;
+				}
+				R.audioRate = rate;
+				pthread_mutex_unlock(&R.lock);
+				at += 7 + frames * 4;
 				continue;
 			}
 			if (in[at] != 'F') { /* (out of step: start again) */
@@ -242,13 +277,43 @@ static void* remote_thread(void* arg) {
 
 /* in place of the core's frame: the keys out, the newest picture in */
 static void remote_frame(Emu* e, uint32_t keys) {
-	atomic_store(&R.keys, keys & 0x3ff);
+	unsigned was = atomic_exchange(&R.keys, keys & 0x3ff);
+	if (was != (keys & 0x3ff) && R.wake[1] >= 0) {
+		char c = 1;
+		(void) !write(R.wake[1], &c, 1); /* (out now, not at the link's next look) */
+	}
+	static int16_t out[4096 * 2];
+	size_t outN = 0;
+	unsigned rate = 0;
 	pthread_mutex_lock(&R.lock);
 	if (R.fresh) {
 		emu_fb_set(e, R.frame);
 		R.fresh = false;
 	}
+	/* the sound that came, into this core's buffer at its rate (nearest sample: a GBA's sound is
+	 * 32768 Hz both ends as a rule, so this mostly copies) */
+	unsigned want = e->core ? e->core->audioSampleRate(e->core) : 0;
+	if (R.audioN && want) {
+		rate = R.audioRate ? R.audioRate : 32768;
+		size_t inFrames = R.audioN / 2;
+		size_t frames = rate == want ? inFrames : (size_t) ((double) inFrames * want / rate);
+		if (frames > 4096) frames = 4096;
+		for (size_t i = 0; i < frames; ++i) {
+			size_t src = rate == want ? i : (size_t) ((double) i * rate / want);
+			if (src >= inFrames) src = inFrames - 1;
+			out[2 * i] = R.audio[2 * src], out[2 * i + 1] = R.audio[2 * src + 1];
+		}
+		outN = frames;
+		R.audioN = 0;
+	}
 	pthread_mutex_unlock(&R.lock);
+	if (outN && e->core) {
+		struct mAudioBuffer* ab = e->core->getAudioBuffer(e->core);
+		if (ab) mAudioBufferWrite(ab, out, outN);
+	}
+	static size_t total, calls;
+	total += outN;
+	if (++calls % 120 == 0 && getenv("GBADS_DEBUG")) fprintf(stderr, "gba inside dolphin: %zu sound frames in 2 s (rate %u, here %u)\n", total, rate, want), total = 0;
 }
 
 void dremote_want(bool on) {
@@ -273,6 +338,11 @@ void dremote_begin(Emu* e) {
 	emu_fb_set(e, R.frame);
 	e->frameHook = remote_frame;
 	pthread_mutex_lock(&R.lock);
+	if (R.wake[0] < 0 && pipe(R.wake) == 0) {
+		fcntl(R.wake[0], F_SETFL, O_NONBLOCK);
+		fcntl(R.wake[1], F_SETFL, O_NONBLOCK);
+	}
+	R.audioN = 0;
 	R.quit = false;
 	R.fresh = false;
 	R.status[0] = 0;

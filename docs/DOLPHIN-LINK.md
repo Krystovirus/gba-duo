@@ -78,6 +78,11 @@ connects to the beacon's `screen=` port (Dolphin Duo's GbaRemoteServer, TCP 5497
 - Dolphin -> here: `H` + the port held (or `N`: none free), then `F` + u16 width + u16 height +
   u32 size + zlib of width x height BGR555 pixels, when the picture changes and once a second.
 
-The beacon's `eports=` lists the ports set to GBA (Integrated). The GBA's sound plays on
-Dolphin's device for now. Tests: `GBADS_DOLREMOTE=1 GBADS_DOLPHIN=<address>` starts the
+- Dolphin -> here: `A` + u32 sample rate + u16 frames + s16 stereo samples: the GBA's sound
+  (Dolphin's mixer leaves it out while this device holds the GBA); it goes into this core's
+  audio buffer at the next frame, resampled to its rate.
+
+Keys go out the moment they change (the game's thread wakes the link's through a pipe), and
+the newest picture is shown at the next frame. The beacon's `eports=` lists the ports set to
+GBA (Integrated). Tests: `GBADS_DOLREMOTE=1 GBADS_DOLPHIN=<address>` starts the
 no-cartridge file given as GBA inside Dolphin.
