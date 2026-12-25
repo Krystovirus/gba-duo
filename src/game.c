@@ -2887,6 +2887,9 @@ static void frame_layout(int scr, Frame* F) {
 			int E = SDL_max(8, SDL_min(W, H) * 7 / 100);
 			int mx = SDL_min(rx - pw / 2, W - E - pw - E / 2);
 			F->btn[TP_MENU] = (SDL_Rect) { mx, E + E / 2, pw, ph };
+			/* room under the screen (a squarer display): there, between Select and Start */
+			SDL_Rect sel = F->btn[TP_SELECT];
+			if (sel.y >= F->bezel.y + F->bezel.h + ph / 3) F->btn[TP_MENU] = (SDL_Rect) { W / 2 - pw / 2, sel.y, pw, ph };
 		}
 		if (F->style == FS_GBA) {
 			int lw = sideW * 70 / 100, lh = SDL_max(H * 11 / 100, 16);
