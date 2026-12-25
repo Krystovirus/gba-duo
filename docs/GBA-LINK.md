@@ -70,8 +70,10 @@ Two things make mGBA's cable run the same way on both devices:
   (then player 1 never sees player 2 ready).
 
 The network: UDP broadcasts on 54981 (`GBA-DUO-LINK 1`, with an id, the device's
-name, the game and its code, every 1.5 s; Android needs the multicast lock
-GbaDsActivity takes), the cable on TCP 54980 (messages: a type, a 4-byte length,
+name, the game and its code, every 1.5 s, and straight to each device heard;
+for 30 s after the start, and when A is pressed on GBA link with nothing found
+(`glink_search`), to every address of the device's networks too, `netsweep.h`;
+Android needs the multicast lock GbaDsActivity takes), the cable on TCP 54980 (messages: a type, a 4-byte length,
 the bytes: HELLO, ACCEPT, START (player 1's clock), BLOB (the ROM, the state),
 INPUT, HASH, BYE). If both devices ask each other at once, the one with the
 larger id accepts the other's asking.

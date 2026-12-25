@@ -27,6 +27,11 @@
 #include <sys/socket.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef __ANDROID__
+#include <sys/system_properties.h>
+#endif
+
+#include "netsweep.h"
 
 
 #define DATA_PORT 54970  /* Dolphin's "dolphin gba", 0xd6ba */
@@ -56,6 +61,8 @@ static struct {
 	bool chosen;   /* a Dolphin picked (in a game or in the game list): the cable goes in whenever a game runs */
 	bool inGame;   /* a GBA game is running (dlink_start..dlink_stop) */
 	double retryAt; /* the next try after one that failed */
+	bool wantSearch;    /* the menu asked for a search of the whole network (dlink_search) */
+	double searchUntil; /* (the thread's copy, for the menus) */
 } L = { .lock = PTHREAD_MUTEX_INITIALIZER, .cond = PTHREAD_COND_INITIALIZER, .readyData = -1, .readyClock = -1 };
 
 /* the game thread's own: the cable plugged into the core */
@@ -155,7 +162,16 @@ static void* link_thread(void* arg) {
 	}
 	/* queries go out from this socket too, so answers come back to it (Dolphin Duo answers to the sender) */
 	double lastQuery = 0;
+	char query[160], dev[64] = "";
+#ifdef __ANDROID__
+	__system_property_get("ro.product.model", dev);
+#endif
+	if (!dev[0] && gethostname(dev, sizeof(dev) - 1) != 0) snprintf(dev, sizeof(dev), "GBA Duo");
+	snprintf(query, sizeof(query), "GBA-DUO-QUERY 1\nname=%s\n", dev);
+	static Sweep sweep;
+	sweep_start(&sweep, now_s()); /* (a search of the whole network as the app starts, too) */
 	pthread_mutex_lock(&L.lock);
+	L.searchUntil = sweep.until;
 	while (!L.quit) {
 		if (L.wantDisconnect) L.wantDisconnect = false;
 		if (L.chosen && L.inGame && L.state == DL_FAILED && now_s() >= L.retryAt && L.readyData < 0) {
@@ -188,13 +204,27 @@ static void* link_thread(void* arg) {
 			}
 			continue;
 		}
+		bool search = L.wantSearch;
+		L.wantSearch = false;
+		/* (and straight to each Dolphin found, and the one picked: where broadcasts don't get through, the
+		 * answers to these keep it on the list after a search found it) */
+		char direct[DLINK_MAX_HOSTS + 1][48];
+		int nDirect = 0;
+		for (int i = 0; i < L.nFound; ++i) snprintf(direct[nDirect++], sizeof(direct[0]), "%s", L.found[i].h.ip);
+		if (L.chosen && L.wantIp[0]) snprintf(direct[nDirect++], sizeof(direct[0]), "%s", L.wantIp);
 		pthread_mutex_unlock(&L.lock);
 		if (s >= 0) {
 			double t = now_s();
+			if (search) {
+				sweep_start(&sweep, t);
+				fprintf(stderr, "dolphin link: searching the whole network\n");
+			}
 			if (t - lastQuery >= QUERY_EVERY) {
-				broadcast(s, "GBA-DUO-QUERY 1\n");
+				broadcast(s, query);
+				for (int i = 0; i < nDirect; ++i) send_to_ip(s, query, direct[i], DLINK_QUERY_PORT);
 				lastQuery = t;
 			}
+			sweep_step(&sweep, s, query, DLINK_QUERY_PORT, t);
 			struct pollfd p = { .fd = s, .events = POLLIN };
 			if (poll(&p, 1, 250) == 1) {
 				char buf[512];
@@ -212,6 +242,7 @@ static void* link_thread(void* arg) {
 			usleep(250000);
 		}
 		pthread_mutex_lock(&L.lock);
+		L.searchUntil = sweep.until;
 		double t = now_s();
 		for (int i = 0; i < L.nFound;) {
 			if (t - L.found[i].seen > HOST_TTL) L.found[i] = L.found[--L.nFound];
@@ -221,6 +252,21 @@ static void* link_thread(void* arg) {
 	pthread_mutex_unlock(&L.lock);
 	if (s >= 0) close(s);
 	return NULL;
+}
+
+void dlink_search(void) {
+	dlink_init();
+	pthread_mutex_lock(&L.lock);
+	L.wantSearch = true;
+	L.searchUntil = now_s() + SWEEP_SECS;
+	pthread_mutex_unlock(&L.lock);
+}
+
+static int search_left(void) {
+	pthread_mutex_lock(&L.lock);
+	double left = L.searchUntil - now_s();
+	pthread_mutex_unlock(&L.lock);
+	return left > 0 ? (int) (left + 0.999) : 0;
 }
 
 void dlink_init(void) {
@@ -403,7 +449,8 @@ void dlink_row_step(int dir, char* note, size_t len) {
 	DlinkHost h[DLINK_MAX_HOSTS + 1];
 	int cur, n = row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
 	if (!n) {
-		snprintf(note, len, "%s", tr("No Dolphin Duo found on this network yet"));
+		dlink_search();
+		snprintf(note, len, "%s", tr("Searching the whole network for Dolphin Duo..."));
 		return;
 	}
 	int next = ((cur + dir) % (n + 1) + n + 1) % (n + 1);
@@ -416,15 +463,20 @@ const char* dlink_row(char* val, size_t len) {
 	DlinkHost h[DLINK_MAX_HOSTS + 1];
 	int cur, n = row_choices(h, DLINK_MAX_HOSTS + 1, &cur);
 	DlinkState st = dlink_state();
+	int left = search_left();
+	char mine[96];
+	my_addresses(mine, sizeof(mine));
 	if (cur) snprintf(val, len, "%s", h[cur - 1].name);
-	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
+	else snprintf(val, len, "%s", n ? tr("Off") : left ? tr("Searching...") : tr("Search"));
 	if (st == DL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s (%s): the GameCube game sees this GBA on its port"), dlink_peer(), dlink_peer_ip());
 	else if (st == DL_CHOSEN) snprintf(note, sizeof(note), tr("%s picked: the cable goes in when a game starts (or GBA without a cartridge)"), dlink_peer());
 	else if (st == DL_CONNECTING) snprintf(note, sizeof(note), tr("Connecting to %s..."), dlink_peer());
 	else if (st == DL_FAILED && dlink_error()[0]) snprintf(note, sizeof(note), tr("%s (trying again)"), dlink_error());
 	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to link"), h[0].name, h[0].ip);
 	else if (n) snprintf(note, sizeof(note), tr("Found %d Dolphin Duo on this network: ‹ › to pick one"), n);
-	else snprintf(note, sizeof(note), "%s", tr("Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"));
+	else if (!mine[0]) snprintf(note, sizeof(note), "%s", tr("No network: connect this device to Wi-Fi (or to the other device's hotspot)"));
+	else if (left) snprintf(note, sizeof(note), tr("Searching the whole network (%d s)... This GBA Duo: %s. In Dolphin Duo: a port set to GBA (network), Find GBA Duo"), left, mine);
+	else snprintf(note, sizeof(note), tr("Not found. A: search again. This GBA Duo: %s; Dolphin Duo's port page shows its address: the first three numbers must match"), mine);
 	return note;
 }
 

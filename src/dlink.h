@@ -46,6 +46,7 @@ void dlink_stop(Emu* e);          /* the game ends: the cable comes out (the Dol
 const char* dlink_row(char* val, size_t len); /* the menus' row: its value, and its note */
 void dlink_row_step(int dir, char* note, size_t len);
 int dlink_hosts(DlinkHost* out, int max); /* the Dolphins found in the last few seconds */
+void dlink_search(void); /* look for Dolphin Duo across the whole network for 30 s (for routers that drop broadcasts) */
 void dlink_connect(const char* ip, const char* name); /* plug in (on the link's thread) */
 void dlink_disconnect(void);
 void dlink_service(Emu* e);       /* between frames, on the game's thread: attach, detach, notice a closed link */
@@ -63,6 +64,7 @@ static inline void dlink_start(void) {}
 static inline void dlink_stop(Emu* e) { (void) e; }
 static inline int dlink_hosts(DlinkHost* out, int max) { (void) out; (void) max; return 0; }
 static inline void dlink_connect(const char* ip, const char* name) { (void) ip; (void) name; }
+static inline void dlink_search(void) {}
 static inline void dlink_disconnect(void) {}
 static inline void dlink_service(Emu* e) { (void) e; }
 static inline DlinkState dlink_state(void) { return DL_OFF; }

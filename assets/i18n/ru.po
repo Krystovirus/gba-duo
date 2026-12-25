@@ -4671,3 +4671,27 @@ msgstr "Запускает GBA с пустым слотом, чтобы игра
 
 msgid "GBA without a cartridge"
 msgstr "GBA без картриджа"
+
+msgid "Search"
+msgstr "Искать"
+
+msgid "Searching the whole network for Dolphin Duo..."
+msgstr "Ищу Dolphin Duo по всей сети..."
+
+msgid "No network: connect this device to Wi-Fi (or to the other device's hotspot)"
+msgstr "Нет сети: подключи это устройство к Wi-Fi (или к точке доступа другого)"
+
+msgid "Searching the whole network (%d s)... This GBA Duo: %s. In Dolphin Duo: a port set to GBA (network), Find GBA Duo"
+msgstr "Ищу по всей сети (%d с)... Этот GBA Duo: %s. В Dolphin Duo: порт GBA (network) → Find GBA Duo"
+
+msgid "Not found. A: search again. This GBA Duo: %s; Dolphin Duo's port page shows its address: the first three numbers must match"
+msgstr "Не найден. A — искать снова. Этот GBA Duo: %s; адрес Dolphin Duo — на странице его порта: первые три числа должны совпадать"
+
+msgid "Searching the whole network for GBA Duo..."
+msgstr "Ищу GBA Duo по всей сети..."
+
+msgid "Searching the whole network (%d s)... This GBA Duo: %s. Open GBA Duo on the other devices too"
+msgstr "Ищу по всей сети (%d с)... Этот GBA Duo: %s. Открой GBA Duo и на других устройствах"
+
+msgid "Not found. A: search again (on the other device too). This GBA Duo: %s: the first three numbers must match the other's"
+msgstr "Не найден. A — искать снова (и на другом устройстве). Этот GBA Duo: %s: первые три числа должны совпадать с другим"

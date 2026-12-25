@@ -59,6 +59,7 @@ void glink_start(Emu* e, const char* rom, const char* stateDir, const char* titl
 void glink_stop(Emu* e);          /* the game ends: its cable comes out; the link itself stays, for the next game */
 int glink_peers(GlinkPeer* out, int max); /* the GBA Duos found in the last few seconds */
 void glink_pick(const char* ip, const char* name); /* ask that one (or accept its asking) */
+void glink_search(void); /* look for GBA Duo across the whole network for 30 s (for routers that drop broadcasts) */
 void glink_off(void);             /* the cable comes out */
 void glink_service(Emu* e);       /* between frames, on the game's thread (paused too) */
 GlinkState glink_state(void);
@@ -79,6 +80,7 @@ static inline void glink_start(Emu* e, const char* rom, const char* stateDir, co
 static inline void glink_stop(Emu* e) { (void) e; }
 static inline int glink_peers(GlinkPeer* out, int max) { (void) out; (void) max; return 0; }
 static inline void glink_pick(const char* ip, const char* name) { (void) ip; (void) name; }
+static inline void glink_search(void) {}
 static inline void glink_off(void) {}
 static inline void glink_service(Emu* e) { (void) e; }
 static inline GlinkState glink_state(void) { return GL_OFF; }

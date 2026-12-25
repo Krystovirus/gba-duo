@@ -38,6 +38,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include "netsweep.h"
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
@@ -99,6 +100,8 @@ static struct {
 	char dir[1024]; /* <state_dir>/link */
 	Found found[GLINK_MAX_PEERS];
 	int nFound;
+	bool wantSearch;    /* the menu asked for a search of the whole network (glink_search) */
+	double searchUntil; /* (the thread's copy, for the menus) */
 	int pend;      /* a device that connected and hasn't been accepted (-1: none) */
 	Hello pendHello;
 	bool pendHelloed;
@@ -247,11 +250,24 @@ static void device_name(char* out, size_t n) {
 	out[n - 1] = 0;
 }
 
+static Sweep sweep; /* (the link's thread's) */
+
+static void announce_msg(char* msg, size_t len) {
+	pthread_mutex_lock(&N.lock);
+	snprintf(msg, len, "GBA-DUO-LINK 1\nid=%u\nname=%s\ngame=%s\ncode=%s\n", N.myId, N.myName, N.myGame, N.myCode);
+	pthread_mutex_unlock(&N.lock);
+}
+
 static void announce(int s) {
 	char msg[256];
+	announce_msg(msg, sizeof(msg));
+	/* straight to each device heard, too: where broadcasts don't get through, a search finds one and this keeps it */
+	char direct[GLINK_MAX_PEERS][48];
+	int nDirect = 0;
 	pthread_mutex_lock(&N.lock);
-	snprintf(msg, sizeof(msg), "GBA-DUO-LINK 1\nid=%u\nname=%s\ngame=%s\ncode=%s\n", N.myId, N.myName, N.myGame, N.myCode);
+	for (int i = 0; i < N.nFound && nDirect < GLINK_MAX_PEERS; ++i) snprintf(direct[nDirect++], sizeof(direct[0]), "%s", N.found[i].p.ip);
 	pthread_mutex_unlock(&N.lock);
+	for (int i = 0; i < nDirect; ++i) send_to_ip(s, msg, direct[i], GLINK_UDP_PORT);
 	struct sockaddr_in to = { .sin_family = AF_INET, .sin_port = htons(GLINK_UDP_PORT) };
 	to.sin_addr.s_addr = htonl(INADDR_BROADCAST);
 	sendto(s, msg, strlen(msg), 0, (struct sockaddr*) &to, sizeof(to));
@@ -697,7 +713,9 @@ static void* net_thread(void* arg) {
 		}
 	}
 	double lastAnnounce = 0;
+	sweep_start(&sweep, now_s()); /* (a search of the whole network as the app starts, too) */
 	pthread_mutex_lock(&N.lock);
+	N.searchUntil = sweep.until;
 	while (!N.quit) {
 		if (N.wantOff) {
 			N.wantOff = false;
@@ -752,9 +770,22 @@ static void* net_thread(void* arg) {
 		pthread_mutex_unlock(&N.lock);
 
 		double t = now_s();
+		pthread_mutex_lock(&N.lock);
+		bool search = N.wantSearch;
+		N.wantSearch = false;
+		pthread_mutex_unlock(&N.lock);
+		if (search) {
+			sweep_start(&sweep, t);
+			fprintf(stderr, "gba link: searching the whole network\n");
+		}
 		if (u >= 0 && t - lastAnnounce >= ANNOUNCE_EVERY) {
 			announce(u);
 			lastAnnounce = t;
+		}
+		if (u >= 0 && sweep_on(&sweep, t)) {
+			char msg[256];
+			announce_msg(msg, sizeof(msg));
+			sweep_step(&sweep, u, msg, GLINK_UDP_PORT, t);
 		}
 		struct pollfd p[MAXP + 4];
 		int np = 0, iu = -1, il = -1, ip = -1, i0 = -1;
@@ -858,6 +889,7 @@ static void* net_thread(void* arg) {
 		}
 		pthread_mutex_lock(&N.lock);
 		t = now_s();
+		N.searchUntil = sweep.until;
 		for (int i = 0; i < N.nFound;) {
 			if (t - N.found[i].seen > PEER_TTL) N.found[i] = N.found[--N.nFound];
 			else ++i;
@@ -887,6 +919,14 @@ static void game_changed(void) {
 		send_msg(s, M_READY, m, sizeof(m), NULL, 0);
 		pthread_mutex_lock(&N.lock);
 	}
+}
+
+void glink_search(void) {
+	glink_init(NULL);
+	pthread_mutex_lock(&N.lock);
+	N.wantSearch = true;
+	N.searchUntil = now_s() + SWEEP_SECS;
+	pthread_mutex_unlock(&N.lock);
 }
 
 void glink_init(const char* stateDir) {
@@ -1588,7 +1628,8 @@ void glink_row_step(int dir, char* note, size_t len) {
 	GlinkPeer p[GLINK_MAX_PEERS + 1];
 	int cur, n = row_choices(p, GLINK_MAX_PEERS + 1, &cur);
 	if (!n) {
-		snprintf(note, len, "%s", tr("No other GBA Duo found on this network yet"));
+		glink_search();
+		snprintf(note, len, "%s", tr("Searching the whole network for GBA Duo..."));
 		return;
 	}
 	for (int i = 0; i < n; ++i)
@@ -1625,9 +1666,13 @@ const char* glink_row(char* val, size_t len) {
 	char waitFor[160], why[160];
 	not_started(waitFor, sizeof(waitFor));
 	snprintf(why, sizeof(why), "%s", N.why);
+	double leftS = N.searchUntil - now_s();
 	pthread_mutex_unlock(&N.lock);
+	int left = leftS > 0 ? (int) (leftS + 0.999) : 0;
+	char mine[96];
+	my_addresses(mine, sizeof(mine));
 	if (cur) snprintf(val, len, "%s", p[cur - 1].name);
-	else snprintf(val, len, "%s", n ? tr("Off") : tr("Searching..."));
+	else snprintf(val, len, "%s", n ? tr("Off") : left ? tr("Searching...") : tr("Search"));
 	if (asking >= 0 && host) snprintf(note, sizeof(note), tr("%s asks to join (%s): pick it with ‹ › to add it as another player"), p[asking].name, p[asking].game[0] ? p[asking].game : tr("in the game list"));
 	else if (st == GL_LINKED) snprintf(note, sizeof(note), tr("Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"), glink_peer(), glink_players(), glink_player());
 	else if (st == GL_STARTING) snprintf(note, sizeof(note), tr("Linking with %s: the games are going over..."), glink_peer());
@@ -1639,7 +1684,9 @@ const char* glink_row(char* val, size_t len) {
 	else if (st == GL_FAILED && glink_error()[0]) snprintf(note, sizeof(note), "%s", glink_error());
 	else if (n == 1) snprintf(note, sizeof(note), tr("Found %s (%s): ‹ › to ask it"), p[0].name, p[0].game[0] ? p[0].game : tr("in the game list"));
 	else if (n) snprintf(note, sizeof(note), tr("Found %d GBA Duo on this network: ‹ › to pick one"), n);
-	else snprintf(note, sizeof(note), "%s", tr("Searching the network: open GBA Duo on the other devices too"));
+	else if (!mine[0]) snprintf(note, sizeof(note), "%s", tr("No network: connect this device to Wi-Fi (or to the other device's hotspot)"));
+	else if (left) snprintf(note, sizeof(note), tr("Searching the whole network (%d s)... This GBA Duo: %s. Open GBA Duo on the other devices too"), left, mine);
+	else snprintf(note, sizeof(note), tr("Not found. A: search again (on the other device too). This GBA Duo: %s: the first three numbers must match the other's"), mine);
 	return note;
 }
 

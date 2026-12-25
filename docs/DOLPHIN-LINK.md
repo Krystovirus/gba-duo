@@ -36,14 +36,22 @@ While linked, rewind is off (the GameCube can't go back with the GBA).
   the driver into the game's core between frames (`dlink_service`, also while the
   menu is open), keeping the driver the game had before (the Game Boy Player's)
   to put back when it's unplugged. A socket the other end closed unplugs it.
-- Finding Dolphin: every 1.5 s GBA Duo broadcasts `GBA-DUO-QUERY 1\n` to UDP
-  54971 (255.255.255.255 and each network's own broadcast address). Dolphin Duo
-  answers to the sender, and also broadcasts now and then to UDP 54972, with
+- Finding Dolphin: every 1.5 s GBA Duo sends `GBA-DUO-QUERY 1\nname=<device>\n` to UDP
+  54971: by broadcast (255.255.255.255 and each network's own broadcast address)
+  and straight to each Dolphin found and the one picked. For 30 s after the app
+  starts, and for 30 s each time A is pressed on Dolphin link with nothing found
+  (`dlink_search`), it also goes to every address of the device's networks
+  (`netsweep.h`: the whole network up to a /22, else the /24 round the device;
+  48 a step, a round every 2 s), for routers, guest networks and phones that
+  drop broadcasts. Dolphin Duo (`GbaNetDiscovery.kt`, while the app is open,
+  not only in a game) answers to the sender, and also sends every 2 s to UDP
+  54972, by broadcast and to each GBA Duo heard; its port page's Find GBA Duo
+  sends it to every address of its networks for 30 s. The beacon:
 
       DOLPHIN-DUO-GBA 1
       name=<the device's name>
       ports=<the GameCube ports set to GBA (network), e.g. 1,2>
-      free=<how many of them have no GBA yet>
+      free=<how many of them have no GBA yet> (desktop Linux only)
 
   A Dolphin not heard from for 6 s leaves the list. On Android GBA Duo holds a
   Wi-Fi multicast lock while it runs (many phones drop broadcasts without one).

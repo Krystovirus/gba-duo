@@ -98,7 +98,7 @@ msgstr ""
 msgid "%s (beside the ROM)"
 msgstr ""
 
-#: src/dlink.c:424
+#: src/dlink.c:474
 #, c-format
 msgid "%s (trying again)"
 msgstr ""
@@ -108,12 +108,12 @@ msgstr ""
 msgid "%s as the hotkey button, with Start, B, R1, L1, X, Up, Down and A; L2 and R2 held"
 msgstr ""
 
-#: src/glink.c:1631
+#: src/glink.c:1676
 #, c-format
 msgid "%s asks to join (%s): pick it with ‹ › to add it as another player"
 msgstr ""
 
-#: src/glink.c:1638
+#: src/glink.c:1683
 #, c-format
 msgid "%s asks to link (%s): pick it with ‹ › to accept"
 msgstr ""
@@ -123,7 +123,7 @@ msgstr ""
 msgid "%s has no button now"
 msgstr ""
 
-#: src/glink.c:820
+#: src/glink.c:851
 #, c-format
 msgid "%s is linked to %s: ask that one"
 msgstr ""
@@ -133,17 +133,17 @@ msgstr ""
 msgid "%s is now Start + Select"
 msgstr ""
 
-#: src/glink.c:441
+#: src/glink.c:457
 #, c-format
 msgid "%s is playing a %s game, this device a %s one: they can't link"
 msgstr ""
 
-#: src/glink.c:329
+#: src/glink.c:345
 #, c-format
 msgid "%s isn't in a GBA game"
 msgstr ""
 
-#: src/glink.c:620 src/glink.c:627 src/glink.c:664 src/glink.c:672
+#: src/glink.c:636 src/glink.c:643 src/glink.c:680 src/glink.c:688
 #, c-format
 msgid "%s left the link"
 msgstr ""
@@ -153,12 +153,12 @@ msgstr ""
 msgid "%s opens the menu: press another button"
 msgstr ""
 
-#: src/dlink.c:422
+#: src/dlink.c:472
 #, c-format
 msgid "%s picked: the cable goes in when a game starts (or GBA without a cartridge)"
 msgstr ""
 
-#: src/glink.c:673
+#: src/glink.c:689
 #, c-format
 msgid "%s said no, or left"
 msgstr ""
@@ -417,7 +417,7 @@ msgstr ""
 msgid "Another emulator's"
 msgstr ""
 
-#: src/glink.c:1560
+#: src/glink.c:1600
 msgid "Another player's game didn't start on this device"
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 msgid "As the game started"
 msgstr ""
 
-#: src/glink.c:1637
+#: src/glink.c:1682
 #, c-format
 msgid "Asked %s: on it, pick this device in GBA link to accept"
 msgstr ""
@@ -573,7 +573,7 @@ msgstr ""
 msgid "Blue"
 msgstr ""
 
-#: src/glink.c:477
+#: src/glink.c:493
 #, c-format
 msgid "Both devices need the same GBA Duo: this one has %s, the other %.24s"
 msgstr ""
@@ -849,7 +849,7 @@ msgstr ""
 msgid "Confirm the update to v%s in Android's installer. Android closes GBA Duo while it installs; open it again afterwards. If Android asks first, allow GBA Duo to install apps."
 msgstr ""
 
-#: src/dlink.c:423
+#: src/dlink.c:473
 #, c-format
 msgid "Connecting to %s..."
 msgstr ""
@@ -893,7 +893,7 @@ msgstr ""
 msgid "Couldn't connect"
 msgstr ""
 
-#: src/dlink.c:137
+#: src/dlink.c:144
 #, c-format
 msgid "Couldn't connect to %s"
 msgstr ""
@@ -955,11 +955,11 @@ msgstr ""
 msgid "Couldn't open the sign-in box."
 msgstr ""
 
-#: src/glink.c:740
+#: src/glink.c:758
 msgid "Couldn't reach it"
 msgstr ""
 
-#: src/glink.c:1316
+#: src/glink.c:1356
 msgid "Couldn't read this game to send it"
 msgstr ""
 
@@ -1092,11 +1092,11 @@ msgstr ""
 msgid "DMG"
 msgstr ""
 
-#: src/dlink.c:354
+#: src/dlink.c:400
 msgid "Dolphin closed the link (the GameCube game stopped, or its port changed)"
 msgstr ""
 
-#: src/dlink.c:136
+#: src/dlink.c:143
 msgid "Dolphin isn't waiting for a GBA (no port set to GBA (network), or the game isn't running)"
 msgstr ""
 
@@ -1295,22 +1295,22 @@ msgstr ""
 msgid "For the Game Boy screen: how its picture fills the screen."
 msgstr ""
 
-#: src/dlink.c:426
+#: src/dlink.c:476
 #, c-format
 msgid "Found %d Dolphin Duo on this network: ‹ › to pick one"
 msgstr ""
 
-#: src/glink.c:1641
+#: src/glink.c:1686
 #, c-format
 msgid "Found %d GBA Duo on this network: ‹ › to pick one"
 msgstr ""
 
-#: src/glink.c:1640
+#: src/glink.c:1685
 #, c-format
 msgid "Found %s (%s): ‹ › to ask it"
 msgstr ""
 
-#: src/dlink.c:425
+#: src/dlink.c:475
 #, c-format
 msgid "Found %s (%s): ‹ › to link"
 msgstr ""
@@ -1389,7 +1389,7 @@ msgstr ""
 msgid "Game Boy games are read from the gb and gbc folders next to the GBA one."
 msgstr ""
 
-#: src/glink.c:447
+#: src/glink.c:463
 msgid "Game Boy games link two players, not more"
 msgstr ""
 
@@ -1837,7 +1837,7 @@ msgstr ""
 msgid "In patches/%s"
 msgstr ""
 
-#: src/glink.c:1631 src/glink.c:1638 src/glink.c:1640
+#: src/glink.c:1676 src/glink.c:1683 src/glink.c:1685
 msgid "in the game list"
 msgstr ""
 
@@ -2024,22 +2024,22 @@ msgstr ""
 msgid "Like a GBA"
 msgstr ""
 
-#: src/glink.c:1635
+#: src/glink.c:1680
 #, c-format
 msgid "Linked to %s (%d players): start a game, and the cable goes in once every player's game is on"
 msgstr ""
 
-#: src/dlink.c:421
+#: src/dlink.c:471
 #, c-format
 msgid "Linked to %s (%s): the GameCube game sees this GBA on its port"
 msgstr ""
 
-#: src/glink.c:1632
+#: src/glink.c:1677
 #, c-format
 msgid "Linked to %s: %d players, this GBA is player %d. Rewind, states and cheats wait until the cable is out"
 msgstr ""
 
-#: src/glink.c:1636
+#: src/glink.c:1681
 #, c-format
 msgid "Linked to %s: waiting for %s to start a game"
 msgstr ""
@@ -2052,7 +2052,7 @@ msgstr ""
 msgid "Linked to Dolphin: turn that off first"
 msgstr ""
 
-#: src/glink.c:1633
+#: src/glink.c:1678
 #, c-format
 msgid "Linking with %s: the games are going over..."
 msgstr ""
@@ -2223,17 +2223,13 @@ msgstr ""
 msgid "No achievements for this ROM (MD5 %s)"
 msgstr ""
 
-#: src/dlink.c:137 src/glink.c:329
+#: src/dlink.c:144 src/glink.c:345
 #, c-format
 msgid "No answer from %s"
 msgstr ""
 
 #: src/game.c:6634
 msgid "No cheats found (see Cheats in the wiki)"
-msgstr ""
-
-#: src/dlink.c:406
-msgid "No Dolphin Duo found on this network yet"
 msgstr ""
 
 #: src/esinteg.c:177
@@ -2264,8 +2260,8 @@ msgstr ""
 msgid "No games found"
 msgstr ""
 
-#: src/glink.c:1591
-msgid "No other GBA Duo found on this network yet"
+#: src/dlink.c:477 src/glink.c:1687
+msgid "No network: connect this device to Wi-Fi (or to the other device's hotspot)"
 msgstr ""
 
 #: src/game.c:1515
@@ -2280,7 +2276,7 @@ msgstr ""
 msgid "No RetroArch states here"
 msgstr ""
 
-#: src/glink.c:496
+#: src/glink.c:512
 msgid "No room for another player"
 msgstr ""
 
@@ -2338,6 +2334,16 @@ msgstr ""
 
 #: src/game.c:3746
 msgid "Not available with the Super Game Boy border: the colors are the Super Game Boy's"
+msgstr ""
+
+#: src/glink.c:1689
+#, c-format
+msgid "Not found. A: search again (on the other device too). This GBA Duo: %s: the first three numbers must match the other's"
+msgstr ""
+
+#: src/dlink.c:479
+#, c-format
+msgid "Not found. A: search again. This GBA Duo: %s; Dolphin Duo's port page shows its address: the first three numbers must match"
 msgstr ""
 
 #: src/game.c:4584 src/game.c:6633 src/game.c:6655 src/game.c:6682 ...
@@ -3173,15 +3179,29 @@ msgstr ""
 msgid "Screenshot saved"
 msgstr ""
 
-#: src/dlink.c:427
-msgid "Searching the network: in Dolphin Duo, set a GameCube port to GBA (network) and start the game"
+#: src/dlink.c:470 src/glink.c:1675
+msgid "Search"
 msgstr ""
 
-#: src/glink.c:1642
-msgid "Searching the network: open GBA Duo on the other devices too"
+#: src/dlink.c:478
+#, c-format
+msgid "Searching the whole network (%d s)... This GBA Duo: %s. In Dolphin Duo: a port set to GBA (network), Find GBA Duo"
 msgstr ""
 
-#: src/dlink.c:420 src/glink.c:1630
+#: src/glink.c:1688
+#, c-format
+msgid "Searching the whole network (%d s)... This GBA Duo: %s. Open GBA Duo on the other devices too"
+msgstr ""
+
+#: src/dlink.c:453
+msgid "Searching the whole network for Dolphin Duo..."
+msgstr ""
+
+#: src/glink.c:1632
+msgid "Searching the whole network for GBA Duo..."
+msgstr ""
+
+#: src/dlink.c:470 src/glink.c:1675
 msgid "Searching..."
 msgstr ""
 
@@ -3707,7 +3727,7 @@ msgstr ""
 msgid "The game drawn 16:9: what lies past the screen's edges is drawn too. Auto: only in games where that works. 16:9: in every game but those that show leftovers at the edges."
 msgstr ""
 
-#: src/glink.c:1518
+#: src/glink.c:1558
 msgid "The games stopped matching on the devices: the cable came out"
 msgstr ""
 
@@ -3756,7 +3776,7 @@ msgstr ""
 msgid "The new colors count when the game starts again."
 msgstr ""
 
-#: src/glink.c:473
+#: src/glink.c:489
 msgid "The other device has another version of GBA Duo"
 msgstr ""
 
@@ -3804,7 +3824,7 @@ msgstr ""
 msgid "There's no gamelist.xml in that folder."
 msgstr ""
 
-#: src/glink.c:718
+#: src/glink.c:736
 msgid "This device is player 1: the others ask it"
 msgstr ""
 
