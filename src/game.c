@@ -424,8 +424,11 @@ static SDL_Texture* gameTex[2];
 /* A Game Boy game with Display > Game Boy size = Game Boy screen (GB-2, GB-2a): the game's texture
  * is just the 160x144 picture (taken from where emu.c put it in the frame), drawn in
  * Game Boy scale; else the whole 240x160 frame in the game screen's scale, as every game. */
+static bool frameShown; /* (GBA Duo: the console frame laid out and drawn this frame) */
+static void game_tex_remake(void);
 static bool gb_native(void) {
-	return emu_is_gb(&emu) && (emu_gb_border(&emu) || !strcmp(cfg->gbSize, "native"));
+	/* (the console frame: a Game Boy game's own screen, not the GBA's frame round it) */
+	return emu_is_gb(&emu) && (emu_gb_border(&emu) || !strcmp(cfg->gbSize, "native") || frameShown);
 }
 /* with the Super Game Boy's border (GB-12) the picture is the 256x224 frame: the border the core
  * drew, with the game's window (as filtered) set into it */
@@ -466,7 +469,6 @@ static int game_tex_pitch(void) {
 	if (emu_wide_active()) return emu_wide_w() * 4;
 	return (emu_gb_border(&emu) ? SGB_W : GBA_W) * 4; /* (the picture's rows, in bytes: a window in the frame is GBA_W apart) */
 }
-static bool frameShown; /* (GBA Duo: the console frame laid out and drawn this frame) */
 static const char* game_scale(void) {
 	if (frameShown) return "fit"; /* (the frame's screen is made to the picture's shape) */
 	/* WS-3: a widescreen patch's picture keeps its shape: Pixel Perfect
@@ -2820,6 +2822,8 @@ static bool frame_on(void) {
 }
 
 static int frame_style(void) {
+	const char* t = getenv("GBADS_FRAME_STYLE"); /* (tests: gba, gb, gbc) */
+	if (t && *t) return !strcmp(t, "gbc") ? FS_GBC : !strcmp(t, "gb") ? FS_GB : FS_GBA;
 	if (!emu_is_gb(&emu)) return FS_GBA;
 	return emu_gb_kind(&emu) ? FS_GBC : FS_GB;
 }
@@ -2837,7 +2841,7 @@ static void frame_layout(int scr, Frame* F) {
 		border = bw * 6 / 100;
 		sw = bw - 2 * border;
 		sh = (int) (sw / aspect);
-		if (sh > H * 42 / 100) sh = H * 42 / 100, sw = (int) (sh * aspect);
+		if (sh > H * 46 / 100) sh = H * 46 / 100, sw = (int) (sh * aspect);
 		int label = border * 2;
 		F->bezel = (SDL_Rect) { (W - (sw + 2 * border)) / 2, H * 4 / 100, sw + 2 * border, sh + 2 * border + label };
 		F->screen = (SDL_Rect) { F->bezel.x + border, F->bezel.y + border, sw, sh };
@@ -2848,18 +2852,18 @@ static void frame_layout(int scr, Frame* F) {
 		int ab = d * 40 / 100;
 		F->btn[TP_A] = (SDL_Rect) { W * 84 / 100 - ab / 2, cy - ab * 3 / 4, ab, ab };
 		F->btn[TP_B] = (SDL_Rect) { W * 64 / 100 - ab / 2, cy - ab / 6, ab, ab };
-		int pw = W * 15 / 100, ph = SDL_max(avail * 5 / 100, 12);
+		int pw = W * 16 / 100, ph = SDL_max(SDL_min(avail * 7 / 100, W * 6 / 100), 12);
 		int py = top + avail * 76 / 100;
 		F->btn[TP_SELECT] = (SDL_Rect) { W * 39 / 100 - pw / 2, py, pw, ph };
 		F->btn[TP_START] = (SDL_Rect) { W * 61 / 100 - pw / 2, py, pw, ph };
 		F->btn[TP_MENU] = (SDL_Rect) { W / 2 - pw / 2, top + avail * 89 / 100, pw, ph };
 		if (F->style == FS_GBA) {
-			int lw = W * 28 / 100, lh = SDL_max(avail * 8 / 100, 16);
+			int lw = W * 28 / 100, lh = SDL_max(SDL_min(avail * 11 / 100, W * 9 / 100), 16);
 			F->btn[TP_L] = (SDL_Rect) { W * 5 / 100, top + avail * 4 / 100, lw, lh };
 			F->btn[TP_R] = (SDL_Rect) { W - W * 5 / 100 - lw, top + avail * 4 / 100, lw, lh };
 		}
 	} else {
-		int side = SDL_max(H * 36 / 100, W / 5);
+		int side = SDL_max(H * 42 / 100, W / 5);
 		sh = H * 76 / 100;
 		sw = (int) (sh * aspect);
 		border = sh * 5 / 100;
@@ -2902,6 +2906,12 @@ static void frame_apply(void) {
 		frameRotWas = rot;
 	}
 #endif
+	if (on != frameShown && emu_is_gb(&emu) && !emu_gb_border(&emu) && strcmp(cfg->gbSize, "native")) {
+		/* a Game Boy game's picture: its own screen in the frame, the GBA's frame round it without */
+		frameShown = on;
+		game_tex_remake();
+		rebuild_textures();
+	}
 	if (on) {
 		int ts = ui_touch_screen();
 		frame_layout(ts, &frameNow);
