@@ -560,6 +560,16 @@ bool ui_keys_held(void) {
 	return false;
 }
 
+#ifdef __ANDROID__
+static int backHold; /* frames a quick Back still counts as held */
+
+static bool keyMapHas(int sc) {
+	for (int i = 0; i < nKeyMap; ++i)
+		if (keyMap[i].sc == sc) return true;
+	return false;
+}
+#endif
+
 /* a built-in key, unless the player set that key to something */
 static bool builtin_key(const Uint8* k, int sc) {
 	for (int i = 0; i < nKeyMap; ++i) {
@@ -1732,6 +1742,11 @@ bool ui_events(void) {
 			break;
 		case SDL_KEYDOWN: {
 			if (!ev.key.repeat) raw_push('k', -1, ev.key.keysym.scancode, 1);
+#ifdef __ANDROID__
+			/* a phone's Back (the gesture, or the ◁ key) comes down and up at once, between two frames:
+			 * held for two frames here, so the menu sees it pressed and let go */
+			if (ev.key.keysym.scancode == SDL_SCANCODE_AC_BACK && !ev.key.repeat) backHold = 2;
+#endif
 			static int keysLogged;
 			if (debug || keysLogged++ < 6) fprintf(stderr, "key %s\n", SDL_GetKeyName(ev.key.keysym.sym));
 #if defined(__linux__) && !defined(__ANDROID__) && !defined(__wasi__)
@@ -1908,6 +1923,10 @@ static void read_buttons_into(bool* btnNow, bool consume) {
 	}
 #ifdef __ANDROID__
 	if (builtin_key(k, SDL_SCANCODE_AC_BACK)) btnNow[B_HOME] = true; /* Android keeps HOME; BACK stands in */
+	if (backHold > 0 && !key_down(k, SDL_SCANCODE_AC_BACK)) {
+		if (keyMapHas(SDL_SCANCODE_AC_BACK)) backHold = 0;
+		else btnNow[B_HOME] = true, --backHold;
+	}
 #endif
 
 	for (int i = 0; i < B_COUNT; ++i) {
