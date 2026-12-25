@@ -32,6 +32,9 @@
 #endif
 
 #include "netsweep.h"
+#ifdef __ANDROID__
+#include "android.h"
+#endif
 
 
 #define DATA_PORT 54970  /* Dolphin's "dolphin gba", 0xd6ba */
@@ -301,6 +304,9 @@ static void unplug(const char* why) {
 	GBASIODolphinDestroy(&dol);
 	plugged = false;
 	pluggedEmu = NULL;
+#ifdef __ANDROID__
+	android_link_wifi(false);
+#endif
 	fprintf(stderr, "dolphin link: unplugged (%s)\n", why);
 }
 
@@ -390,6 +396,9 @@ void dlink_service(Emu* e) {
 		pthread_mutex_lock(&L.lock);
 		L.state = DL_LINKED;
 		pthread_mutex_unlock(&L.lock);
+#ifdef __ANDROID__
+		android_link_wifi(true); /* (every one of the GameCube's commands waits on the network) */
+#endif
 		fprintf(stderr, "dolphin link: linked to %s\n", L.peer);
 	}
 	if (plugged && (closed(dol.data) || closed(dol.clock))) {

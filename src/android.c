@@ -601,6 +601,11 @@ void android_rotation_set(int mode) {
 	call_activity("applyRotation", names[mode]);
 }
 
+/* GBA Duo: Wi-Fi out of power saving while a link is in */
+void android_link_wifi(bool on) {
+	call_activity("linkWifi", on ? "on" : "off");
+}
+
 /* GBA Duo: the console frame turns freely while it's on (NULL: back to Settings > Rotation) */
 void android_rotation_override(const char* mode) {
 	char arg[48];

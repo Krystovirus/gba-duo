@@ -90,7 +90,8 @@ bool android_one_display(void);
 bool android_package_installed(const char* package);
 int android_rotation_get(void);
 void android_rotation_set(int mode);
-void android_rotation_override(const char* mode); /* GBA Duo: "auto" while the console frame is on, NULL: Settings > Rotation again */
+void android_rotation_override(const char* mode);
+void android_link_wifi(bool on); /* GBA Duo: Wi-Fi low latency while a link is in */ /* GBA Duo: "auto" while the console frame is on, NULL: Settings > Rotation again */
 /* Size of the second display, if there is one. */
 bool android_second_size(int* w, int* h);
 /* A display's pixels per inch (view 0: the activity's, 1: the second), as

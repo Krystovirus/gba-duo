@@ -20,6 +20,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- GBA Duo: finding Dolphin Duo on the local network (its beacons are broadcasts) -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- Settings > Updates hands the new APK to Android's installer (which asks
          the player to allow GBA DS to install apps the first time) -->

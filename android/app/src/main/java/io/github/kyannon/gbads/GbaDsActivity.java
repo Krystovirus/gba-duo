@@ -304,6 +304,28 @@ public class GbaDsActivity extends SDLActivity {
         }
     }
 
+    /** GBA Duo: Wi-Fi kept out of power saving while a link is in (dlink.c / glink.c: "on" / "off"):
+     *  a saving radio holds packets back tens of milliseconds, and a link waits on every answer */
+    private android.net.wifi.WifiManager.WifiLock linkWifiLock;
+
+    public void linkWifi(String on) {
+        try {
+            if (linkWifiLock == null) {
+                android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(android.content.Context.WIFI_SERVICE);
+                if (wm == null) return;
+                int mode = android.os.Build.VERSION.SDK_INT >= 29 ? android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                                                                  : android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF;
+                linkWifiLock = wm.createWifiLock(mode, "gba-duo-link");
+                linkWifiLock.setReferenceCounted(false);
+            }
+            if ("on".equals(on)) linkWifiLock.acquire();
+            else if (linkWifiLock.isHeld()) linkWifiLock.release();
+            android.util.Log.i("GBADuo", "link Wi-Fi low latency: " + on);
+        } catch (RuntimeException e) {
+            android.util.Log.w("GBADuo", "link Wi-Fi lock: " + e);
+        }
+    }
+
     public void applyRotation(String mode) {
         if (mode != null && mode.startsWith("override:")) {
             String m = mode.substring(9);
