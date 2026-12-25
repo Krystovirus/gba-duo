@@ -4701,3 +4701,36 @@ msgstr "Рамка консоли"
 
 msgid "One screen only: the game in a handheld's body (Game Boy, Game Boy Color or GBA, by the game) with its buttons, held either way round. Off: landscape, the big picture and the see-through buttons. Hidden while a controller is used."
 msgstr "Только для одного экрана: игра в корпусе карманной консоли (Game Boy, Game Boy Color или GBA, по игре) с её кнопками, в любой ориентации. Выкл: альбомная ориентация, большой экран и полупрозрачные кнопки. Пока используется контроллер, рамки нет."
+
+msgid "GBA inside Dolphin"
+msgstr "GBA внутри Dolphin"
+
+msgid "Dolphin's own GBA (a port set to GBA (Integrated) in Dolphin Duo) on this screen, played with these buttons: full speed, as the GBA runs beside the GameCube. Pick the Dolphin above first; no BIOS needed here."
+msgstr "Встроенный GBA самого Dolphin (порт «GBA (Integrated)» в Dolphin Duo) на этом экране, с этими кнопками: на полной скорости, потому что GBA работает рядом с GameCube. Сначала выбери Dolphin выше; BIOS здесь не нужен."
+
+msgid "Pick the Dolphin in Dolphin link first"
+msgstr "Сначала выбери Dolphin в «Связь с Dolphin»"
+
+msgid "Dolphin Duo doesn't answer (a port set to GBA (Integrated), and the GameCube game started?)"
+msgstr "Dolphin Duo не отвечает (порт поставлен на «GBA (Integrated)» и игра GameCube запущена?)"
+
+msgid "Connecting to Dolphin's GBA..."
+msgstr "Подключаюсь к GBA в Dolphin..."
+
+msgid "Dolphin has no GBA (Integrated) port free"
+msgstr "В Dolphin нет свободного порта «GBA (Integrated)»"
+
+msgid "Dolphin's GBA on GameCube port %d"
+msgstr "GBA из Dolphin, порт GameCube %d"
+
+msgid "No picture from Dolphin for 5 s"
+msgstr "Нет картинки от Dolphin 5 с"
+
+msgid "Looking for Dolphin Duo on the network..."
+msgstr "Ищу Dolphin Duo в сети..."
+
+msgid "This Dolphin Duo can't show its GBA here: update it"
+msgstr "Этот Dolphin Duo не умеет показывать свой GBA здесь: обнови его"
+
+msgid "In Dolphin Duo, set a GameCube port to GBA (Integrated) and start the game"
+msgstr "В Dolphin Duo поставь порт GameCube на «GBA (Integrated)» и запусти игру"

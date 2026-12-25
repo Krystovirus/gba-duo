@@ -33,6 +33,7 @@ extern void web_sleep(unsigned ms) __attribute__((import_module("env"), import_n
 #include "toggle.h"
 #include "second.h"
 #include "dlink.h" /* (GBA Duo: the link to Dolphin over the network) */
+#include "dremote.h"
 #include "glink.h" /* (GBA Duo: the link cable to another GBA Duo over the network) */
 #include "hud.h"
 #include "patch.h"
@@ -7637,6 +7638,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	if (nScreens >= 2) ROW(PG_SCREENS, "brightness_bottom");
 #ifdef DLINK
 	if (!emu_is_gb(&emu)) ROW(PG_CONTROLS, "@dolphin"), dlink_start(); /* (GBA Duo: the Dolphin link first, where it's seen; docs/DOLPHIN-LINK.md) */
+	if (!emu_is_gb(&emu)) dremote_begin(&emu); /* (GBA Duo: GBA inside Dolphin, when that's what the game list started) */
 #endif
 #ifdef GLINK
 	{ /* (GBA Duo: the cable to another GBA Duo; docs/GBA-LINK.md) */
@@ -8687,6 +8689,15 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 
 		/* ---- GBA Duo: the cable to Dolphin plugged in or out, between frames */
 		dlink_service(&emu);
+		/* ---- GBA Duo: GBA inside Dolphin: what's happening, as it changes */
+		if (dremote_active()) {
+			static char lastStatus[200];
+			const char* st = dremote_status();
+			if (st[0] && strcmp(st, lastStatus)) {
+				ui_osd("%s", st);
+				snprintf(lastStatus, sizeof(lastStatus), "%s", st);
+			}
+		}
 		/* ---- GBA Duo: the cable to another GBA Duo (cheats off while it's in, back after) */
 		{
 			static bool wasLinked;
@@ -8951,6 +8962,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	if (audioConv) SDL_FreeAudioStream(audioConv);
 	tX = trace_since("game exit: audio closed", tX);
 	ww_free();
+	dremote_end(&emu);
 	dlink_stop(&emu); /* (GBA Duo: before the core goes) */
 	glink_stop(&emu);
 	second_close(); /* (second.c: the capture, the copies, the pictures; before emu_close) */

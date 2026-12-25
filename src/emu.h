@@ -40,6 +40,7 @@ extern char emu_bios_path[512];
 #define EMU_NOCART_CODE "GDNC"
 #define EMU_NOCART_FILE "GBA without a cartridge.gba"
 extern char emu_nocart_bios[512];   /* the BIOS it runs (the player's gba_bios.bin) */
+extern bool emu_nocart_nobios;      /* GBA inside Dolphin: none needed (the core never runs) */
 bool emu_is_nocart_file(const char* path);
 bool emu_nocart_write(const char* path);
 /* The Game Boy Player (issue #85; Settings > Controls, game_boy_player, off by default): the game

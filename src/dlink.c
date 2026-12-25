@@ -32,6 +32,7 @@
 #endif
 
 #include "netsweep.h"
+#include "dremote.h"
 #ifdef __ANDROID__
 #include "android.h"
 #endif
@@ -110,6 +111,8 @@ static void beacon(const char* msg, const char* ip) {
 		if (n > 5 && !strncmp(p, "name=", 5)) snprintf(h.name, sizeof(h.name), "%.*s", n - 5, p + 5);
 		else if (n > 6 && !strncmp(p, "ports=", 6)) snprintf(h.ports, sizeof(h.ports), "%.*s", n - 6, p + 6);
 		else if (n > 5 && !strncmp(p, "free=", 5)) h.freePorts = atoi(p + 5);
+		else if (n > 7 && !strncmp(p, "eports=", 7)) snprintf(h.eports, sizeof(h.eports), "%.*s", n - 7, p + 7);
+		else if (n > 7 && !strncmp(p, "screen=", 7)) h.screenPort = atoi(p + 7);
 	}
 	pthread_mutex_lock(&L.lock);
 	int i = 0;
@@ -284,6 +287,18 @@ void dlink_init(void) {
 
 void dlink_start(void) {
 	dlink_init();
+	if (dremote_wanted()) { /* (GBA inside Dolphin: no cable, dremote.c shows Dolphin's GBA) */
+		const char* at = getenv("GBADS_DOLPHIN"); /* (tests: that Dolphin picked) */
+		if (at && *at) {
+			pthread_mutex_lock(&L.lock);
+			snprintf(L.wantIp, sizeof(L.wantIp), "%s", at);
+			snprintf(L.peer, sizeof(L.peer), "%s", at);
+			L.chosen = true;
+			L.state = DL_CHOSEN;
+			pthread_mutex_unlock(&L.lock);
+		}
+		return;
+	}
 	pthread_mutex_lock(&L.lock);
 	L.inGame = true;
 	if (L.chosen && L.state != DL_LINKED) { /* (picked before the game: the cable goes in now) */
@@ -424,6 +439,15 @@ const char* dlink_peer(void) {
 
 const char* dlink_peer_ip(void) {
 	return L.wantIp;
+}
+
+bool dlink_peer_host(DlinkHost* out) {
+	pthread_mutex_lock(&L.lock);
+	bool ok = false;
+	for (int i = 0; i < L.nFound && !ok; ++i)
+		if (!strcmp(L.found[i].h.ip, L.wantIp)) *out = L.found[i].h, ok = true;
+	pthread_mutex_unlock(&L.lock);
+	return ok;
 }
 
 const char* dlink_error(void) {

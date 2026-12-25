@@ -640,6 +640,7 @@ static void rom_small_gpio(Emu* e); /* (issue #36: below) */
  * of its own, a GBA header with the code GDNC, so the rest of the app sees a game like any other;
  * emu_open loads no ROM for it and starts the BIOS (emu_nocart_bios, the player's). */
 char emu_nocart_bios[512];
+bool emu_nocart_nobios; /* (GBA Duo: GBA inside Dolphin: the no-cartridge file without a BIOS) */
 bool emu_is_nocart_file(const char* path) {
 	FILE* f = fopen(path, "rb");
 	uint8_t h[0xC0];
@@ -824,16 +825,22 @@ bool emu_open(Emu* e, const char* romPath, const char* savePath, bool audio) {
 		 * for a program sent over the cable (a GameCube's, through Dolphin link) */
 		GBALoadNull(e->core->board);
 		struct VFile* bvf = emu_nocart_bios[0] ? VFileOpen(emu_nocart_bios, O_RDONLY) : NULL;
-		if (!bvf) {
+		if (!bvf && emu_nocart_nobios) {
+			/* (GBA inside Dolphin: this core never runs, the picture comes from Dolphin) */
+			fprintf(stderr, "no cartridge: no BIOS needed (the GBA runs in Dolphin)\n");
+			savePath = NULL;
+		} else if (!bvf) {
 			fprintf(stderr, "no cartridge: no GBA BIOS (%s)\n", emu_nocart_bios);
 			emu_close(e);
 			return false;
 		}
-		e->core->opts.skipBios = false;
-		e->core->opts.useBios = true;
-		e->core->loadBIOS(e->core, bvf, 0);
-		savePath = NULL;
-		fprintf(stderr, "no cartridge: the GBA BIOS waits for a program over the cable\n");
+		if (bvf) {
+			e->core->opts.skipBios = false;
+			e->core->opts.useBios = true;
+			e->core->loadBIOS(e->core, bvf, 0);
+			savePath = NULL;
+			fprintf(stderr, "no cartridge: the GBA BIOS waits for a program over the cable\n");
+		}
 	} else if (patchedRom) { /* a patch file beside the ROM, applied (GEN-9) */
 		struct VFile* vf = VFileMemChunk(patchedRom, patchedSize);
 		free(patchedRom);

@@ -40,7 +40,8 @@
 #ifdef __3DS__
 #include "host.h"
 #endif
-#include "dlink.h" /* (GBA Duo: the links live as long as the app: picked in the game list, they go in with a game) */
+#include "dlink.h"
+#include "dremote.h" /* (GBA Duo: the links live as long as the app: picked in the game list, they go in with a game) */
 #include "glink.h"
 
 /* true if the folder has a .png in it */
@@ -275,6 +276,10 @@ int main(int argc, char** argv) {
 
 	trace("main: ready (everything up to here took %.0f ms of the process's life)", trace_ms());
 	dlink_init();
+	if (getenv("GBADS_DOLREMOTE")) { /* (tests: the no-cartridge file given is GBA inside Dolphin) */
+		emu_nocart_nobios = true;
+		dremote_want(true);
+	}
 	glink_init(cfg.stateDir);
 	if (cfg.bench[0]) {
 		bench_run(&cfg);

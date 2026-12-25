@@ -20,6 +20,7 @@
 #include "game.h"
 #include "pixfont.h"
 #include "dlink.h" /* (GBA Duo: the links, picked before a game) */
+#include "dremote.h"
 #include "glink.h"
 
 
@@ -2502,7 +2503,7 @@ static const SetPage setPages[SP_SYSTEM] = {
 	{ N_("Games"), N_("Which games, names, saving"), { "show_all", "name_tags", "save_on_quit", "auto_load", "custom_logos", "quick_bar_hint" } },
 	{ N_("Display"), N_("Scale, shader, theme, color"), { "wide_view", "scale", "map_scale", "gb_size", "gb_scale", "gb_palette", "gb_dual", "gb_border", "gb_correction", "gb_ghosting", "gb_shader", "shader", "lcd_strength", "color_correction", "lcd_ghosting", "smooth", "theme", "accent" } },
 	{ "Screens", N_("Placement, overlays"), { "one_screen", "swap", "single_layout", "single_size", "pad_cover", "screen_match", "screen_placement", "overlays", "overlay_screens", "bezel_logo", "brightness_top", "brightness_bottom" } },
-	{ "Controls", N_("Stick, buttons, hotkeys"), { "@dolphin", "@gbalink", "@nocart", "@map", "@hotkeys", "console_frame", "touch_controls", "left_stick_dpad", "ab_swap", "button_right", "button_bottom", "button_top", "button_left", "button_l", "button_r", "button_dpad_up", "button_dpad_down", "button_dpad_left", "button_dpad_right", "turbo_rate", "rumble_strength", "game_boy_player", "pause_menu" } },
+	{ "Controls", N_("Stick, buttons, hotkeys"), { "@dolphin", "@gbalink", "@nocart", "@dolremote", "@map", "@hotkeys", "console_frame", "touch_controls", "left_stick_dpad", "ab_swap", "button_right", "button_bottom", "button_top", "button_left", "button_l", "button_r", "button_dpad_up", "button_dpad_down", "button_dpad_left", "button_dpad_right", "turbo_rate", "rumble_strength", "game_boy_player", "pause_menu" } },
 	{ N_("Speed and sound"), N_("Rewind, fast forward"), { "show_fps", "match_display", "frame_buffer", "rewind", "rewind_seconds", "fast_forward", "ff_mute", "ff_rewind_signs", "audio_latency", "performance", "cpu_boost" } },
 	{ "Second screen", N_("The map and the logo"), { "map", "logo_background", "map_interval", "toggle", "auto_rotate", "toggle_button", "pinball_live" } },
 };
@@ -2540,7 +2541,33 @@ static int page_settings(int page, const Setting** out, const char** ids) {
 /* GBA Duo: GBA without a cartridge (docs/NO-CARTRIDGE.md): the file the game list starts for it */
 static char startPath[1100];
 static char linkNote[256]; /* (a step's own word, for the note) */
+static void nocart_file(Config* cfg) {
+	char dir[1100];
+	snprintf(dir, sizeof(dir), "%s/link", cfg->stateDir);
+	mkdirs(dir);
+	snprintf(startPath, sizeof(startPath), "%s/%s", dir, EMU_NOCART_FILE);
+	if (!emu_nocart_write(startPath)) {
+		snprintf(linkNote, sizeof(linkNote), "%s", tr("Couldn't make the file for a GBA without a cartridge"));
+		startPath[0] = 0;
+	}
+}
+
+/* GBA inside Dolphin (dremote.c): the no-cartridge file again, its core never run, Dolphin's GBA shown */
+static void dolremote_start(Config* cfg) {
+	if (!dlink_peer_ip()[0] || dlink_state() == DL_OFF) {
+		snprintf(linkNote, sizeof(linkNote), "%s", tr("Pick the Dolphin in Dolphin link first"));
+		return;
+	}
+	emu_nocart_bios[0] = 0;
+	emu_nocart_nobios = true;
+	dremote_want(true);
+	nocart_file(cfg);
+	if (!startPath[0]) dremote_want(false);
+}
+
 static void nocart_start(Config* cfg) {
+	emu_nocart_nobios = false;
+	dremote_want(false);
 	char bios[1100];
 	bios_file(cfg, bios, sizeof(bios));
 	snprintf(emu_nocart_bios, sizeof(emu_nocart_bios), "%s", bios);
@@ -2562,6 +2589,7 @@ static void page_action(Config* cfg, const char* id) {
 	if (!strcmp(id, "@map")) mapper_run(cfg);
 	else if (!strcmp(id, "@hotkeys")) hotkeys_run(cfg);
 	else if (!strcmp(id, "@nocart")) nocart_start(cfg);
+	else if (!strcmp(id, "@dolremote")) dolremote_start(cfg);
 }
 
 /* a row of the links (its value and note) or of an action */
@@ -2582,7 +2610,7 @@ static void link_row_step(const char* id, int dir) {
 	}
 }
 static const char* action_label(const char* id) {
-	return !strcmp(id, "@map") ? N_("Map buttons") : !strcmp(id, "@hotkeys") ? N_("Hotkeys") : !strcmp(id, "@nocart") ? N_("GBA without a cartridge") : !strcmp(id, "@dolphin") ? N_("Dolphin link") : N_("GBA link");
+	return !strcmp(id, "@map") ? N_("Map buttons") : !strcmp(id, "@hotkeys") ? N_("Hotkeys") : !strcmp(id, "@nocart") ? N_("GBA without a cartridge") : !strcmp(id, "@dolremote") ? N_("GBA inside Dolphin") : !strcmp(id, "@dolphin") ? N_("Dolphin link") : N_("GBA link");
 }
 
 /* the panel, as the older Settings has it */
@@ -2806,8 +2834,9 @@ static void draw_set_page(const Config* cfg, int scr, int page, int sel) {
 	const char* fNote = sel < n && rows[sel] && !strcmp(rows[sel]->key, "smooth") ? ui_filter_note(cfg->filter, &fGrey) : NULL;
 	char lval[64];
 	const char* note = sel >= n ? NULL : fNote ? fNote : shader_row_off(rows[sel]) ? N_("Off while an upscaling filter is on") : rows[sel] ? rows[sel]->note
-	                 : linkNote[0] && (link_row(ids[sel]) || !strcmp(ids[sel], "@nocart")) ? linkNote
+	                 : linkNote[0] && (link_row(ids[sel]) || !strcmp(ids[sel], "@nocart") || !strcmp(ids[sel], "@dolremote")) ? linkNote
 	                 : link_row(ids[sel]) ? link_row_text(ids[sel], lval, sizeof(lval))
+	                 : !strcmp(ids[sel], "@dolremote") ? N_("Dolphin's own GBA (a port set to GBA (Integrated) in Dolphin Duo) on this screen, played with these buttons: full speed, as the GBA runs beside the GameCube. Pick the Dolphin above first; no BIOS needed here.")
 	                 : !strcmp(ids[sel], "@nocart") ? N_("Starts a GBA with nothing in its slot, for a GameCube game to send it a program over Dolphin link (Wind Waker's Tingle Tuner, Pac-Man Vs.). Pick the Dolphin above first. Needs a GBA BIOS.")
 	                 : !strcmp(ids[sel], "@map") ? N_("Sets which of this device's buttons does what."): N_("Sets the shortcuts: the hotkey button held with another.");
 	if (note) {

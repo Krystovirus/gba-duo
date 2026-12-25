@@ -28,6 +28,8 @@ typedef struct {
 	char ip[48];    /* its address on the network */
 	char ports[16]; /* the GameCube ports set to "GBA (network)", e.g. "1,2" */
 	int freePorts;  /* how many of them have no GBA yet */
+	char eports[16]; /* the ports set to "GBA (Integrated)", whose GBA runs in Dolphin (dremote.c shows it) */
+	int screenPort;  /* where Dolphin serves those GBAs' screens (TCP), 0 if it doesn't */
 } DlinkHost;
 
 typedef enum {
@@ -53,6 +55,7 @@ void dlink_service(Emu* e);       /* between frames, on the game's thread: attac
 DlinkState dlink_state(void);
 const char* dlink_peer(void);     /* who it's linked to (or trying to) */
 const char* dlink_peer_ip(void);  /* and its address */
+bool dlink_peer_host(DlinkHost* out); /* the picked Dolphin's last beacon (false: not heard lately) */
 const char* dlink_error(void);
 bool dlink_active(void);          /* linked: things that would break the cable's timing (rewind, run-ahead) wait */
 #else
@@ -70,6 +73,7 @@ static inline void dlink_service(Emu* e) { (void) e; }
 static inline DlinkState dlink_state(void) { return DL_OFF; }
 static inline const char* dlink_peer(void) { return ""; }
 static inline const char* dlink_peer_ip(void) { return ""; }
+static inline bool dlink_peer_host(DlinkHost* out) { (void) out; return false; }
 static inline const char* dlink_error(void) { return ""; }
 static inline bool dlink_active(void) { return false; }
 #endif

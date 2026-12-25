@@ -59,3 +59,25 @@ While linked, rewind is off (the GameCube can't go back with the GBA).
   (answers queries, takes both connections, sends a clock slice and JOY_RESET and
   reads the GBA's `00 04 xx`) found the GBA Duo on the network and was answered,
   and its closing the link unplugged it (Dec 24, 2026).
+
+
+## GBA inside Dolphin
+
+Over the GBA (TCP) cable each of the GameCube's commands waits for this device's answer across
+the network: on Wi-Fi loading a program (Wind Waker's Tingle Tuner) takes minutes and games run
+frame by frame, and any pause here (a screenshot, the menu) breaks the cable. So the better way:
+in Dolphin Duo set the GameCube port to **GBA (Integrated)**: its GBA runs in Dolphin, beside the
+GameCube, as on a PC, and this device only shows that GBA's picture and sends its buttons
+(Settings > Controls > **GBA inside Dolphin**, after picking the Dolphin in Dolphin link; no
+BIOS needed here, Dolphin's own is used). `src/dremote.c`: the game list starts the
+no-cartridge file with `emu_nocart_nobios`, its core never runs (`emu.frameHook`); a thread
+connects to the beacon's `screen=` port (Dolphin Duo's GbaRemoteServer, TCP 54973):
+
+- here -> Dolphin: `GBA-DUO-SCREEN 1` / `name=` / `port=0` / an empty line, then `K` + u16 GBA
+  keys when they change and every 100 ms;
+- Dolphin -> here: `H` + the port held (or `N`: none free), then `F` + u16 width + u16 height +
+  u32 size + zlib of width x height BGR555 pixels, when the picture changes and once a second.
+
+The beacon's `eports=` lists the ports set to GBA (Integrated). The GBA's sound plays on
+Dolphin's device for now. Tests: `GBADS_DOLREMOTE=1 GBADS_DOLPHIN=<address>` starts the
+no-cartridge file given as GBA inside Dolphin.
