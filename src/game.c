@@ -466,7 +466,9 @@ static int game_tex_pitch(void) {
 	if (emu_wide_active()) return emu_wide_w() * 4;
 	return (emu_gb_border(&emu) ? SGB_W : GBA_W) * 4; /* (the picture's rows, in bytes: a window in the frame is GBA_W apart) */
 }
+static bool frameShown; /* (GBA Duo: the console frame laid out and drawn this frame) */
 static const char* game_scale(void) {
+	if (frameShown) return "fit"; /* (the frame's screen is made to the picture's shape) */
 	/* WS-3: a widescreen patch's picture keeps its shape: Pixel Perfect
 	 * stays, every other scale is Full Width (the picture's own ratio) */
 	if (emu_wide_active()) return !strcmp(cfg->scale, "integer") ? "integer" : "fit";
@@ -2780,13 +2782,14 @@ static void draw_rewind(void) {
  * at the bottom right, L and R in the top corners, Select and Start between them, above the quick
  * bar's strip. Every finger down counts (ui_fingers), so a direction is held while A is pressed;
  * a touch on a button is the game's, not "a tap opens the menu". */
-enum { TP_DPAD, TP_A, TP_B, TP_L, TP_R, TP_SELECT, TP_START, TP_N };
+enum { TP_DPAD, TP_A, TP_B, TP_L, TP_R, TP_SELECT, TP_START, TP_MENU, TP_N };
 static uint32_t touchKeys;        /* the keys the fingers hold now */
 static Uint32 touchSeen, padSeen;  /* (when a finger last went down, a controller's button last pressed) */
 static bool touchShownLast;       /* (drawn last frame: logged when it changes) */
 
-static bool touch_active(void) {
-	if (menuOpen || barOpen || barShown > 0 || !strcmp(cfg->touchPad, "off")) return false; /* (the quick bar up: its buttons, not these) */
+/* the on-screen buttons wanted at all (the menu and the quick bar aside) */
+static bool touch_wanted(void) {
+	if (!strcmp(cfg->touchPad, "off")) return false;
 	if (!strcmp(cfg->touchPad, "on")) return true;
 	if (ui_controllers() == 0) return true;
 	/* one display (a phone): shown until a controller's button is pressed, and again from the next
@@ -2794,8 +2797,161 @@ static bool touch_active(void) {
 	return ui_one_display() && touchSeen >= padSeen;
 }
 
+static bool touch_active(void) {
+	if (menuOpen || barOpen || barShown > 0) return false; /* (the quick bar up: its buttons, not these) */
+	return touch_wanted();
+}
+
+/* ---------------------------------------------------------------- GBA Duo: the console frame
+ * (Controls > Console frame, console_frame). One display, the game alone on it: the game in a
+ * handheld's body drawn round it, with its buttons, the body by the game (a Game Boy game: grey,
+ * a Game Boy Color one: blue, a GBA one: purple), held either way round (portrait: the screen above
+ * the buttons; landscape: the buttons either side). A controller in use: none of it, the picture as
+ * without the frame. Off: as before. The bodies are GBA Duo's own drawing. */
+enum { FS_GBA, FS_GB, FS_GBC };
+typedef struct {
+	SDL_Rect bezel, screen, btn[TP_N];
+	int style;
+	bool portrait;
+} Frame;
+
+static bool frame_on(void) {
+	return cfg->consoleFrame && ui_one_display() && nScreens == 1 && touch_wanted();
+}
+
+static int frame_style(void) {
+	if (!emu_is_gb(&emu)) return FS_GBA;
+	return emu_gb_kind(&emu) ? FS_GBC : FS_GB;
+}
+
+static void frame_layout(int scr, Frame* F) {
+	SDL_Rect r = screens[scr].rect;
+	int W = r.w, H = r.h;
+	F->style = frame_style();
+	F->portrait = H > W;
+	double aspect = (double) game_tex_w() / game_tex_h();
+	int sw, sh, border;
+	memset(F->btn, 0, sizeof(F->btn));
+	if (F->portrait) {
+		int bw = W * 88 / 100;
+		border = bw * 6 / 100;
+		sw = bw - 2 * border;
+		sh = (int) (sw / aspect);
+		if (sh > H * 42 / 100) sh = H * 42 / 100, sw = (int) (sh * aspect);
+		int label = border * 2;
+		F->bezel = (SDL_Rect) { (W - (sw + 2 * border)) / 2, H * 4 / 100, sw + 2 * border, sh + 2 * border + label };
+		F->screen = (SDL_Rect) { F->bezel.x + border, F->bezel.y + border, sw, sh };
+		int top = F->bezel.y + F->bezel.h, avail = H - top;
+		int d = SDL_min(W * 38 / 100, avail * 46 / 100);
+		int cy = top + avail * 44 / 100;
+		F->btn[TP_DPAD] = (SDL_Rect) { W * 24 / 100 - d / 2, cy - d / 2, d, d };
+		int ab = d * 40 / 100;
+		F->btn[TP_A] = (SDL_Rect) { W * 84 / 100 - ab / 2, cy - ab * 3 / 4, ab, ab };
+		F->btn[TP_B] = (SDL_Rect) { W * 64 / 100 - ab / 2, cy - ab / 6, ab, ab };
+		int pw = W * 15 / 100, ph = SDL_max(avail * 5 / 100, 12);
+		int py = top + avail * 76 / 100;
+		F->btn[TP_SELECT] = (SDL_Rect) { W * 39 / 100 - pw / 2, py, pw, ph };
+		F->btn[TP_START] = (SDL_Rect) { W * 61 / 100 - pw / 2, py, pw, ph };
+		F->btn[TP_MENU] = (SDL_Rect) { W / 2 - pw / 2, top + avail * 89 / 100, pw, ph };
+		if (F->style == FS_GBA) {
+			int lw = W * 28 / 100, lh = SDL_max(avail * 8 / 100, 16);
+			F->btn[TP_L] = (SDL_Rect) { W * 5 / 100, top + avail * 4 / 100, lw, lh };
+			F->btn[TP_R] = (SDL_Rect) { W - W * 5 / 100 - lw, top + avail * 4 / 100, lw, lh };
+		}
+	} else {
+		int side = SDL_max(H * 36 / 100, W / 5);
+		sh = H * 76 / 100;
+		sw = (int) (sh * aspect);
+		border = sh * 5 / 100;
+		if (sw + 2 * border > W - 2 * side) sw = W - 2 * side - 2 * border, sh = (int) (sw / aspect), border = sh * 5 / 100;
+		int label = border * 2;
+		int bh = sh + 2 * border + label;
+		F->bezel = (SDL_Rect) { (W - (sw + 2 * border)) / 2, (H - bh) / 2, sw + 2 * border, bh };
+		F->screen = (SDL_Rect) { F->bezel.x + border, F->bezel.y + border, sw, sh };
+		int sideW = F->bezel.x, lx = sideW / 2, rx = W - sideW / 2;
+		int d = SDL_min(sideW * 78 / 100, H * 44 / 100);
+		int cy = H * 56 / 100;
+		F->btn[TP_DPAD] = (SDL_Rect) { lx - d / 2, cy - d / 2, d, d };
+		int ab = d * 42 / 100;
+		F->btn[TP_A] = (SDL_Rect) { rx + ab * 2 / 5, cy - ab * 3 / 4, ab, ab };
+		F->btn[TP_B] = (SDL_Rect) { rx - ab * 7 / 5, cy - ab / 6, ab, ab };
+		int pw = SDL_min(sideW * 45 / 100, H * 22 / 100), ph = SDL_max(H * 6 / 100, 12);
+		F->btn[TP_SELECT] = (SDL_Rect) { lx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
+		F->btn[TP_START] = (SDL_Rect) { rx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
+		F->btn[TP_MENU] = (SDL_Rect) { rx - pw / 2, H * 4 / 100, pw, ph };
+		if (F->style == FS_GBA) {
+			int lw = sideW * 70 / 100, lh = SDL_max(H * 11 / 100, 16);
+			F->btn[TP_L] = (SDL_Rect) { lx - lw / 2, H * 19 / 100, lw, lh };
+			F->btn[TP_R] = (SDL_Rect) { rx - lw / 2, H * 19 / 100, lw, lh };
+		}
+	}
+}
+
+static Frame frameNow;
+static int frameRotWas = -1; /* (Android: the turning asked last; -1 each game) */
+static void open_menu(void);
+
+/* each frame, before the game is drawn: the frame's layout, the picture into its screen; and the
+ * window let turn (on) or kept landscape (off) */
+static void frame_apply(void) {
+	bool on = frame_on();
+#ifdef __ANDROID__
+	int rot = cfg->consoleFrame && ui_one_display();
+	if (rot != frameRotWas) {
+		android_rotation_override(rot ? "auto" : NULL);
+		frameRotWas = rot;
+	}
+#endif
+	if (on) {
+		int ts = ui_touch_screen();
+		frame_layout(ts, &frameNow);
+		ui_set_pic(ts, frameNow.screen);
+	} else if (frameShown) {
+		ui_layout_pictures();
+	}
+	if (on != frameShown) fprintf(stderr, "console frame: %s\n", on ? "shown" : "hidden");
+	frameShown = on;
+}
+
+static SDL_Color shade(SDL_Color c, int d) {
+	return (SDL_Color) { (Uint8) SDL_clamp(c.r + d, 0, 255), (Uint8) SDL_clamp(c.g + d, 0, 255), (Uint8) SDL_clamp(c.b + d, 0, 255), c.a };
+}
+
+/* the body and the screen's bezel, under the game's picture */
+static void frame_draw_back(void) {
+	if (!frameShown) return;
+	int ts = ui_touch_screen();
+	const Frame* F = &frameNow;
+	SDL_Rect r = screens[ts].rect;
+	static const SDL_Color body[3] = { { 92, 72, 170, 255 }, { 196, 194, 186, 255 }, { 38, 104, 196, 255 } };
+	static const SDL_Color bez[3] = { { 34, 32, 44, 255 }, { 112, 114, 128, 255 }, { 30, 30, 38, 255 } };
+	SDL_Color b = body[F->style];
+	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, r.h }, b);
+	/* a little light along the top, and shadow along the bottom */
+	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, SDL_max(2, r.h / 90) }, shade(b, 28));
+	ui_fill(ts, (SDL_Rect) { 0, r.h - SDL_max(2, r.h / 90), r.w, SDL_max(2, r.h / 90) }, shade(b, -30));
+	int rad = F->bezel.w / 18;
+	ui_fill_round(ts, (SDL_Rect) { F->bezel.x, F->bezel.y + 2, F->bezel.w, F->bezel.h }, shade(b, -40), rad);
+	ui_fill_round(ts, F->bezel, bez[F->style], rad);
+	ui_fill(ts, F->screen, (SDL_Color) { 0, 0, 0, 255 });
+	int gap = F->bezel.y + F->bezel.h - (F->screen.y + F->screen.h);
+	SDL_Color ink = F->style == FS_GB ? (SDL_Color) { 40, 40, 70, 255 } : (SDL_Color) { 200, 200, 214, 255 };
+	ui_font_text_as_is(ts, TF_BOLD, F->bezel.x + F->bezel.w / 2, F->screen.y + F->screen.h + gap / 2, SDL_max(8, gap * 2 / 5), "GBA Duo", ink, 0);
+	/* the speaker's holes (portrait: bottom right) */
+	if (F->portrait) {
+		int top = F->bezel.y + F->bezel.h, avail = r.h - top;
+		int dot = SDL_max(3, r.w / 70), step = dot * 5 / 2;
+		int x0 = r.w * 80 / 100, y0 = top + avail * 82 / 100;
+		for (int i = 0; i < 4; ++i)
+			for (int j = 0; j < 4; ++j)
+				if ((i + j) % 2 == 0) ui_fill_round(ts, (SDL_Rect) { x0 + i * step, y0 + j * step, dot, dot }, shade(b, -45), dot / 2);
+	}
+}
+
 /* the buttons' places on the touch screen (its own pixels) */
 static SDL_Rect touch_rect(int scr, int b) {
+	if (frameShown && scr == ui_touch_screen()) return frameNow.btn[b];
+	if (b == TP_MENU) return (SDL_Rect) { 0, 0, 0, 0 };
 	SDL_Rect r = screens[scr].rect;
 	float u = ui_px(scr);
 	int m = SDL_min(r.w, r.h);
@@ -2817,9 +2973,10 @@ static SDL_Rect touch_rect(int scr, int b) {
 
 /* what a finger at (x, y) presses: a button's keys, or 0 */
 static uint32_t touch_keys_at(int scr, int x, int y) {
-	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START };
+	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START, 0x40000000u };
 	for (int b = 0; b < TP_N; ++b) {
 		SDL_Rect r = touch_rect(scr, b);
+		if (r.w <= 0) continue;
 		/* (a little slack round each, for thumbs) */
 		int pad = r.w / 6;
 		if (x < r.x - pad || x >= r.x + r.w + pad || y < r.y - pad || y >= r.y + r.h + pad) continue;
@@ -2853,6 +3010,11 @@ static void touch_step(void) {
 	int n = ui_fingers(f, 10);
 	for (int i = 0; i < n; ++i)
 		if (f[i].screen == ts) touchKeys |= touch_keys_at(ts, f[i].x, f[i].y);
+	/* the frame's menu key: the menu opens as it's let go */
+	static bool menuHeld;
+	bool menuNow = (touchKeys & 0x40000000u) != 0;
+	if (menuHeld && !menuNow && !menuOpen) open_menu();
+	menuHeld = menuNow;
 	touchKeys &= 0x3FF;
 	static uint32_t was;
 	if (touchKeys != was && debug) fprintf(stderr, "frame %llu: on-screen buttons hold %03x\n", (unsigned long long) sec.frame, touchKeys);
@@ -2865,6 +3027,37 @@ static void draw_touch_pad(void) {
 	touchShownLast = on;
 	if (!on) return;
 	int ts = ui_touch_screen();
+	if (frameShown) {
+		/* the frame's own buttons, solid, a shade lighter while held */
+		static const SDL_Color abCol[3] = { { 214, 212, 224, 255 }, { 150, 30, 78, 255 }, { 36, 36, 46, 255 } };
+		const Frame* F = &frameNow;
+		SDL_Color dark = { 40, 40, 48, 255 }, grey = { 120, 118, 128, 255 };
+		SDL_Color abInk = F->style == FS_GBA ? (SDL_Color) { 80, 76, 96, 255 } : (SDL_Color) { 230, 230, 236, 255 };
+		SDL_Rect d = F->btn[TP_DPAD];
+		int t = d.w / 3;
+		SDL_Rect arm[4] = { { d.x + t, d.y, t, t }, { d.x + t, d.y + 2 * t, t, t }, { d.x, d.y + t, t, t }, { d.x + 2 * t, d.y + t, t, t } };
+		uint32_t armKey[4] = { K_UP, K_DOWN, K_LEFT, K_RIGHT };
+		ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + 2, t, t }, shade(dark, -20), 0);
+		for (int i = 0; i < 4; ++i) ui_fill_round(ts, (SDL_Rect) { arm[i].x, arm[i].y + 3, arm[i].w, arm[i].h }, shade(dark, -20), t / 6);
+		for (int i = 0; i < 4; ++i) ui_fill_round(ts, arm[i], (touchKeys & armKey[i]) ? shade(dark, 40) : dark, t / 6);
+		ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + t, t, t }, dark, 0);
+		static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START", "MENU" };
+		static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START, 0 };
+		for (int b = TP_A; b < TP_N; ++b) {
+			SDL_Rect r = F->btn[b];
+			if (r.w <= 0) continue;
+			bool round = b == TP_A || b == TP_B;
+			SDL_Color c = round ? abCol[F->style] : b == TP_L || b == TP_R ? (SDL_Color) { 200, 198, 210, 255 } : grey;
+			bool held = key[b] && (touchKeys & key[b]);
+			int rad = round ? r.w / 2 : r.h / 2;
+			ui_fill_round(ts, (SDL_Rect) { r.x, r.y + SDL_max(2, r.h / 14), r.w, r.h }, shade(c, -50), rad);
+			ui_fill_round(ts, r, held ? shade(c, 35) : c, rad);
+			SDL_Color ink = round ? abInk : b == TP_L || b == TP_R ? (SDL_Color) { 90, 88, 104, 255 } : (SDL_Color) { 235, 235, 240, 255 };
+			if (round) ui_font_text_as_is(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2, r.h / 3, label[b], ink, 0);
+			else ui_font_text_as_is(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2, SDL_max(6, r.h * 2 / 5), label[b], ink, 0);
+		}
+		return;
+	}
 	SDL_Color face = { 255, 255, 255, 54 }, lit = { 255, 255, 255, 120 }, ink = { 255, 255, 255, 170 };
 	/* the D-pad: a cross, its arms lit as they're held */
 	SDL_Rect d = touch_rect(ts, TP_DPAD);
@@ -2873,9 +3066,9 @@ static void draw_touch_pad(void) {
 	uint32_t armKey[4] = { K_UP, K_DOWN, K_LEFT, K_RIGHT };
 	ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + t, t, t }, face, 0);
 	for (int i = 0; i < 4; ++i) ui_fill_round(ts, arm[i], (touchKeys & armKey[i]) ? lit : face, t / 5);
-	static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START" };
-	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START };
-	for (int b = TP_A; b < TP_N; ++b) {
+	static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START", "" };
+	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START, 0 };
+	for (int b = TP_A; b < TP_MENU; ++b) {
 		SDL_Rect r = touch_rect(ts, b);
 		bool round = b == TP_A || b == TP_B;
 		ui_fill_round(ts, r, (touchKeys & key[b]) ? lit : face, round ? r.w / 2 : r.h / 2);
@@ -6205,7 +6398,7 @@ static void draw_game(void) {
 				SDL_Rect img = ui_image_rect(s, game_tex_w(), game_tex_h(), game_scale());
 				ui_fill(s, img, (SDL_Color) { 0, 0, 0, 150 });
 			}
-			if (overlay_on(s)) draw_overlay(s, 0);
+			if (overlay_on(s) && !frameShown) draw_overlay(s, 0);
 			if (cfg->showFps) {
 				/* sized to sit in the empty band above the picture */
 				char buf[48];
@@ -7151,6 +7344,11 @@ enum GameExit game_run(Config* c, const char* rom, bool fromLibrary) {
 	}
 	enum GameExit x = game_run_inner(c, rom, fromLibrary);
 	ui_stick_dpad(true);
+#ifdef __ANDROID__
+	if (ui_one_display() && frameRotWas > 0) android_rotation_override(NULL); /* (the console frame's turning: the game's only) */
+#endif
+	frameRotWas = -1;
+	frameShown = false;
 	/* back to the settings for all games (with what was changed for them meanwhile) */
 	const unsigned char *b = (const unsigned char*) &before, *a = (const unsigned char*) &after;
 	unsigned char* cur = (unsigned char*) c;
@@ -7372,6 +7570,7 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 	}
 #endif
 	ROW(PG_CONTROLS, "@assign");        /* (GBA Duo: Assign buttons) */
+	ROW(PG_CONTROLS, "console_frame"); /* (GBA Duo: Console frame) */
 	ROW(PG_CONTROLS, "touch_controls"); /* (GBA Duo: On-screen buttons) */
 	ROW(PG_CONTROLS, "left_stick_dpad");
 	ROW(PG_CONTROLS, "ab_swap");
@@ -8479,6 +8678,8 @@ static enum GameExit game_run_inner(Config* c, const char* rom, bool fromLibrary
 			}
 			double trD0 = trace_ms();
 			ui_clear();
+			frame_apply();
+			frame_draw_back(); /* (GBA Duo: the console frame, under the game) */
 			draw_game();
 			if (shotPending) {
 				shotPending = false;

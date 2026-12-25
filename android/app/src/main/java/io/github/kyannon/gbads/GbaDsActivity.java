@@ -248,9 +248,12 @@ public class GbaDsActivity extends SDLActivity {
      * player's rotation lock. The native side lays the screens out from the
      * window's shape (ui.c layout_screens).
      */
+    /** GBA Duo: the console frame's "auto" while a game shows it (applyRotation("override:...")) */
+    private volatile String rotationOverride;
+
     private int orientationWanted() {
         boolean two = hasSecondDisplay();
-        String mode = rotationMode();
+        String mode = rotationOverride != null ? rotationOverride : rotationMode();
         int o;
         if (two) o = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE;
         else if (mode.equals("portrait")) o = ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT;
@@ -302,6 +305,10 @@ public class GbaDsActivity extends SDLActivity {
     }
 
     public void applyRotation(String mode) {
+        if (mode != null && mode.startsWith("override:")) {
+            String m = mode.substring(9);
+            rotationOverride = m.isEmpty() ? null : m;
+        }
         runOnUiThread(() -> setRequestedOrientation(orientationWanted()));
     }
 

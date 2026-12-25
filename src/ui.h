@@ -87,6 +87,7 @@ bool ui_one_display(void); /* the screens are cut from one display's window (not
 /* Works out the screens' picture areas again (screen_match or
  * screen_placement changed). */
 void ui_layout_pictures(void);
+void ui_set_pic(int screen, SDL_Rect pic); /* GBA Duo: where a screen's pictures go (the console frame), till the next ui_layout_pictures */
 /* the left stick as the D-pad (issue #57); on in the menus whatever the setting */
 void ui_stick_dpad(bool on);
 void ui_left_stick(float* x, float* y); /* (-1 to 1, right and down positive: GB-17) */

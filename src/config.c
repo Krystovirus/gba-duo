@@ -176,6 +176,7 @@ static bool set_option(Config* c, const char* key, const char* val) {
 	}
 	STR("layout", layout)
 	BOOL("one_screen", oneScreen)
+	BOOL("console_frame", consoleFrame)
 	BOOL("swap", swap)
 	STR("scale", scale)
 	STR("map_scale", mapScale)
@@ -721,6 +722,7 @@ static const Setting settingsTable[] = {
 	{ "left_stick_dpad", "Left stick as D-pad", SF_BOOL, OFFB(leftStickDpad), ARR(chOnOff), 0, 0, 0, NULL, "Off: the left stick does nothing in games." },
 	{ "pause_menu", "In-game pause menu", SF_BOOL, OFFB(menuHomeOnly), ARR(chPauseMenu), 0, 0, 0, NULL, "What opens this menu during a game. HOME key only: a touch on the screen doesn't pause the game." },
 	{ "ab_swap", "A and B buttons", SF_BOOL, OFFB(abSwap), ARR(chAB), 0, 0, 0, NULL, "GBA A on the right button, or on the bottom one." },
+	{ "console_frame", "Console frame", SF_BOOL, OFFB(consoleFrame), ARR(chOnOff), 0, 0, 0, NULL, "One screen only: the game in a handheld's body (Game Boy, Game Boy Color or GBA, by the game) with its buttons, held either way round. Off: landscape, the big picture and the see-through buttons. Hidden while a controller is used." },
 	{ "touch_controls", "On-screen buttons", SF_STR, OFFB(touchPad), ARR(chTouchPad), 0, 0, 0, NULL, "The GBA's buttons drawn on the touch screen. Without a controller: only while no controller is connected." },
 	{ "button_right", "A (right) button", SF_STR, OFFB(faceBtn[0]), ARR(chFace), 0, 0, 0, NULL, "What the right face button gives the game." },
 	{ "button_bottom", "B (bottom) button", SF_STR, OFFB(faceBtn[1]), ARR(chFace), 0, 0, 0, NULL, "What the bottom face button gives the game." },

@@ -1054,6 +1054,13 @@ void ui_layout_pictures(void) {
 	}
 }
 
+/* GBA Duo: the console frame (game.c) puts the picture in its body's screen */
+void ui_set_pic(int screen, SDL_Rect pic) {
+	if (screen < 0 || screen >= nScreens) return;
+	screens[screen].pic = pic;
+	screens[screen].align = 0;
+}
+
 static bool oneDisplay; /* (set by layout_screens) */
 static bool stripMode; /* the game list's strip over the list (GEN-19; set by layout_screens) */
 static bool gameAlone; /* the game's second screen only ever shows its logo (ui_set_game_alone) */

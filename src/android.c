@@ -601,6 +601,13 @@ void android_rotation_set(int mode) {
 	call_activity("applyRotation", names[mode]);
 }
 
+/* GBA Duo: the console frame turns freely while it's on (NULL: back to Settings > Rotation) */
+void android_rotation_override(const char* mode) {
+	char arg[48];
+	snprintf(arg, sizeof(arg), "override:%s", mode ? mode : "");
+	call_activity("applyRotation", arg);
+}
+
 bool android_ra_dialog(const char* user) {
 	pthread_mutex_lock(&raLock);
 	raState = 0;

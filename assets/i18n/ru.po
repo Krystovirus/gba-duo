@@ -4695,3 +4695,9 @@ msgstr "Ищу по всей сети (%d с)... Этот GBA Duo: %s. Откр�
 
 msgid "Not found. A: search again (on the other device too). This GBA Duo: %s: the first three numbers must match the other's"
 msgstr "Не найден. A — искать снова (и на другом устройстве). Этот GBA Duo: %s: первые три числа должны совпадать с другим"
+
+msgid "Console frame"
+msgstr "Рамка консоли"
+
+msgid "One screen only: the game in a handheld's body (Game Boy, Game Boy Color or GBA, by the game) with its buttons, held either way round. Off: landscape, the big picture and the see-through buttons. Hidden while a controller is used."
+msgstr "Только для одного экрана: игра в корпусе карманной консоли (Game Boy, Game Boy Color или GBA, по игре) с её кнопками, в любой ориентации. Выкл: альбомная ориентация, большой экран и полупрозрачные кнопки. Пока используется контроллер, рамки нет."
