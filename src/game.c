@@ -2844,7 +2844,7 @@ static void frame_layout(int scr, Frame* F) {
 		int top = F->bezel.y + F->bezel.h, avail = H - top;
 		int d = SDL_min(W * 38 / 100, avail * 46 / 100);
 		int cy = top + avail * 44 / 100;
-		F->btn[TP_DPAD] = (SDL_Rect) { W * 24 / 100 - d / 2, cy - d / 2, d, d };
+		F->btn[TP_DPAD] = (SDL_Rect) { W * 26 / 100 - d / 2, cy - d / 2, d, d };
 		int ab = d * 40 / 100;
 		F->btn[TP_A] = (SDL_Rect) { W * 84 / 100 - ab / 2, cy - ab * 3 / 4, ab, ab };
 		F->btn[TP_B] = (SDL_Rect) { W * 64 / 100 - ab / 2, cy - ab / 6, ab, ab };
@@ -2873,8 +2873,8 @@ static void frame_layout(int scr, Frame* F) {
 		int cy = H * 56 / 100;
 		F->btn[TP_DPAD] = (SDL_Rect) { lx - d / 2, cy - d / 2, d, d };
 		int ab = d * 42 / 100;
-		F->btn[TP_A] = (SDL_Rect) { rx + ab * 2 / 5, cy - ab * 3 / 4, ab, ab };
-		F->btn[TP_B] = (SDL_Rect) { rx - ab * 7 / 5, cy - ab / 6, ab, ab };
+		F->btn[TP_A] = (SDL_Rect) { rx + ab / 10, cy - ab * 3 / 4, ab, ab };
+		F->btn[TP_B] = (SDL_Rect) { rx - ab * 6 / 5, cy - ab / 6, ab, ab };
 		int pw = SDL_min(sideW * 45 / 100, H * 22 / 100), ph = SDL_max(H * 6 / 100, 12);
 		F->btn[TP_SELECT] = (SDL_Rect) { lx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
 		F->btn[TP_START] = (SDL_Rect) { rx - pw / 2, H * 88 / 100 - ph / 2, pw, ph };
@@ -2917,6 +2917,35 @@ static SDL_Color shade(SDL_Color c, int d) {
 	return (SDL_Color) { (Uint8) SDL_clamp(c.r + d, 0, 255), (Uint8) SDL_clamp(c.g + d, 0, 255), (Uint8) SDL_clamp(c.b + d, 0, 255), c.a };
 }
 
+/* the body's outline, `dy` lower, in one colour: portrait, a rounded slab, a Game Boy's with its
+ * big round corner at the bottom right; landscape, a long rounded body, a GBA's with rounder,
+ * taller wings either side */
+static void frame_shape(int ts, const Frame* F, int W, int H, int dy, SDL_Color c) {
+	int in = SDL_max(2, SDL_min(W, H) / 60);
+	SDL_Rect r = { in, in + dy, W - 2 * in, H - 2 * in };
+	if (F->portrait) {
+		int rad = W * 7 / 100;
+		ui_fill_round(ts, r, c, rad);
+		if (F->style == FS_GB || F->style == FS_GBC) {
+			/* the bottom right corner much rounder */
+			int R = W * (F->style == FS_GB ? 24 : 14) / 100;
+			ui_fill(ts, (SDL_Rect) { r.x + r.w - R, r.y + r.h - R, R, R }, (SDL_Color) { 14, 14, 18, 255 });
+			ui_fill_round(ts, (SDL_Rect) { r.x + r.w - 2 * R, r.y + r.h - 2 * R, 2 * R, 2 * R }, c, R);
+		}
+		return;
+	}
+	if (F->style == FS_GBA) {
+		int sideW = F->bezel.x;
+		int mid = H * 10 / 100;
+		ui_fill_round(ts, (SDL_Rect) { sideW / 2, r.y + mid / 2, W - sideW, r.h - mid }, c, H * 12 / 100);
+		int lw = sideW + sideW / 3;
+		ui_fill_round(ts, (SDL_Rect) { r.x, r.y, lw, r.h }, c, SDL_min(lw / 2, H * 30 / 100));
+		ui_fill_round(ts, (SDL_Rect) { r.x + r.w - lw, r.y, lw, r.h }, c, SDL_min(lw / 2, H * 30 / 100));
+	} else {
+		ui_fill_round(ts, r, c, H * 14 / 100);
+	}
+}
+
 /* the body and the screen's bezel, under the game's picture */
 static void frame_draw_back(void) {
 	if (!frameShown) return;
@@ -2926,10 +2955,11 @@ static void frame_draw_back(void) {
 	static const SDL_Color body[3] = { { 92, 72, 170, 255 }, { 196, 194, 186, 255 }, { 38, 104, 196, 255 } };
 	static const SDL_Color bez[3] = { { 34, 32, 44, 255 }, { 112, 114, 128, 255 }, { 30, 30, 38, 255 } };
 	SDL_Color b = body[F->style];
-	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, r.h }, b);
-	/* a little light along the top, and shadow along the bottom */
-	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, SDL_max(2, r.h / 90) }, shade(b, 28));
-	ui_fill(ts, (SDL_Rect) { 0, r.h - SDL_max(2, r.h / 90), r.w, SDL_max(2, r.h / 90) }, shade(b, -30));
+	ui_fill(ts, (SDL_Rect) { 0, 0, r.w, r.h }, (SDL_Color) { 14, 14, 18, 255 });
+	int drop = SDL_max(3, SDL_min(r.w, r.h) / 120);
+	frame_shape(ts, F, r.w, r.h, drop, shade(b, -45)); /* (its shadow, then the body: rounded, with a lit top edge) */
+	frame_shape(ts, F, r.w, r.h, 0, shade(b, 30));
+	frame_shape(ts, F, r.w, r.h, drop / 2 + 1, b);
 	int rad = F->bezel.w / 18;
 	ui_fill_round(ts, (SDL_Rect) { F->bezel.x, F->bezel.y + 2, F->bezel.w, F->bezel.h }, shade(b, -40), rad);
 	ui_fill_round(ts, F->bezel, bez[F->style], rad);
@@ -2945,6 +2975,80 @@ static void frame_draw_back(void) {
 		for (int i = 0; i < 4; ++i)
 			for (int j = 0; j < 4; ++j)
 				if ((i + j) % 2 == 0) ui_fill_round(ts, (SDL_Rect) { x0 + i * step, y0 + j * step, dot, dot }, shade(b, -45), dot / 2);
+	}
+}
+
+/* a raised key in its well: the well a shade under the body, the key's shadow, its face (pressed: lower,
+ * darker), a light across its top half */
+static void frame_key(int ts, SDL_Rect r, int rad, SDL_Color body, SDL_Color face, bool held) {
+	int k = SDL_max(3, SDL_min(r.w, r.h) / 9);
+	ui_fill_round(ts, (SDL_Rect) { r.x - k, r.y - k, r.w + 2 * k, r.h + 2 * k }, shade(body, -38), rad + k);
+	ui_fill_round(ts, (SDL_Rect) { r.x, r.y + k / 2 + 1, r.w, r.h }, shade(face, -75), rad);
+	if (held) r.y += k / 3, face = shade(face, -22);
+	ui_fill_round(ts, r, face, rad);
+	SDL_Rect hl = { r.x + r.w * 12 / 100, r.y + r.h * 7 / 100, r.w * 76 / 100, r.h * 42 / 100 };
+	ui_fill_round(ts, hl, shade(face, 12), SDL_min(rad, hl.h / 2));
+}
+
+/* a chevron pointing dir (0 up, 1 down, 2 left, 3 right), `size` across */
+static void frame_chevron(int ts, int cx, int cy, int size, int dir, SDL_Color c) {
+	int half = size / 2, t = SDL_max(2, size / 5);
+	for (int k = 0; k <= half; k += SDL_max(1, t / 2)) {
+		int along = k - half / 2, across = k;
+		int x1, y1, x2, y2;
+		if (dir == 0) x1 = cx - across, y1 = cy - half / 2 + k, x2 = cx + across, y2 = y1;
+		else if (dir == 1) x1 = cx - across, y1 = cy + half / 2 - k, x2 = cx + across, y2 = y1;
+		else if (dir == 2) x1 = cx - half / 2 + k, y1 = cy - across, x2 = x1, y2 = cy + across;
+		else x1 = cx + half / 2 - k, y1 = cy - across, x2 = x1, y2 = cy + across;
+		(void) along;
+		ui_fill(ts, (SDL_Rect) { x1 - t / 2, y1 - t / 2, t, t }, c);
+		ui_fill(ts, (SDL_Rect) { x2 - t / 2, y2 - t / 2, t, t }, c);
+	}
+}
+
+/* the frame's own buttons, raised keys in wells, the D-pad's arms with their arrows */
+static void frame_draw_buttons(int ts) {
+	static const SDL_Color body[3] = { { 92, 72, 170, 255 }, { 196, 194, 186, 255 }, { 38, 104, 196, 255 } };
+	const Frame* F = &frameNow;
+	SDL_Color bd = body[F->style];
+	SDL_Color light = { 226, 228, 236, 255 }, mark = { 150, 152, 168, 255 };
+	SDL_Color abFace = F->style == FS_GB ? (SDL_Color) { 160, 32, 84, 255 } : light;
+	SDL_Color abInk = F->style == FS_GB ? (SDL_Color) { 120, 20, 60, 255 } : mark;
+	/* the D-pad: one well round the cross, four arms with a gap between, an arrow on each */
+	SDL_Rect d = F->btn[TP_DPAD];
+	int t = d.w / 3, k = SDL_max(3, t / 6), g = SDL_max(2, t / 14);
+	SDL_Color well = shade(bd, -38);
+	ui_fill_round(ts, (SDL_Rect) { d.x + t - k, d.y - k, t + 2 * k, d.h + 2 * k }, well, t / 3);
+	ui_fill_round(ts, (SDL_Rect) { d.x - k, d.y + t - k, d.w + 2 * k, t + 2 * k }, well, t / 3);
+	SDL_Rect arm[4] = { { d.x + t, d.y, t, t + g }, { d.x + t, d.y + 2 * t - g, t, t + g },
+		                { d.x, d.y + t, t + g, t }, { d.x + 2 * t - g, d.y + t, t + g, t } };
+	uint32_t armKey[4] = { K_UP, K_DOWN, K_LEFT, K_RIGHT };
+	SDL_Rect mid = { d.x + t + g, d.y + t + g, t - 2 * g, t - 2 * g };
+	ui_fill_round(ts, (SDL_Rect) { mid.x, mid.y + k / 2 + 1, mid.w, mid.h }, shade(light, -75), t / 6);
+	ui_fill_round(ts, mid, shade(light, -10), t / 6);
+	ui_fill_round(ts, (SDL_Rect) { mid.x + mid.w / 3, mid.y + mid.h / 3, mid.w / 3, mid.h / 3 }, shade(light, -32), mid.w / 6);
+	for (int i = 0; i < 4; ++i) {
+		SDL_Rect a = { arm[i].x + g, arm[i].y + g, arm[i].w - 2 * g, arm[i].h - 2 * g };
+		bool held = (touchKeys & armKey[i]) != 0;
+		ui_fill_round(ts, (SDL_Rect) { a.x, a.y + k / 2 + 1, a.w, a.h }, shade(light, -75), t / 4);
+		if (held) a.y += k / 3;
+		ui_fill_round(ts, a, held ? shade(light, -22) : light, t / 4);
+		int cx = i == 2 ? a.x + a.w * 2 / 5 : i == 3 ? a.x + a.w * 3 / 5 : a.x + a.w / 2;
+		int cy = i == 0 ? a.y + a.h * 2 / 5 : i == 1 ? a.y + a.h * 3 / 5 : a.y + a.h / 2;
+		frame_chevron(ts, cx, cy, t * 2 / 5, i, mark);
+	}
+	static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START", "MENU" };
+	static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START, 0 };
+	for (int b = TP_A; b < TP_N; ++b) {
+		SDL_Rect r = F->btn[b];
+		if (r.w <= 0) continue;
+		bool round = b == TP_A || b == TP_B;
+		bool held = key[b] && (touchKeys & key[b]);
+		SDL_Color face = round ? abFace : light;
+		frame_key(ts, r, round ? r.w / 2 : r.h / 2, bd, face, held);
+		SDL_Color ink = round ? abInk : mark;
+		int off = held ? SDL_max(3, SDL_min(r.w, r.h) / 9) / 3 : 0;
+		ui_font_text_as_is(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2 + off, round ? r.h * 2 / 5 : SDL_max(6, r.h * 2 / 5), label[b], ink, 0);
 	}
 }
 
@@ -3028,34 +3132,7 @@ static void draw_touch_pad(void) {
 	if (!on) return;
 	int ts = ui_touch_screen();
 	if (frameShown) {
-		/* the frame's own buttons, solid, a shade lighter while held */
-		static const SDL_Color abCol[3] = { { 214, 212, 224, 255 }, { 150, 30, 78, 255 }, { 36, 36, 46, 255 } };
-		const Frame* F = &frameNow;
-		SDL_Color dark = { 40, 40, 48, 255 }, grey = { 120, 118, 128, 255 };
-		SDL_Color abInk = F->style == FS_GBA ? (SDL_Color) { 80, 76, 96, 255 } : (SDL_Color) { 230, 230, 236, 255 };
-		SDL_Rect d = F->btn[TP_DPAD];
-		int t = d.w / 3;
-		SDL_Rect arm[4] = { { d.x + t, d.y, t, t }, { d.x + t, d.y + 2 * t, t, t }, { d.x, d.y + t, t, t }, { d.x + 2 * t, d.y + t, t, t } };
-		uint32_t armKey[4] = { K_UP, K_DOWN, K_LEFT, K_RIGHT };
-		ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + 2, t, t }, shade(dark, -20), 0);
-		for (int i = 0; i < 4; ++i) ui_fill_round(ts, (SDL_Rect) { arm[i].x, arm[i].y + 3, arm[i].w, arm[i].h }, shade(dark, -20), t / 6);
-		for (int i = 0; i < 4; ++i) ui_fill_round(ts, arm[i], (touchKeys & armKey[i]) ? shade(dark, 40) : dark, t / 6);
-		ui_fill_round(ts, (SDL_Rect) { d.x + t, d.y + t, t, t }, dark, 0);
-		static const char* const label[TP_N] = { "", "A", "B", "L", "R", "SELECT", "START", "MENU" };
-		static const uint32_t key[TP_N] = { 0, K_A, K_B, K_L, K_R, K_SELECT, K_START, 0 };
-		for (int b = TP_A; b < TP_N; ++b) {
-			SDL_Rect r = F->btn[b];
-			if (r.w <= 0) continue;
-			bool round = b == TP_A || b == TP_B;
-			SDL_Color c = round ? abCol[F->style] : b == TP_L || b == TP_R ? (SDL_Color) { 200, 198, 210, 255 } : grey;
-			bool held = key[b] && (touchKeys & key[b]);
-			int rad = round ? r.w / 2 : r.h / 2;
-			ui_fill_round(ts, (SDL_Rect) { r.x, r.y + SDL_max(2, r.h / 14), r.w, r.h }, shade(c, -50), rad);
-			ui_fill_round(ts, r, held ? shade(c, 35) : c, rad);
-			SDL_Color ink = round ? abInk : b == TP_L || b == TP_R ? (SDL_Color) { 90, 88, 104, 255 } : (SDL_Color) { 235, 235, 240, 255 };
-			if (round) ui_font_text_as_is(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2, r.h / 3, label[b], ink, 0);
-			else ui_font_text_as_is(ts, TF_BOLD, r.x + r.w / 2, r.y + r.h / 2, SDL_max(6, r.h * 2 / 5), label[b], ink, 0);
-		}
+		frame_draw_buttons(ts);
 		return;
 	}
 	SDL_Color face = { 255, 255, 255, 54 }, lit = { 255, 255, 255, 120 }, ink = { 255, 255, 255, 170 };
